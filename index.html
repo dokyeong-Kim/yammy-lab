@@ -78,7 +78,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'')||'cal';const [r,a]=h.
   $('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#/${k}" class="${(r===k||(r==='post'&&k==='posts'))?'on':''}">${l}</a>`).join('');
   $('#upd').textContent='데이터 '+D.updated;
   const v={cal:vCal,select:vSelect,posts:vPosts,post:()=>vPost(a),insights:vIns,rules:vRules,ops:vOps,log:vLog}[r]||vCal;
-  $('#app').innerHTML=v();window.scrollTo(0,0)}
+  const y=window.scrollY;$('#app').innerHTML=v();window.scrollTo(0,route._keep?y:0);route._keep=false}
 window.addEventListener('hashchange',route);
 const dname=d=>{const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()} (${'일월화수목금토'[x.getDay()]})`};
 const slotOf=t=>{if(!t)return 'oth';const h=+t.split(':')[0];return h<16?'12':h<20?'18':'21'};
@@ -162,10 +162,10 @@ function vSelect2(C){const cs=C.candidates;const H=C.hypotheses;
    <dl class="kv"><dt>근거</dt><dd>${x.evidence.map(e=>`<a href="https://www.instagram.com/p/${e[0]}/" target="_blank">${esc(e[1])}</a> <span class="num">${esc(e[2])}</span>`).join('<br>')}</dd>
    <dt>실험</dt><dd>${esc(x.test)}</dd><dt>지표</dt><dd>${esc(x.metric)}</dd><dt>성공 기준</dt><dd><b>${esc(x.success)}</b></dd>
    <dt>결과</dt><dd class="muted">아직 안 함</dd></dl>
-   <div class="row pick" style="margin-top:8px">${HST.map(s=>`<button class="${st===s?'on':''}" onclick="setHyp('${x.id}','${s}')">${s}</button>`).join('')}<span class="sp"></span><button onclick="fAngle='${x.id}';route()">후보 ${n}개 보기</button></div>
+   <div class="row pick" style="margin-top:8px">${HST.map(s=>`<button class="${st===s?'on':''}" onclick="setHyp('${x.id}','${s}')">${s}</button>`).join('')}<span class="sp"></span><button onclick="showCands('${x.id}')">후보 ${n}개 보기 ↓</button></div>
    <textarea style="margin-top:8px" placeholder="이 가설 의견 (동의/반박/다른 각도)" onchange="setNote('hyp_${x.id}',this.value)">${esc(S.notes['hyp_'+x.id]||'')}</textarea></div>`}).join('')+'</div>';
   const fl=['전체','우리 버전 있는 것',...H.map(x=>x.id)];
-  h+=`<h3>후보 ${cs.length}개</h3><div class="row" style="margin-bottom:12px">${fl.map(a=>`<button class="${fAngle===a?'pri':''}" onclick="fAngle='${a}';route()">${a.startsWith('H')?a+' '+esc(H.find(x=>x.id===a).name):a}</button>`).join('')}</div>`;
+  h+=`<h3 id="cands" style="scroll-margin-top:70px">후보 ${fAngle==='전체'?cs.length+'개':list0(cs,fAngle).length+'개 / 전체 '+cs.length+'개'}</h3><div class="row" style="margin-bottom:12px">${fl.map(a=>`<button class="${fAngle===a?'pri':''}" onclick="showCands('${a}')">${a.startsWith('H')?a+' '+esc(H.find(x=>x.id===a).name):a}</button>`).join('')}</div>`;
   const list=cs.filter(c=>fAngle==='전체'||(fAngle==='우리 버전 있는 것'?c.ours:(c.hyp||[]).includes(fAngle)));
   h+=`<div class="grid">`+list.map(c=>{const pk=S.picks[c.id]||'';const o=c.ours;return `<div class="box cand"><div>${c.thumb?`<img src="${c.thumb}" onclick="zoom('${c.thumb}')">`:''}${c.format?`<div class="muted">${esc(c.format)}</div>`:''}</div><div>
    <div class="row"><b style="font-size:15px">${esc(c.dish||'')}</b><span class="chip ${c.source==='ref'?'':'s-photo'}">${esc(c.source_label||'')}</span>${(c.hyp||[]).map(x=>`<span class="chip s-sched">${x} ${esc(H.find(y=>y.id===x).name)}</span>`).join('')}${c.overlap?`<span class="chip s-pre">${esc(c.overlap)}</span>`:''}${c.note?`<span class="chip s-pre">${esc(c.note)}</span>`:''}<span class="sp"></span>
@@ -174,13 +174,15 @@ function vSelect2(C){const cs=C.candidates;const H=C.hypotheses;
    <div class="why"><b>왜 터졌나</b> <span class="muted">[추정]</span><br>${esc(c.why_hit||'')}</div>
    ${o?`<div class="ours"><b>터진 이유 → 우리 양식 어디에 쓰나</b><table class="map">${o.map.map(m=>`<tr><td>${esc(m[0])}</td><td>→ <b>${esc(m[1])}</b></td></tr>`).join('')}</table>
    <div class="mock"><div><b>1번 썸네일 제목</b><span class="t1">${esc(o.title[0])}</span><br><span class="t2">${esc(o.title[1])}</span><div class="muted" style="margin-top:4px">${esc(o.image)}</div></div>
-   <div><b>2번 카드 글씨</b>${o.card2.map(hl).join('<br>')}</div><div><b>4번 카드 글씨</b>${esc(o.card4)}<br><span class="hl">${esc(S.picks['kw_'+c.id]?"'"+o.keyword+"' 남겨주시면 레시피 보내드릴게요":CTA4)}</span><div style="margin-top:4px"><label class="muted"><input type="checkbox" ${S.picks['kw_'+c.id]?'checked':''} onchange="S.picks['kw_${c.id}']=this.checked;save();route()"> H5 키워드형으로 ('${esc(o.keyword)}')</label></div></div>
+   <div><b>2번 카드 글씨</b>${o.card2.map(hl).join('<br>')}</div><div><b>4번 카드 글씨</b>${esc(o.card4)}<br><span class="hl">${esc(S.picks['kw_'+c.id]?"'"+o.keyword+"' 남겨주시면 레시피 보내드릴게요":CTA4)}</span><div style="margin-top:4px"><label class="muted"><input type="checkbox" ${S.picks['kw_'+c.id]?'checked':''} onchange="S.picks['kw_${c.id}']=this.checked;save();route._keep=true;route()"> H5 키워드형으로 ('${esc(o.keyword)}')</label></div></div>
    <div><b>캡션 앞부분</b><span style="white-space:pre-wrap">${esc(o.caption)}</span></div></div><div class="muted" style="margin-top:6px">레시피: ${esc(o.recipe)}</div></div>`:`<div class="muted">우리 버전 아직 안 씀${c.our_version&&c.our_version.hook_title_2lines?' · 제목 아이디어: '+esc(c.our_version.hook_title_2lines):''}</div>`}
    <textarea style="margin-top:8px" placeholder="도땅이 의견 (동의/반박/다른 각도)" onchange="setCand('${c.id}',this.value)">${esc(S.candNotes[c.id]||'')}</textarea></div></div>`}).join('')+'</div>';
   return h}
 const CTA4='레시피는 ♥ 남겨주시면 보내드릴게요';
-function setHyp(id,v){S.picks['hyp_'+id]=v;save();route();toast('저장됨')}
-function pick(id,v){S.picks[id]=S.picks[id]===v?'':v;save();route()}
+function list0(cs,f){return cs.filter(c=>f==='전체'||(f==='우리 버전 있는 것'?c.ours:(c.hyp||[]).includes(f)))}
+function showCands(f){fAngle=f;route._keep=true;route();const e=document.getElementById('cands');if(e)e.scrollIntoView()}
+function setHyp(id,v){S.picks['hyp_'+id]=v;save();route._keep=true;route();toast('저장됨')}
+function pick(id,v){S.picks[id]=S.picks[id]===v?'':v;save();route._keep=true;route()}
 function setCand(id,v){S.candNotes[id]=v;save();toast('저장됨')}
 /* insights */
 function vIns(){const all=[...D.insights.map(x=>({...x,src:'d'})),...S.myIns.map(x=>({...x,src:'m'}))].sort((a,b)=>b.d.localeCompare(a.d));
