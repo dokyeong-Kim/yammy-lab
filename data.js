@@ -1,5 +1,5 @@
 window.DATA={
- "updated": "2026-12-16 03:10",
+ "updated": "2026-12-16 05:40",
  "posts": [
   {
    "id": "hotteok",
@@ -380,6 +380,182 @@ window.DATA={
     "pre": false,
     "up": false
    }
+  },
+  {
+   "no": 9,
+   "name": "잔치국수 비법 가루",
+   "title": [
+    "억대 매출 잔치국수집",
+    "육수 맛 나는 비법 가루"
+   ],
+   "cat": "반찬",
+   "status": "예약 완료",
+   "date": "2026-12-16",
+   "time": "18:00",
+   "cards": [
+    {
+     "src": "img/guksu_1.jpg",
+     "file": "guksu_card1_v3.jpg"
+    },
+    {
+     "src": "img/guksu_2.jpg",
+     "file": "guksu_card2_v2.jpg"
+    },
+    {
+     "src": "img/guksu_3.jpg",
+     "file": "guksu_card3_v2.jpg"
+    },
+    {
+     "src": "img/guksu_4.jpg",
+     "file": "guksu_card4_v2.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n멸치 손질도, 육수 우리기도 없이\n가루 한 스푼으로 끝내는 잔치국수 레시피예요🍜\n⠀\n물 1L에 비법 가루 한 스푼이면 국숫집 같은 진한 멸치 육수가 나오고\n소면은 찬물에 박박 헹궈주면 끝까지 쫄깃하게 먹을 수 있어요\n⠀\n지단이랑 애호박, 당근 올리고 김가루까지 솔솔 뿌려주면\n15분 만에 따뜻한 한 그릇 완성이에요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/494505",
+   "id": "guksu",
+   "ig": null,
+   "dm": 136526,
+   "kick": "멸치 다시 가루",
+   "note": "루틴 nWgRoKrzBBANwvnB가 17:48에 시작해서 올림. 자동 DM은 17:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "no": 10,
+   "name": "칼국수집 겉절이",
+   "title": [
+    "명동 칼국수집 그맛",
+    "초간단 겉절이"
+   ],
+   "cat": "반찬",
+   "status": "예약 완료",
+   "date": "2026-12-17",
+   "time": "18:00",
+   "cards": [
+    {
+     "src": "img/geot_1.jpg",
+     "file": "geot_card1_v1.jpg"
+    },
+    {
+     "src": "img/geot_2.jpg",
+     "file": "geot_card2_v1.jpg"
+    },
+    {
+     "src": "img/geot_3.jpg",
+     "file": "geot_card3_v1.jpg"
+    },
+    {
+     "src": "img/geot_4.jpg",
+     "file": "geot_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n칼국수집 가면 꼭 리필하게 되는\n그 겉절이 레시피예요🥬\n⠀\n풀 쑤는 과정 없이 알배추를 소금에 40분만 절이고\n양념 넣고 살살 버무리면 끝이라 생각보다 훨씬 간단해요\n⠀\n고춧가루를 액젓에 먼저 불려두면 양념이 배추에 착 붙고\n칼국수, 수육, 라면이랑 같이 먹기 딱 좋아요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/494508",
+   "id": "geot",
+   "ig": null,
+   "dm": 136531,
+   "kick": "멸치액젓",
+   "note": "루틴 gEhJknCSZenw9M4i가 17:48에 시작해서 올림. 자동 DM은 17:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "no": 11,
+   "name": "노밀가루 계란빵",
+   "title": [
+    "흰쌀밥 대신 먹는",
+    "노밀가루 계란빵"
+   ],
+   "cat": "디저트",
+   "status": "예약 완료",
+   "date": "2026-12-16",
+   "time": "21:00",
+   "cards": [
+    {
+     "src": "img/eggbread_1.jpg",
+     "file": "eggbread_card1_v1.jpg"
+    },
+    {
+     "src": "img/eggbread_2.jpg",
+     "file": "eggbread_card2_v2.jpg"
+    },
+    {
+     "src": "img/eggbread_3.jpg",
+     "file": "eggbread_card3_v2.jpg"
+    },
+    {
+     "src": "img/eggbread_4.jpg",
+     "file": "eggbread_card4_v2.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 한 톨 없이 만드는\n폭신폭신 노밀가루 계란빵 레시피예요🥚\n⠀\n계란 흰자로 머랭을 단단하게 쳐서 그릭요거트 반죽에 살살 섞고\n에어프라이어 160도에 15분만 돌려주면 끝이에요\n⠀\n한 입 베어 물면 속이 구름처럼 폭신해서\n흰쌀밥 대신 가볍게 한 끼 챙기고 싶을 때 추천해 드려요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/494509",
+   "id": "eggbread",
+   "ig": null,
+   "dm": 136528,
+   "kick": "그릭요거트",
+   "note": "루틴 XW4e0sNY6Di50Li9가 20:48에 시작해서 올림. 자동 DM은 20:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "no": 12,
+   "name": "라이스페이퍼 김밥",
+   "title": [
+    "밥 없이 만드는",
+    "라이스페이퍼 김밥"
+   ],
+   "cat": "반찬",
+   "status": "예약 완료",
+   "date": "2026-12-17",
+   "time": "12:00",
+   "cards": [
+    {
+     "src": "img/kimbap_1.jpg",
+     "file": "kimbap_card1_v1.jpg"
+    },
+    {
+     "src": "img/kimbap_2.jpg",
+     "file": "kimbap_card2_v1.jpg"
+    },
+    {
+     "src": "img/kimbap_3.jpg",
+     "file": "kimbap_card3_v1.jpg"
+    },
+    {
+     "src": "img/kimbap_4.jpg",
+     "file": "kimbap_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밥 대신 라이스페이퍼로 돌돌 마는\n야채 듬뿍 라이스페이퍼 김밥 레시피예요🥢\n⠀\n김 위에 물 적신 라이스페이퍼를 깔고\n상추, 적양배추, 당근, 오이, 계란, 크래미를 뚱뚱하게 올려 말아주면 끝이에요\n⠀\n고소한 땅콩 소스에 콕 찍어 먹으면 밥 없이도 든든하고\n도시락이나 가벼운 한 끼로 딱이에요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/494510",
+   "id": "kimbap",
+   "ig": null,
+   "dm": 136530,
+   "kick": "땅콩버터",
+   "note": "루틴 pZLmTDs7cLssBlVV가 11:48에 시작해서 올림. 자동 DM은 11:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
   }
  ],
  "insights": [
@@ -459,6 +635,20 @@ window.DATA={
    "tag": "리서치",
    "t": "후보마다 왜 터졌는지 스스로 분석하고, \"그럼 우리는 이걸 이렇게 바꿔서 → 이런 후킹·이미지 포인트·레시피\"까지 낸다. 인사이트는 티키타카하면서 쌓는다.",
    "c": "도땅이 지시"
+  },
+  {
+   "d": "2026-12-16",
+   "who": "도땅이",
+   "tag": "제목",
+   "t": "제목 짓는 법은 정답 공식이 아니라 가설에 따라 다르다. 그 게시물이 시험하는 가설의 후킹 요소를 넣고, 가설 두 개를 합칠 수도 있다. 예: \"억대 매출 잔치국수집 / 육수 맛 나는 비법 가루\" = H4 맛집 권위(윗줄) + H3 숨긴 재료(아랫줄).",
+   "c": "도땅이 지적 (우땅이가 공식처럼 일반화한 걸 정정)"
+  },
+  {
+   "d": "2026-12-16",
+   "who": "도땅이",
+   "tag": "문구",
+   "t": "체험·화자 문장(\"간호사 동생이 알려준\")은 카드 말풍선에는 써도 된다. 캡션에는 계속 안 쓴다.",
+   "c": "도땅이 메모(계란빵 1번 말풍선) → 우땅이가 규칙으로 정리 [추정]"
   }
  ],
  "statsNote": "좋아요·댓글은 공개 프로필에서 읽은 값(12/16 03:00). 댓글엔 우리 첫 댓글 1개가 포함돼 있어. 조회수·저장·공유는 계정 주인만 볼 수 있어서 연결 방식 정해야 함."
