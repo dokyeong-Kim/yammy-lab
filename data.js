@@ -1,0 +1,436 @@
+window.DATA={
+ "updated": "2026-12-16 02:30",
+ "posts": [
+  {
+   "id": "hotteok",
+   "no": 1,
+   "name": "꿀호떡",
+   "title": [
+    "길거리 맛 그대로",
+    "꿀호떡 레시피"
+   ],
+   "cat": "디저트",
+   "status": "업로드 완료",
+   "date": "2026-12-15",
+   "time": "12:33",
+   "cards": [
+    {
+     "src": "img/hotteok_1.jpg",
+     "file": "hotteok_card1_v6.jpg"
+    },
+    {
+     "src": "img/hotteok_2.jpg",
+     "file": "hotteok_card2_v2.jpg"
+    },
+    {
+     "src": "img/hotteok_3.jpg",
+     "file": "hotteok_card3_v2.jpg"
+    },
+    {
+     "src": "img/hotteok_4.jpg",
+     "file": "hotteok_card4_v2.jpg"
+    }
+   ],
+   "caption": "(인스타 게시물에서 확인)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/490432",
+   "ig": "https://www.instagram.com/p/Dg9EhVXkiOA/",
+   "dm": 134951,
+   "kick": "호떡 씨앗 믹스",
+   "note": "",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": true
+   }
+  },
+  {
+   "id": "chadol",
+   "no": 2,
+   "name": "차돌숙주볶음",
+   "title": [
+    "10분만에 만드는 밥도둑",
+    "초간단 차돌숙주볶음"
+   ],
+   "cat": "반찬",
+   "status": "업로드 완료",
+   "date": "2026-12-15",
+   "time": "",
+   "cards": [
+    {
+     "src": "img/chadol_1.jpg",
+     "file": "chadol_card1_v6.jpg"
+    },
+    {
+     "src": "img/chadol_2.jpg",
+     "file": "chadol_card2_v2.jpg"
+    },
+    {
+     "src": "img/chadol_3.jpg",
+     "file": "chadol_card3_v2.jpg"
+    },
+    {
+     "src": "img/chadol_4.jpg",
+     "file": "chadol_card4_v2.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n프라이팬 하나로 10분 만에 뚝딱 완성되는\n초간단 차돌숙주볶음 레시피예요🥩🌱\n⠀\n차돌박이에서 나온 고소한 기름에 아삭한 숙주를 휘리릭 볶고\n굴소스 한 숟갈로 마무리해서 감칠맛이 진짜 밥도둑이에요ㅋㅋ\n⠀\n반찬으로 먹어도 좋고 밥 위에 올리면 덮밥으로도 딱이라\n요리하기 귀찮은 날 든든한 저녁 한 끼 챙기고 싶으셨던 분들께 추천해 드려요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/490435",
+   "ig": "https://www.instagram.com/p/Dg9JR9CEpV8/",
+   "dm": 134953,
+   "kick": "",
+   "note": "18시 예정이었는데 일찍 올림(정확한 시각 기록 없음)",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": true
+   }
+  },
+  {
+   "id": "gyul",
+   "no": 3,
+   "name": "노오븐 귤 치즈케이크",
+   "title": [
+    "냉장고에 굳히면 끝",
+    "노오븐 귤 치즈케이크"
+   ],
+   "cat": "디저트",
+   "status": "업로드 완료",
+   "date": "2026-12-15",
+   "time": "",
+   "cards": [
+    {
+     "src": "img/gyul_1.jpg",
+     "file": "gyul_card1_v6.jpg"
+    },
+    {
+     "src": "img/gyul_2.jpg",
+     "file": "gyul_card2_v1.jpg"
+    },
+    {
+     "src": "img/gyul_3.jpg",
+     "file": "gyul_card3_v1.jpg"
+    },
+    {
+     "src": "img/gyul_4.jpg",
+     "file": "gyul_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하시면 ❤️ 남겨주세용\n\n오븐 없이 재료 섞어서 냉장고에 굳히기만 하면 완성되는\n초간단 노오븐 귤 치즈케이크예요🍊🍰\n⠀\n바삭한 비스킷 바닥 위에 꾸덕하고 부드러운 치즈층,\n그 위에 상큼한 귤젤리까지 3층이라 한 입 먹으면 순삭이에요ㅎㅎ\n⠀\n제철 귤로 집에서 카페 디저트처럼\n예쁜 케이크를 만들어 보고 싶으셨던 분들께 추천해 드려요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/490436",
+   "ig": "https://www.instagram.com/p/Dg9JYHwEndp/",
+   "dm": 134956,
+   "kick": "",
+   "note": "21시 예정이었는데 일찍 올림(정확한 시각 기록 없음)",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": true
+   }
+  },
+  {
+   "id": "yangbaechu",
+   "no": 4,
+   "name": "양배추 계란전",
+   "title": [
+    "튀긴것 같이 바삭한",
+    "양배추 계란전"
+   ],
+   "cat": "반찬",
+   "status": "업로드 완료",
+   "date": "2026-12-15",
+   "time": "17:49",
+   "cards": [
+    {
+     "src": "img/yangbaechu_1.jpg",
+     "file": "yangbaechu_card1_v6.jpg"
+    },
+    {
+     "src": "img/yangbaechu_2.jpg",
+     "file": "yangbaechu_card2_v6.jpg"
+    },
+    {
+     "src": "img/yangbaechu_3.jpg",
+     "file": "yangbaechu_card3_v2.jpg"
+    },
+    {
+     "src": "img/yangbaechu_4.jpg",
+     "file": "yangbaechu_card4_v2.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 없이 양배추랑 달걀로만 부쳐서\n겉은 튀긴 것처럼 바삭한 양배추 계란전 레시피예요🥬🍳\n⠀\n양배추를 얇게 채 썰어 달걀이랑 전분만 섞어주면 되고\n기름 넉넉히 둘러 약불에서 천천히 구우면 가장자리가 진짜 바삭바삭해요ㅋㅋ\n⠀\n양배추가 애매하게 남았을 때 처리하기도 좋고\n마요네즈랑 가쓰오부시 올리면 오코노미야키 느낌으로도 즐길 수 있어서 출출한 날 간단한 한 끼로 추천해 드려요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/492223",
+   "ig": "https://www.instagram.com/p/Dg9nvvUEu1a/",
+   "dm": 135367,
+   "kick": "가쓰오부시 (선택 토핑)",
+   "note": "급상승 아이템이라 18시 슬롯 앞당김",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": true
+   }
+  },
+  {
+   "id": "dubu",
+   "no": 5,
+   "name": "두부강정",
+   "title": [
+    "프라이팬 10분",
+    "초간단 두부강정"
+   ],
+   "cat": "반찬",
+   "status": "예약 완료",
+   "date": "2026-12-16",
+   "time": "12:00",
+   "cards": [
+    {
+     "src": "img/dubu_1.jpg",
+     "file": "dubu_card1_v2.jpg"
+    },
+    {
+     "src": "img/dubu_2.jpg",
+     "file": "dubu_card2_v1.jpg"
+    },
+    {
+     "src": "img/dubu_3.jpg",
+     "file": "dubu_card3_v1.jpg"
+    },
+    {
+     "src": "img/dubu_4.jpg",
+     "file": "dubu_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n프라이팬 하나로 10분 만에 뚝딱 완성되는\n초간단 두부강정 레시피예요🥢\n⠀\n두부에 전분만 묻혀서 노릇하게 구워주면 튀기지 않아도 겉이 바삭하고\n달콤매콤한 칠리 양념에 빠르게 버무려서 쫀득하게 마무리돼요ㅋㅋ\n⠀\n식어도 맛있어서 도시락 반찬으로도 좋고\n냉장고에 두부 한 모 남았을 때 간단한 한 끼 반찬으로 추천해 드려요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/492269",
+   "ig": null,
+   "dm": 136502,
+   "kick": "스위트 칠리소스",
+   "note": "루틴 7LGsTkm4HMgGr2dT가 11:55에 올림. 자동 DM은 다음 게시물 대기 중",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "goguma",
+   "no": 6,
+   "name": "노밀가루 고구마케이크",
+   "title": [
+    "전자레인지 8분",
+    "노밀가루 고구마케이크"
+   ],
+   "cat": "디저트",
+   "status": "업로드 전",
+   "date": "",
+   "time": "",
+   "cards": [
+    {
+     "src": "img/goguma_1.jpg",
+     "file": "goguma_card1_v6.jpg"
+    },
+    {
+     "src": "img/goguma_2.jpg",
+     "file": "goguma_card2_v2.jpg"
+    },
+    {
+     "src": "img/goguma_3.jpg",
+     "file": "goguma_card3_v2.jpg"
+    },
+    {
+     "src": "img/goguma_4.jpg",
+     "file": "goguma_card4_v2.jpg"
+    }
+   ],
+   "caption": "",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/492283",
+   "ig": null,
+   "dm": null,
+   "kick": "아몬드 슬라이스",
+   "note": "12/16 썸네일 새 생성 시도 → v6 유지",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": false,
+    "up": false
+   }
+  },
+  {
+   "id": "sikppang",
+   "no": 7,
+   "name": "식빵 딸기케이크",
+   "title": [
+    "올 크리스마스엔 이거",
+    "초간단 식빵 딸기케이크"
+   ],
+   "cat": "디저트",
+   "status": "업로드 전",
+   "date": "",
+   "time": "",
+   "cards": [
+    {
+     "src": "img/sikppang_1.jpg",
+     "file": "sikppang_card1_v6.jpg"
+    },
+    {
+     "src": "img/sikppang_2.jpg",
+     "file": "sikppang_card2_v3.jpg"
+    },
+    {
+     "src": "img/sikppang_3.jpg",
+     "file": "sikppang_card3_v2.jpg"
+    },
+    {
+     "src": "img/sikppang_4.jpg",
+     "file": "sikppang_card4_v2.jpg"
+    }
+   ],
+   "caption": "",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/492285",
+   "ig": null,
+   "dm": null,
+   "kick": "동물성 생크림",
+   "note": "크리스마스 전에 올리는 게 좋음 [추정]",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": false,
+    "up": false
+   }
+  },
+  {
+   "id": "strawberry",
+   "no": 8,
+   "name": "딸기 찹쌀떡",
+   "title": [
+    "반 자르면 심쿵하는",
+    "딸기 찹쌀떡"
+   ],
+   "cat": "디저트",
+   "status": "업로드 전",
+   "date": "",
+   "time": "",
+   "cards": [
+    {
+     "src": "img/strawberry_1.jpg",
+     "file": "strawberry_card1_v6.jpg"
+    },
+    {
+     "src": "img/strawberry_2.jpg",
+     "file": "strawberry_card2_v6.jpg"
+    },
+    {
+     "src": "img/strawberry_3.jpg",
+     "file": "strawberry_card3_v6.jpg"
+    },
+    {
+     "src": "img/strawberry_4.jpg",
+     "file": "strawberry_card4_v6.jpg"
+    }
+   ],
+   "caption": "",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/492286",
+   "ig": null,
+   "dm": null,
+   "kick": "건식 찹쌀가루",
+   "note": "",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": false,
+    "up": false
+   }
+  }
+ ],
+ "insights": [
+  {
+   "d": "2026-12-13",
+   "who": "우땅이",
+   "tag": "슬롯",
+   "t": "레퍼런스(@sweet._.record)는 11/26 이후 하루 3개, 12:00 / 18:00 / 21:00(±30분), 4장 캐러셀만 올린다. 18시는 저녁 반찬·다이어트 한 끼, 12시·21시는 디저트.",
+   "c": "확인 (198개 분석)"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "우땅이",
+   "tag": "터진 유형",
+   "t": "터진 유형: 전자레인지·노밀가루 다이어트 디저트, 노오븐 냉장 굳히기 치즈케이크·무스, 프라이팬 10분 반찬, 추억 간식.",
+   "c": "확인"
+  },
+  {
+   "d": "2026-12-13",
+   "who": "도땅이",
+   "tag": "레시피",
+   "t": "레시피 노트처럼 될 수 있는 것만. 재료 5~11줄 전부 쿠팡으로 살 수 있고, 도구는 집에 있는 것(프라이팬·전자레인지·볼·냄비)만. 특수 틀 메뉴는 먼저 묻기.",
+   "c": "도땅이 지시"
+  },
+  {
+   "d": "2026-12-14",
+   "who": "도땅이",
+   "tag": "사진",
+   "t": "AI 티 줄인다고 채도 낮추고 그늘 넣으니 맛없어 보인다. 썸네일은 밝고 따뜻하게, 음식이 화면 85~90%.",
+   "c": "도땅이 지적"
+  },
+  {
+   "d": "2026-12-14",
+   "who": "도땅이",
+   "tag": "사진",
+   "t": "손은 진짜 손으로 먹는 메뉴만(호떡·찹쌀떡·빵). 케이크는 포크, 반찬은 젓가락.",
+   "c": "도땅이 지시"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "도땅이",
+   "tag": "일정",
+   "t": "급상승 아이템은 저녁 슬롯을 미뤄서라도 먼저 올린다. (양배추 계란전 17:49 업로드)",
+   "c": "도땅이 지시"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "도땅이",
+   "tag": "사진",
+   "t": "양배추: 조청 반사광은 시도했다가 포기. 기름 윤기가 과하면 모형처럼 보인다.",
+   "c": "도땅이 지적"
+  },
+  {
+   "d": "2026-12-15",
+   "who": "도땅이",
+   "tag": "제목",
+   "t": "두부강정은 밥도둑 아님 → \"프라이팬 10분 / 초간단 두부강정\". 밥도둑은 밥이랑 먹는 반찬에만.",
+   "c": "도땅이 지시 (밥도둑 기준은 우땅이 해석, 추정)"
+  },
+  {
+   "d": "2026-12-16",
+   "who": "도땅이",
+   "tag": "사진",
+   "t": "디저트 썸네일을 새 방식(무광·차분한 색)으로 다시 생성 → 맛없어 보임. 고구마는 v6 유지. 아몬드 슬라이스가 너무 얇거나(v7) 통으로 두꺼우면(v8 후보) 이상함.",
+   "c": "도땅이 지적"
+  },
+  {
+   "d": "2026-12-16",
+   "who": "도땅이",
+   "tag": "리서치",
+   "t": "같은 요리도 \"레시피\"로 검색해서 뜰 수도, \"다이어트\"로 뜰 수도, \"연예인 레시피\"로 뜰 수도 있다. 터진 이유를 볼 때 검색 앵글까지 본다.",
+   "c": "도땅이 지시"
+  },
+  {
+   "d": "2026-12-16",
+   "who": "도땅이",
+   "tag": "리서치",
+   "t": "후보마다 왜 터졌는지 스스로 분석하고, \"그럼 우리는 이걸 이렇게 바꿔서 → 이런 후킹·이미지 포인트·레시피\"까지 낸다. 인사이트는 티키타카하면서 쌓는다.",
+   "c": "도땅이 지시"
+  }
+ ]
+};

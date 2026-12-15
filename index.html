@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야미노트 운영 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--sub:#8a8078;--line:#ece5dc;--acc:#e8833a;--acc2:#fdf0e5;--ok:#2f9e5b;--okbg:#e8f6ee;--warn:#c98a00;--warnbg:#fff6dc;--bad:#c0453a;--badbg:#fdecea;--blue:#3a6fc0;--bluebg:#e9f0fb}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+header{position:sticky;top:0;z-index:10;background:#fffdf9;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;white-space:nowrap}header h1 small{color:var(--sub);font-weight:500;font-size:12px;margin-left:6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px}nav a.on{background:var(--acc2);color:var(--acc)}
+.sp{flex:1}button{font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--ink)}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:hover{filter:brightness(.97)}
+main{max-width:1240px;margin:0 auto;padding:20px}
+h2{font-size:20px;margin:4px 0 4px}h3{font-size:16px;margin:22px 0 8px}.lead{color:var(--sub);margin:0 0 16px}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f1ece6;color:#6c625a;margin:0 4px 4px 0;white-space:nowrap}
+.s-done{background:var(--okbg);color:var(--ok)}.s-sched{background:var(--bluebg);color:var(--blue)}.s-pre{background:var(--warnbg);color:var(--warn)}.s-photo{background:#f3e9fb;color:#8a4fc0}.s-sel{background:#f1ece6;color:#6c625a}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pcard{display:flex;gap:12px;text-decoration:none;color:inherit;align-items:flex-start}.pcard img{width:84px;height:105px;object-fit:cover;border-radius:8px;flex:none}
+.pcard b{display:block;font-size:14.5px}.muted{color:var(--sub);font-size:12.5px}
+/* calendar */
+.cal{display:grid;grid-template-columns:110px repeat(3,1fr) 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.cal>div{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;min-height:64px}.cal .hd{background:#fbf6ef;font-weight:700;font-size:12.5px;min-height:auto}
+.cal .dt{font-weight:700}.cal .dt small{display:block;color:var(--sub);font-weight:500}.cal .today{background:#fff8ef}
+.slot{display:flex;gap:7px;align-items:center;text-decoration:none;color:inherit;background:#fffdf9;border:1px solid var(--line);border-radius:9px;padding:5px;margin-bottom:5px}.slot img{width:34px;height:42px;object-fit:cover;border-radius:5px}.slot b{font-size:12.5px;display:block;line-height:1.3}
+.slot.mis{border-color:#f0c9a8;background:#fff6ee}.empty{color:#cbbfb3;font-size:12px}
+/* post detail */
+.steps{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}.step{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.step.on{border-color:var(--ok);background:var(--okbg)}.step b{display:block}
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cards4 figure{margin:0}.cards4 img{width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.cards4 label{display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:600;font-size:13px}
+textarea,input[type=text],input[type=date],select{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;background:#fff}textarea{min-height:56px;resize:vertical}
+pre.cap{white-space:pre-wrap;font-family:inherit;background:#fbf8f4;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px}.kv dt{color:var(--sub)}.kv dd{margin:0}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.two,.cards4{grid-template-columns:1fr 1fr}.cal{grid-template-columns:80px repeat(3,1fr)}.cal .oth{display:none}}
+/* candidates */
+.cand{display:grid;grid-template-columns:150px 1fr;gap:14px}.cand img{width:150px;border-radius:10px;border:1px solid var(--line)}
+.cand .why{background:#fbf8f4;border-radius:10px;padding:9px 11px;margin:8px 0}.cand .ours{background:var(--acc2);border-radius:10px;padding:9px 11px}
+.pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.ins{border-left:4px solid var(--line);padding:6px 12px;margin:8px 0;background:#fff;border-radius:0 10px 10px 0}.ins.me{border-color:var(--acc)}.ins.you{border-color:var(--blue)}
+.rb h4{margin:16px 0 6px;font-size:14.5px}.rb ul{margin:4px 0;padding-left:20px}.rb li{margin:3px 0}.rb table{border-collapse:collapse;width:100%;font-size:13px}.rb td,.rb th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.rb th{background:#fbf6ef}
+.lb{position:fixed;inset:0;background:rgba(20,16,12,.85);display:none;align-items:center;justify-content:center;z-index:50}.lb img{max-height:94vh;max-width:94vw;border-radius:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;display:none;z-index:60}
+a{color:var(--blue)}
+</style></head><body>
+<header><h1>야미노트 운영 대시보드<small id="upd"></small></h1>
+<nav id="nav"></nav><div class="sp"></div>
+<button class="pri" onclick="copyChanges()">바꾼 내용 복사 (우땅이 전달용)</button></header>
+<main id="app"></main>
+<div class="lb" id="lb" onclick="this.style.display='none'"><img id="lbimg"></div><div class="toast" id="toast"></div>
+<script src="data.js"></script><script src="candidates.js"></script>
+<script>
+const D=window.DATA, KEY='yammy-lab-v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');
+['sched','checks','notes','picks','candNotes','myIns'].forEach(k=>S[k]=S[k]||(k==='myIns'?[]:{}));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1800)};
+const zoom=src=>{$('#lbimg').src=src;$('#lb').style.display='flex'};
+const P=id=>D.posts.find(p=>p.id===id);
+const sched=p=>S.sched[p.id]||{date:p.date,time:p.time};
+const stCls={'업로드 완료':'s-done','예약 완료':'s-sched','업로드 전':'s-pre','사진 컨펌':'s-photo','레시피 선정':'s-sel'};
+const status=p=>{const c=S.checks[p.id]||{};if(p.status==='업로드 완료'||p.status==='예약 완료')return p.status;
+  const ph=[1,2,3,4].every(n=>c['photo'+n]);const pre=PRE.every((_,i)=>c['pre'+i]);
+  if(ph&&pre)return '업로드 준비 끝';return p.status};
+const PRE=['캡션: 체험 문장·해시태그·파트너스 문구 없음','첫 줄 "레시피 필요하신분은 ❤️ 남겨주세용"','카드 4장에 [광고] 표시','레시피 페이지 재료 링크·핵심 재료 확인','자동 DM 문구·레시피 버튼 확인','AI 레이블 OFF로 올리기','업로드 날짜·시간 정함'];
+const NAV=[['cal','일정'],['select','레시피 선정'],['posts','게시물'],['insights','인사이트'],['rules','사진 룰북'],['ops','운영 규칙'],['log','업로드 기록']];
+function route(){const h=location.hash.replace(/^#\/?/,'')||'cal';const [r,a]=h.split('/');
+  $('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#/${k}" class="${(r===k||(r==='post'&&k==='posts'))?'on':''}">${l}</a>`).join('');
+  $('#upd').textContent='데이터 '+D.updated;
+  const v={cal:vCal,select:vSelect,posts:vPosts,post:()=>vPost(a),insights:vIns,rules:vRules,ops:vOps,log:vLog}[r]||vCal;
+  $('#app').innerHTML=v();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+const dname=d=>{const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()} (${'일월화수목금토'[x.getDay()]})`};
+const slotOf=t=>{if(!t)return 'oth';const h=+t.split(':')[0];return h<15?'12':h<20?'18':'21'};
+const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+function vCal(){
+  const start=new Date('2026-12-15T00:00:00'),days=[];for(let i=0;i<14;i++){const x=new Date(start);x.setDate(x.getDate()+i);days.push(x.toISOString().slice(0,10).replace(/T.*/,''))}
+  const fix=d=>{const x=new Date(d+'T12:00:00Z');return x.toISOString().slice(0,10)};
+  const ds=[];for(let i=0;i<14;i++){const x=new Date(Date.UTC(2026,11,15+i));ds.push(x.toISOString().slice(0,10))}
+  const today=kst();
+  const un=D.posts.filter(p=>!sched(p).date);
+  const chip=p=>{const s=sched(p);const st=status(p);return `<a class="slot ${p.cat==='반찬'&&slotOf(s.time)!=='18'&&s.time?'mis':''}" href="#/post/${p.id}"><img src="${p.cards[0].src}"><span><b>${p.no}. ${esc(p.name)}</b><span class="chip ${stCls[st]||'s-pre'}">${st}</span>${s.time?`<span class="muted">${s.time}</span>`:''}</span></a>`};
+  let h=`<h2>일정</h2><p class="lead">게시물마다 날짜·시간은 <b>게시물</b> 탭에서 정해. 정한 건 여기 날짜별 칸에 바로 보여. 12시·21시는 디저트, 18시는 반찬 슬롯(레퍼런스 패턴). 반찬이 18시 밖에 있으면 주황 테두리.</p>`;
+  h+=`<div class="box" style="margin-bottom:14px"><b>날짜 미정 ${un.length}개</b><div class="row" style="margin-top:8px">${un.map(chip).join('')||'<span class="empty">없음</span>'}</div></div>`;
+  h+=`<div class="cal"><div class="hd">날짜</div><div class="hd">12시 · 디저트</div><div class="hd">18시 · 반찬</div><div class="hd">21시 · 디저트</div><div class="hd oth">기타 시각</div>`;
+  ds.forEach(d=>{const ps=D.posts.filter(p=>sched(p).date===d);const cell=k=>ps.filter(p=>slotOf(sched(p).time)===k).map(chip).join('')||'<span class="empty">비어 있음</span>';
+    h+=`<div class="dt ${d===today?'today':''}">${dname(d)}${d===today?'<small>오늘</small>':''}</div><div class="${d===today?'today':''}">${cell('12')}</div><div class="${d===today?'today':''}">${cell('18')}</div><div class="${d===today?'today':''}">${cell('21')}</div><div class="oth ${d===today?'today':''}">${cell('oth')}</div>`});
+  return h+'</div>'}
+function vPosts(){const order=['업로드 준비 끝','업로드 전','사진 컨펌','레시피 선정','예약 완료','업로드 완료'];
+  const ps=[...D.posts].sort((a,b)=>order.indexOf(status(a))-order.indexOf(status(b))||a.no-b.no);
+  return `<h2>게시물</h2><p class="lead">단계: ① 레시피 선정 → ② 사진 1·2·3·4 컨펌 → ③ 업로드 전(문구·레시피 컨펌) → ④ 업로드. 눌러서 컨펌하고 날짜·시간 정해줘.</p><div class="grid g4">`+
+  ps.map(p=>{const s=sched(p),st=status(p);return `<a class="box pcard" href="#/post/${p.id}"><img src="${p.cards[0].src}"><div><b>${p.no}. ${esc(p.name)}</b><span class="chip ${stCls[st]||'s-pre'}">${st}</span><span class="chip">${p.cat}</span><div class="muted">${s.date?dname(s.date)+' '+(s.time||'시간 미정'):'날짜 미정'}</div><div class="muted">${esc(p.title.join(' / '))}</div></div></a>`}).join('')+'</div>'}
+function vPost(id){const p=P(id);if(!p)return '없는 게시물';const c=S.checks[p.id]||{};const s=sched(p);const st=status(p);
+  const locked=p.status==='업로드 완료';
+  const ph=[1,2,3,4].every(n=>c['photo'+n]||locked||p.steps.photo);
+  const stepHtml=[['① 레시피 선정',true,'8개 메뉴 중 하나로 확정'],['② 사진 1~4 컨펌',p.steps.photo||[1,2,3,4].every(n=>c['photo'+n]),'12/15 최종 컨펌 기준'],['③ 업로드 전 컨펌',p.steps.pre||PRE.every((_,i)=>c['pre'+i]),'문구·레시피·DM'],['④ 업로드',p.steps.up,p.ig?'올라감':(p.status==='예약 완료'?'예약됨':'대기')]]
+    .map(([t,on,m])=>`<div class="step ${on?'on':''}"><b>${on?'✓ ':''}${t}</b><span class="muted">${m}</span></div>`).join('');
+  const times=['12:00','18:00','21:00'];
+  let h=`<p><a href="#/posts">← 게시물</a></p><h2>${p.no}. ${esc(p.name)} <span class="chip ${stCls[st]||'s-pre'}">${st}</span><span class="chip">${p.cat}</span></h2>
+  <p class="lead">썸네일 제목: <b>${esc(p.title[0])}</b> / <b style="color:#c98a00">${esc(p.title[1])}</b>${p.note?' · '+esc(p.note):''}</p><div class="steps">${stepHtml}</div>
+  <div class="box"><b>업로드 일정</b> ${locked?'<span class="muted">(이미 올라감)</span>':''}<div class="row" style="margin-top:8px">
+   <input type="date" style="width:170px" value="${s.date||''}" ${locked?'disabled':''} onchange="setSched('${p.id}','date',this.value)">
+   ${times.map(t=>`<button ${locked?'disabled':''} class="${s.time===t?'pri':''}" onclick="setSched('${p.id}','time','${t}')">${t}</button>`).join('')}
+   <input type="text" style="width:110px" placeholder="직접 (예 19:30)" value="${times.includes(s.time)?'':(s.time||'')}" ${locked?'disabled':''} onchange="setSched('${p.id}','time',this.value)">
+   ${S.sched[p.id]?`<span class="chip s-pre">이 브라우저에서 바꿈</span><button onclick="resetSched('${p.id}')">원래대로</button>`:''}</div>
+   ${p.cat==='반찬'&&s.time&&slotOf(s.time)!=='18'?'<p class="muted" style="color:#c0453a">반찬인데 18시 슬롯이 아니야 (레퍼런스는 18시 반찬)</p>':''}</div>
+  <h3>② 사진 1·2·3·4 컨펌</h3><div class="cards4">${p.cards.map((cd,i)=>`<figure><img src="${cd.src}" onclick="zoom('${cd.src}')"><div class="muted">${i+1}번 · ${esc(cd.file)}</div>
+   <label><input type="checkbox" ${c['photo'+(i+1)]||p.steps.photo?'checked':''} onchange="setChk('${p.id}','photo${i+1}',this.checked)"> 컨펌</label>
+   <textarea placeholder="${i+1}번 장 의견" onchange="setNote('${p.id}_c${i+1}',this.value)">${esc(S.notes[p.id+'_c'+(i+1)]||'')}</textarea></figure>`).join('')}</div>
+  <h3>③ 업로드 전 컨펌 (문구·레시피)</h3><div class="two"><div class="box"><div class="row"><b>캡션</b><span class="sp"></span>${p.caption?`<button onclick="copyText(P('${p.id}').caption)">복사</button>`:''}</div>
+   ${p.caption?`<pre class="cap">${esc(p.caption)}</pre>`:'<p class="muted">캡션 초안 아직 없음. 날짜 정하면 우땅이가 써서 올릴게.</p>'}
+   <p style="margin:10px 0 4px"><b>첫 댓글</b></p><pre class="cap">${esc(p.firstComment)}</pre>
+   <textarea style="margin-top:8px" placeholder="캡션 고칠 점" onchange="setNote('${p.id}_cap',this.value)">${esc(S.notes[p.id+'_cap']||'')}</textarea></div>
+   <div class="box"><dl class="kv"><dt>레시피 페이지</dt><dd><a href="${p.recipe}" target="_blank">${p.recipe.replace('https://','')}</a></dd>
+   <dt>핵심 재료</dt><dd>${esc(p.kick||'-')}</dd><dt>자동 DM</dt><dd>${p.dm?`<a target="_blank" href="https://moneying.biz/my/multilink/6185/dm/${p.dm}/edit">자동화 ${p.dm}</a>`:'게시물 올릴 때 연결'}</dd>
+   <dt>DM 1차</dt><dd class="muted">팔로우 안 한 사람: "레시피 보내드릴게요" + 팔로우 했어요 ✓ / 프로필 열기</dd><dt>DM 2차</dt><dd class="muted">"📌 ${esc(p.title.join(' '))} 레시피예요!" + 레시피 보기 버튼</dd></dl>
+   <div class="chk" style="margin-top:10px">${PRE.map((t,i)=>`<label><input type="checkbox" ${c['pre'+i]||p.steps.pre?'checked':''} onchange="setChk('${p.id}','pre${i}',this.checked)"> ${t}</label>`).join('')}</div></div></div>
+  <h3>④ 업로드</h3><div class="box">${p.ig?`<a href="${p.ig}" target="_blank">${p.ig}</a> · ${s.date?dname(s.date):''} ${s.time||''}`:(p.status==='예약 완료'?`${dname(s.date)} ${s.time} 예약됨 (우땅이 루틴)`:'아직 안 올림. 위 ②③ 컨펌 + 날짜 정하면 "바꾼 내용 복사"로 우땅이한테 보내줘.')}
+   <textarea style="margin-top:8px" placeholder="이 게시물 전체 의견" onchange="setNote('${p.id}',this.value)">${esc(S.notes[p.id]||'')}</textarea></div>`;
+  return h}
+function setSched(id,k,v){const p=P(id);S.sched[id]=S.sched[id]||{date:p.date,time:p.time};S.sched[id][k]=v;save();route();toast('일정 저장 (이 브라우저)')}
+function resetSched(id){delete S.sched[id];save();route()}
+function setChk(id,k,v){S.checks[id]=S.checks[id]||{};S.checks[id][k]=v;save();toast('저장됨')}
+function setNote(k,v){S.notes[k]=v;save();toast('저장됨')}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('복사됨'))}
+/* candidates */
+let fAngle='전체';
+function vSelect(){const C=window.CANDIDATES;
+  let h=`<h2>레시피 선정</h2><p class="lead">레퍼런스랑 비슷한 계정 + 호빵 저장함에서 최근에 터진 레시피. 우땅이가 <b>왜 터졌는지</b> 분석하고 <b>우리 버전(후킹·이미지 포인트·레시피)</b>을 붙였어. 선정/보류/패스 누르고 의견 남기면 인사이트로 쌓을게.</p>`;
+  if(!C)return h+`<div class="box">우땅이가 지금 모으는 중이야. 끝나면 여기 채워질 거야.</div>`;
+  const cs=C.candidates||[];const angles=['전체',...new Set(cs.flatMap(c=>c.angles||[]))];
+  h+=`<div class="box" style="margin-bottom:12px"><b>참고 계정 ${(C.accounts||[]).length}개</b><div style="margin-top:6px">${(C.accounts||[]).map(a=>`<span class="chip"><a href="https://www.instagram.com/${a.handle}/" target="_blank">@${esc(a.handle)}</a> ${a.followers?(' · '+a.followers):''}</span>`).join('')}</div></div>`;
+  h+=`<div class="row" style="margin-bottom:12px">${angles.map(a=>`<button class="${fAngle===a?'pri':''}" onclick="fAngle='${a}';route()">${esc(a)}</button>`).join('')}</div>`;
+  const list=cs.filter(c=>fAngle==='전체'||(c.angles||[]).includes(fAngle));
+  h+=`<div class="grid">`+list.map(c=>{const pk=S.picks[c.id]||'';const o=c.our_version||{};return `<div class="box cand">
+   <div>${c.thumb?`<img src="${c.thumb}" onclick="zoom('${c.thumb}')">`:''}</div><div>
+   <div class="row"><b style="font-size:15px">${esc(c.dish||c.card1_title||'')}</b>${c.source==='hopppangg_saved'?'<span class="chip s-photo">호빵 저장</span>':''}${c.overlap?`<span class="chip s-pre">우리 메뉴와 겹침</span>`:''}<span class="sp"></span>
+   <span class="pick">${['선정','보류','패스'].map(x=>`<button class="${pk===x?'on':''}" onclick="pick('${c.id}','${x}')">${x}</button>`).join(' ')}</span></div>
+   <div class="muted"><a href="${c.url}" target="_blank">@${esc(c.account)}</a> · ${esc(c.posted_at||'')} · 좋아요 <span class="num">${c.likes??'?'}</span> · 댓글 <span class="num">${c.comments??'?'}</span>${c.ratio?` · 계정 평균의 <span class="num">${c.ratio}배</span>`:''} · ${esc(c.confidence||'')}</div>
+   <div>${c.card1_title?`<span class="chip">제목: ${esc(c.card1_title)}</span>`:''}${(c.angles||[]).map(a=>`<span class="chip s-sched">${esc(a)}</span>`).join('')}${(c.search_keywords_checked||[]).map(a=>`<span class="chip">검색: ${esc(a)}</span>`).join('')}</div>
+   <div class="why"><b>왜 터졌나</b><br>${esc(c.why_hit||'')}</div>
+   <div class="ours"><b>우리 버전</b><br>후킹 제목: <b>${esc(o.hook_title_2lines||'')}</b><br>이미지 포인트: ${esc(o.image_points||'')}<br>레시피: ${esc(o.recipe_twist||'')}</div>
+   <textarea style="margin-top:8px" placeholder="도땅이 의견 (동의/반박/다른 각도)" onchange="setCand('${c.id}',this.value)">${esc(S.candNotes[c.id]||'')}</textarea></div></div>`}).join('')+'</div>';
+  return h}
+function pick(id,v){S.picks[id]=S.picks[id]===v?'':v;save();route()}
+function setCand(id,v){S.candNotes[id]=v;save();toast('저장됨')}
+/* insights */
+function vIns(){const all=[...D.insights.map(x=>({...x,src:'d'})),...S.myIns.map(x=>({...x,src:'m'}))].sort((a,b)=>b.d.localeCompare(a.d));
+  return `<h2>인사이트</h2><p class="lead">우땅이 분석(주황)이랑 도땅이 판단(파랑)을 쌓는 곳. 여기 적은 건 "바꾼 내용 복사"로 보내주면 우땅이가 다음 분석·사진 생성에 반영할게.</p>
+  <div class="box" style="margin-bottom:12px"><b>새 인사이트 적기</b><div class="row" style="margin-top:8px"><input id="insTag" type="text" style="width:120px" placeholder="태그 (사진/리서치…)"><input id="insT" type="text" style="flex:1" placeholder="예: 연예인 이름 들어간 레시피는 저장이 많다"><button class="pri" onclick="addIns()">추가</button></div></div>`+
+  all.map((x,i)=>`<div class="ins ${x.who==='우땅이'?'me':'you'}"><span class="chip">${x.d}</span><span class="chip">${esc(x.who)}</span>${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}${x.c?`<span class="muted">${esc(x.c)}</span>`:''}<div>${esc(x.t)}</div>${x.src==='m'?`<button style="margin-top:4px" onclick="delIns('${x.id}')">지우기</button>`:''}</div>`).join('')}
+function addIns(){const t=$('#insT').value.trim();if(!t)return;S.myIns.push({id:Date.now()+'',d:kst(),who:'도땅이',tag:$('#insTag').value.trim(),t,c:'이 브라우저에서 추가'});save();route()}
+function delIns(id){S.myIns=S.myIns.filter(x=>x.id!==id);save();route()}
+function vLog(){const ps=D.posts.filter(p=>p.ig||p.status==='예약 완료');
+  return `<h2>업로드 기록</h2><div class="box"><table class="rb" style="width:100%"><tr><th>#</th><th>메뉴</th><th>날짜·시각</th><th>게시물</th><th>레시피 페이지</th><th>자동 DM</th><th>메모</th></tr>`+
+  ps.map(p=>{const s=sched(p);return `<tr><td>${p.no}</td><td>${esc(p.name)}</td><td>${s.date?dname(s.date):''} ${s.time||''}</td><td>${p.ig?`<a href="${p.ig}" target="_blank">열기</a>`:'예약됨'}</td><td><a href="${p.recipe}" target="_blank">${p.recipe.split('/').pop()}</a></td><td>${p.dm||''}</td><td class="muted">${esc(p.note||'')}</td></tr>`}).join('')+'</table></div>'}
+function copyChanges(){const L=[];L.push('[야미노트 대시보드 변경 내용]');
+  for(const [id,s] of Object.entries(S.sched)){const p=P(id);if(p)L.push(`일정: ${p.no}. ${p.name} → ${s.date||'날짜 미정'} ${s.time||''}`)}
+  for(const [id,c] of Object.entries(S.checks)){const p=P(id);if(!p)continue;const ph=[1,2,3,4].filter(n=>c['photo'+n]);const pr=PRE.filter((_,i)=>c['pre'+i]);if(ph.length)L.push(`사진 컨펌: ${p.name} ${ph.join('·')}번`);if(pr.length)L.push(`업로드 전 체크: ${p.name} ${pr.length}/${PRE.length}`)}
+  for(const [k,v] of Object.entries(S.notes)){if(!v)continue;const [id,part]=k.split('_');const p=P(id);L.push(`의견 (${p?p.name:id}${part?' '+part.replace('c','')+(part==='cap'?'':'번 장'):''}): ${v}`)}
+  const C=window.CANDIDATES;for(const [id,v] of Object.entries(S.picks)){if(!v)continue;const c=C&&C.candidates.find(x=>x.id===id);L.push(`레시피 ${v}: ${c?(c.dish||c.card1_title)+' ('+c.url+')':id}`)}
+  for(const [id,v] of Object.entries(S.candNotes)){if(!v)continue;const c=C&&C.candidates.find(x=>x.id===id);L.push(`후보 의견 (${c?c.dish||c.card1_title:id}): ${v}`)}
+  S.myIns.forEach(x=>L.push(`인사이트 (${x.tag||'기타'}): ${x.t}`));
+  if(L.length===1)L.push('(바꾼 거 없음)');copyText(L.join('\n'))}
+function vRules(){return document.getElementById('tpl-rules').innerHTML}
+function vOps(){return document.getElementById('tpl-ops').innerHTML}
+route();
+</script>
+<template id="tpl-rules"><div class="rb"><h2>사진 생성 룰북</h2><p class="lead">레퍼런스 @sweet._.record 캐러셀 36개(4장 전부) 분석 + 도땅이 지적 모음. 우땅이가 사진 만들기 전에 매번 이 순서로 확인해.</p>
+<div class="box"><h4>카드 4장 역할</h4><table><tr><th>장</th><th>역할</th><th>디저트</th><th>반찬</th></tr>
+<tr><td>1번</td><td>완성 + 제목 2줄 (썸네일)</td><td>둥근 스텐 볼 + 구겨진 종이호일, 음식 85~90%, 단면·한입 자국은 위·가운데 (아래 30%는 제목 자리)</td><td>스텐 볼만, 소복하게</td></tr>
+<tr><td>2번</td><td>들어 올린 클로즈업 (글씨 상자 아래)</td><td>한 조각을 화면 60%로 들어 올림. 손으로 먹는 메뉴만 손(엄지+손가락 1~2개), 케이크는 포크</td><td>젓가락이 오른쪽 위에서 대각선으로, 손 안 보임</td></tr>
+<tr><td>3번</td><td>과정 6컷 2×3 (글씨 상자는 3·4칸과 5·6칸 경계)</td><td colspan="2">위에서 바로, 그릇 하나가 칸을 꽉. 한 줄 = 같은 그릇 전/후. 마지막 칸은 완성품</td></tr>
+<tr><td>4번</td><td>단면·먹는 컷 + "레시피는 ♥ 남겨주시면 보내드릴게요"</td><td>한입 베어 문 조각 (손 또는 포크)</td><td>젓가락, 2번과 다른 한 입·다른 방향</td></tr></table>
+<h4>썸네일 제목</h4><ul><li>공식: [도구·시간·식감 한 줄] + [요리 이름]. 윗줄 7~10자, 아랫줄 5~8자, 문장부호 없음</li><li>예: 전자레인지 2분 / 저칼로리 초코샌드, 튀긴것 같이 바삭한 / 배추전 레시피</li><li>글씨: 프리텐다드 Bold 124px(1080폭), 가운데 정렬, 윗줄 흰색, 아랫줄 노랑(253,204,74), 테두리 없이 옅은 그림자. [광고]는 왼쪽 위(22,18), @yammy._.note 위 가운데</li><li>"밥도둑"은 밥이랑 먹는 반찬에만 (두부강정 X, 12/15)</li></ul>
+<h4>2~4번 장 글씨 상자</h4><ul><li>온글잎 콘콘체 51px, 줄간격 72, 둥근 흰 상자(모서리 14), 가운데 강조 줄에 핑크 형광펜, 2~3줄 가벼운 반말</li></ul>
+<h4>색·질감 (도땅이 지적 모음)</h4><ul>
+<li><b>맛있어 보이는 게 1순위.</b> 채도 낮추고 그늘 넣으면 "맛없어 보인다" (12/14). 디저트 썸네일을 무광·차분하게 새로 뽑은 것도 맛없어 보여서 v6 유지 (12/16)</li>
+<li>반찬(양배추 계란전)은 새로 생성 + 가벼운 후처리가 통했음: 밝기 120~130, 흰 부분 크림색, 채도 S90 ≤ 96~98, 선명도 15~20, 노이즈 추가 금지 (12/15)</li>
+<li>고쳐 쓰기를 여러 번 누적하면 플라스틱 질감이 됨 → 고칠 게 많으면 새로 생성</li>
+<li>기름 윤기 과하면 모형처럼 보임. 조청 반사광은 시도했다가 포기 (12/15)</li>
+<li>아몬드 슬라이스는 너무 얇은 조각(종잇장)도, 통으로 두꺼운 반쪽도 이상함 → 시판 슬라이스 그대로 (12/16)</li>
+<li>깨는 1·2·4번에 흩뿌리고 3번(과정)엔 안 뿌림 (양배추)</li></ul>
+<h4>손·소품·크기</h4><ul><li>손은 진짜 손으로 먹는 메뉴만(호떡, 찹쌀떡, 쿠키, 브라우니, 빵). 케이크·치즈케이크는 포크, 반찬은 젓가락 (12/14)</li>
+<li>도구는 꼭 필요한 칸에만. 칼·여분 그릇·행주 금지. 공중에 뜬 젓가락·포크 금지(그릇에 걸치거나 손에)</li>
+<li>도구 크기는 실제 cm로: 실리콘 주걱 27, 디저트 포크 15, 밥숟가락 19, 젓가락 22, 볼 22, 접시 20, 밥그릇 11. 손잡이는 화면 밖으로</li>
+<li>같은 도구는 칸이 바뀌어도 같은 크기. 같은 위치·각도로 복붙 금지</li>
+<li>재료는 그릇 대비 실제 크기. 손으로 썬 재료는 크기·모양 제각각</li></ul>
+<h4>과정 6컷</h4><ul><li>맞출 것: 그릇·카메라·도구 크기·재료 개수·모양 / 바뀔 것: 재료 배치(볶으면 움직임)</li><li>색은 조리 흐름대로 이어짐. 앞 단계 칸에 아직 안 만든 완성품 금지</li><li>재료 모양 유지(감자채가 국수처럼 변하면 안 됨)</li><li>4번 장 만들 때 2번 장을 참고로 넣으면 같은 한 입이 복사됨 → 1번 장만 참고로</li></ul>
+<h4>보여주기 전 체크리스트</h4><ul><li>손이 가이드대로인가 · 손가락 어색하지 않나</li><li>도구 크기 일정 · 색 흐름 · 떠 있는 도구 없음</li><li>재료 도장 찍은 듯 똑같지 않나 · 칸마다 개수·순서 맞나</li><li>칼·여분 소품 없음 · 1번 음식과 2·3·4번 음식이 같은 음식으로 보이나</li></ul>
+<h4>일하는 방식</h4><ul><li>뚜렷한 어색함(색 튐, 크기 불일치, 떠 있는 도구)은 묻지 말고 고쳐서 보여준다. 취향 갈리는 것만 묻기</li><li>여러 개 만들 땐 1개 먼저 보여주고 컨펌 후 나머지. 수정본은 새 파일명(v번호)</li></ul></div></div></template>
+<template id="tpl-ops"><div class="rb"><h2>운영 규칙</h2><div class="box">
+<h4>업로드</h4><ul><li>하루 3개: 12:00 디저트 / 18:00 반찬·다이어트 한 끼 / 21:00 디저트. 급상승 아이템은 저녁 슬롯을 미뤄서라도 먼저</li><li>인스타 웹엔 예약 기능이 없어서 우땅이가 시간 맞춰 직접 올림 (ig-yammy 서브프로필, 개인 계정 hopppangg는 절대 안 씀)</li><li>4장 4:5, AI 레이블 OFF, 위치·공동작업자·해시태그 없음</li><li>첫 댓글: "레시피 필요하신분은 ❤️ 남겨주세용"</li></ul>
+<h4>캡션</h4><ul><li>첫 줄 "레시피 필요하신분은 ❤️ 남겨주세용" → 빈 줄 → 2줄 소개 → ⠀ → 2줄 맛 설명 → ⠀ → 2줄 추천</li><li>체험 문장("만들어 먹는 중", "엄마가 알려준") 금지, 해시태그 금지, 파트너스 문구는 캡션에 안 넣음(카드 [광고] + 레시피 페이지)</li></ul>
+<h4>레시피 페이지 (머닝)</h4><ul><li>moneying.biz/link/yammy_note, 레시피 번호 = 게시물 번호. 재료마다 쿠팡 파트너스 링크, 핵심 재료(비밀 재료) 1개 맨 위</li><li>선택 재료는 "(선택 토핑)" 표시. 단계·꿀팁 꾸미기 ON</li><li>레시피 원문 문장은 그대로 쓰지 않고 양·순서만 참고해서 새로 씀</li></ul>
+<h4>자동 DM (머닝)</h4><ul><li>모든 댓글 → 1차·2차 구분(팔로우 확인). 댓글 자동 답글 ON</li><li>1차: "레시피 보내드릴게요" + 팔로우 했어요 ✓ / 프로필 열기. 미확인 안내: "아직 팔로우가 확인되지 않았어요 🥲 야미노트를 팔로우하신 뒤, 위 메시지의 '팔로우 했어요 ✓'를 다시 눌러주세요!"</li><li>2차: "📌 [제목] 레시피예요!" + "재료랑 만드는 법은 아래 버튼에 정리해뒀어요 :)" + 레시피 보기 버튼 + 썸네일</li><li>게시물 올리기 직전에 "다음 게시물"로 켜두거나, 올린 뒤 "특정 게시물"로 연결</li><li>머닝 PRO 무료체험 12/20 10:00 종료 → 구독 여부 결정 필요</li></ul>
+<h4>도땅이 할 일</h4><ul><li>폰 앱에서 프로필 링크 칸에 moneying.biz/link/yammy_note 넣기 (웹에선 불가)</li><li>다른 계정으로 하트 댓글 달아서 DM 테스트</li></ul></div></div></template>
+</body></html>
