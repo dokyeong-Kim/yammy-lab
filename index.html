@@ -135,7 +135,7 @@ function vSelect(){const C=window.CANDIDATES;
   const list=cs.filter(c=>fAngle==='전체'||(c.angles||[]).includes(fAngle));
   h+=`<div class="grid">`+list.map(c=>{const pk=S.picks[c.id]||'';const o=c.our_version||{};return `<div class="box cand">
    <div>${c.thumb?`<img src="${c.thumb}" onclick="zoom('${c.thumb}')">`:''}</div><div>
-   <div class="row"><b style="font-size:15px">${esc(c.dish||c.card1_title||'')}</b>${c.source==='hopppangg_saved'?'<span class="chip s-photo">호빵 저장</span>':''}${c.overlap?`<span class="chip s-pre">우리 메뉴와 겹침</span>`:''}<span class="sp"></span>
+   <div class="row"><b style="font-size:15px">${esc(c.dish||c.card1_title||'')}</b>${c.source!=='ref'?'<span class="chip s-photo">호빵 저장</span>':''}${c.overlap?`<span class="chip s-pre">${esc(c.overlap)}</span>`:''}<span class="sp"></span>
    <span class="pick">${['선정','보류','패스'].map(x=>`<button class="${pk===x?'on':''}" onclick="pick('${c.id}','${x}')">${x}</button>`).join(' ')}</span></div>
    <div class="muted"><a href="${c.url}" target="_blank">@${esc(c.account)}</a> · ${esc(c.posted_at||'')} · 좋아요 <span class="num">${c.likes??'?'}</span> · 댓글 <span class="num">${c.comments??'?'}</span>${c.ratio?` · 계정 평균의 <span class="num">${c.ratio}배</span>`:''} · ${esc(c.confidence||'')}</div>
    <div>${c.card1_title?`<span class="chip">제목: ${esc(c.card1_title)}</span>`:''}${(c.angles||[]).map(a=>`<span class="chip s-sched">${esc(a)}</span>`).join('')}${(c.search_keywords_checked||[]).map(a=>`<span class="chip">검색: ${esc(a)}</span>`).join('')}</div>
