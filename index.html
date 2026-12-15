@@ -180,7 +180,7 @@ function vSelect2(C){const cs=C.candidates;const H=C.hypotheses;
   return h}
 const CTA4='레시피는 ♥ 남겨주시면 보내드릴게요';
 function list0(cs,f){return cs.filter(c=>f==='전체'||(f==='우리 버전 있는 것'?c.ours:(c.hyp||[]).includes(f)))}
-function showCands(f){fAngle=f;route._keep=true;route();const e=document.getElementById('cands');if(e)e.scrollIntoView()}
+function showCands(f){fAngle=f;route._keep=true;route();const e=document.getElementById('cands');if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-12)}
 function setHyp(id,v){S.picks['hyp_'+id]=v;save();route._keep=true;route();toast('저장됨')}
 function pick(id,v){S.picks[id]=S.picks[id]===v?'':v;save();route._keep=true;route()}
 function setCand(id,v){S.candNotes[id]=v;save();toast('저장됨')}
