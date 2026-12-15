@@ -1,5 +1,5 @@
 window.DATA={
- "updated": "2026-12-16 02:30",
+ "updated": "2026-12-16 03:10",
  "posts": [
   {
    "id": "hotteok",
@@ -12,7 +12,7 @@ window.DATA={
    "cat": "디저트",
    "status": "업로드 완료",
    "date": "2026-12-15",
-   "time": "12:33",
+   "time": "12:32",
    "cards": [
     {
      "src": "img/hotteok_1.jpg",
@@ -43,7 +43,14 @@ window.DATA={
     "photo": true,
     "pre": true,
     "up": true
-   }
+   },
+   "stats": {
+    "likes": 1,
+    "comments": 5,
+    "views": null,
+    "at": "2026-12-16 03:00"
+   },
+   "hyp": "기준선"
   },
   {
    "id": "chadol",
@@ -56,7 +63,7 @@ window.DATA={
    "cat": "반찬",
    "status": "업로드 완료",
    "date": "2026-12-15",
-   "time": "",
+   "time": "13:14",
    "cards": [
     {
      "src": "img/chadol_1.jpg",
@@ -81,13 +88,20 @@ window.DATA={
    "ig": "https://www.instagram.com/p/Dg9JR9CEpV8/",
    "dm": 134953,
    "kick": "",
-   "note": "18시 예정이었는데 일찍 올림(정확한 시각 기록 없음)",
+   "note": "18시 예정이었는데 13:14에 같이 올림",
    "steps": {
     "select": true,
     "photo": true,
     "pre": true,
     "up": true
-   }
+   },
+   "stats": {
+    "likes": 0,
+    "comments": 1,
+    "views": null,
+    "at": "2026-12-16 03:00"
+   },
+   "hyp": "기준선"
   },
   {
    "id": "gyul",
@@ -100,7 +114,7 @@ window.DATA={
    "cat": "디저트",
    "status": "업로드 완료",
    "date": "2026-12-15",
-   "time": "",
+   "time": "13:14",
    "cards": [
     {
      "src": "img/gyul_1.jpg",
@@ -125,13 +139,20 @@ window.DATA={
    "ig": "https://www.instagram.com/p/Dg9JYHwEndp/",
    "dm": 134956,
    "kick": "",
-   "note": "21시 예정이었는데 일찍 올림(정확한 시각 기록 없음)",
+   "note": "21시 예정이었는데 13:14에 같이 올림",
    "steps": {
     "select": true,
     "photo": true,
     "pre": true,
     "up": true
-   }
+   },
+   "stats": {
+    "likes": 1,
+    "comments": 3,
+    "views": null,
+    "at": "2026-12-16 03:00"
+   },
+   "hyp": "기준선"
   },
   {
    "id": "yangbaechu",
@@ -144,7 +165,7 @@ window.DATA={
    "cat": "반찬",
    "status": "업로드 완료",
    "date": "2026-12-15",
-   "time": "17:49",
+   "time": "17:40",
    "cards": [
     {
      "src": "img/yangbaechu_1.jpg",
@@ -175,7 +196,14 @@ window.DATA={
     "photo": true,
     "pre": true,
     "up": true
-   }
+   },
+   "stats": {
+    "likes": 0,
+    "comments": 1,
+    "views": null,
+    "at": "2026-12-16 03:00"
+   },
+   "hyp": "H2 식감 약속 (1회차)"
   },
   {
    "id": "dubu",
@@ -432,5 +460,6 @@ window.DATA={
    "t": "후보마다 왜 터졌는지 스스로 분석하고, \"그럼 우리는 이걸 이렇게 바꿔서 → 이런 후킹·이미지 포인트·레시피\"까지 낸다. 인사이트는 티키타카하면서 쌓는다.",
    "c": "도땅이 지시"
   }
- ]
+ ],
+ "statsNote": "좋아요·댓글은 공개 프로필에서 읽은 값(12/16 03:00). 댓글엔 우리 첫 댓글 1개가 포함돼 있어. 조회수·저장·공유는 계정 주인만 볼 수 있어서 연결 방식 정해야 함."
 };
