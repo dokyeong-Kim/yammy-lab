@@ -1,5 +1,5 @@
 window.DATA={
- "updated": "2026-12-16 09:50",
+ "updated": "2026-12-16 14:23",
  "posts": [
   {
    "id": "hotteok",
@@ -483,19 +483,19 @@ window.DATA={
    "cards": [
     {
      "src": "img/eggbread_1.jpg",
-     "file": "eggbread_card1_v1.jpg"
+     "file": "eggbread_card1_v4.jpg"
     },
     {
      "src": "img/eggbread_2.jpg",
-     "file": "eggbread_card2_v2.jpg"
+     "file": "eggbread_card2_v3.jpg"
     },
     {
      "src": "img/eggbread_3.jpg",
-     "file": "eggbread_card3_v2.jpg"
+     "file": "eggbread_card3_v3.jpg"
     },
     {
      "src": "img/eggbread_4.jpg",
-     "file": "eggbread_card4_v2.jpg"
+     "file": "eggbread_card4_v3.jpg"
     }
    ],
    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 한 톨 없이 만드는\n폭신폭신 노밀가루 계란빵 레시피예요🥚\n⠀\n계란 흰자로 머랭을 단단하게 쳐서 그릭요거트 반죽에 살살 섞고\n에어프라이어 160도에 15분만 돌려주면 끝이에요\n⠀\n한 입 베어 물면 속이 구름처럼 폭신해서\n흰쌀밥 대신 가볍게 한 끼 챙기고 싶을 때 추천해 드려요 :)",
@@ -517,7 +517,7 @@ window.DATA={
    "no": 12,
    "name": "라이스페이퍼 김밥",
    "title": [
-    "밥 없이 만드는",
+    "밥 없이도 든든한",
     "라이스페이퍼 김밥"
    ],
    "cat": "반찬",
@@ -527,7 +527,7 @@ window.DATA={
    "cards": [
     {
      "src": "img/kimbap_1.jpg",
-     "file": "kimbap_card1_v1.jpg"
+     "file": "kimbap_card1_v3.jpg"
     },
     {
      "src": "img/kimbap_2.jpg",
@@ -550,6 +550,270 @@ window.DATA={
    "dm": 136530,
    "kick": "땅콩버터",
    "note": "루틴 pZLmTDs7cLssBlVV가 11:48에 시작해서 올림. 자동 DM은 11:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "chococheese",
+   "no": 13,
+   "name": "초코치즈케이크",
+   "title": [
+    "생크림 없이 꾸덕한",
+    "초코치즈케이크"
+   ],
+   "cat": "디저트",
+   "status": "예약 완료",
+   "date": "2026-12-17",
+   "time": "15:00",
+   "cards": [
+    {
+     "src": "img/chococheese_1.jpg",
+     "file": "chococheese_card1_v1.jpg"
+    },
+    {
+     "src": "img/chococheese_2.jpg",
+     "file": "chococheese_card2_v1.jpg"
+    },
+    {
+     "src": "img/chococheese_3.jpg",
+     "file": "chococheese_card3_v1.jpg"
+    },
+    {
+     "src": "img/chococheese_4.jpg",
+     "file": "chococheese_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n생크림 없이 그릭요거트로 만드는\n꾸덕한 노오븐 초코치즈케이크 레시피예요🍫\n⠀\n오레오 바닥 깔고 녹인 초코랑 크림치즈, 그릭요거트만 섞어서\n냉장고에 굳히기만 하면 돼서 오븐이 없어도 괜찮아요\n⠀\n포크로 떠도 모양이 안 무너질 만큼 꾸덕해서\n카페 케이크 생각날 때 만들어 보세요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/495109",
+   "ig": null,
+   "dm": 136897,
+   "kick": "그릭요거트",
+   "note": "루틴 mqqELpS5IgfvzYR1가 14:48에 시작해서 올림. 자동 DM은 14:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "spinachegg",
+   "no": 14,
+   "name": "시금치 계란구이",
+   "title": [
+    "채소 안 먹는 아이도",
+    "시금치 계란구이"
+   ],
+   "cat": "아침",
+   "status": "예약 완료",
+   "date": "2026-12-18",
+   "time": "08:00",
+   "cards": [
+    {
+     "src": "img/spinachegg_1.jpg",
+     "file": "spinachegg_card1_v3.jpg"
+    },
+    {
+     "src": "img/spinachegg_2.jpg",
+     "file": "spinachegg_card2_v3.jpg"
+    },
+    {
+     "src": "img/spinachegg_3.jpg",
+     "file": "spinachegg_card3_v3.jpg"
+    },
+    {
+     "src": "img/spinachegg_4.jpg",
+     "file": "spinachegg_card4_v3.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n채소 안 먹는 아이도 잘 먹는\n시금치 치즈 계란구이 레시피예요🥚\n⠀\n시금치를 잘게 다져서 계란이랑 치즈에 섞어 구우면\n치즈가 시금치 맛을 감싸줘서 티가 거의 안 나요\n⠀\n프라이팬 하나로 10분이면 끝나서\n바쁜 아침에 든든하게 챙기기 좋아요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/495435",
+   "ig": null,
+   "dm": 137099,
+   "kick": "모짜렐라 치즈",
+   "note": "루틴 vLBixVlxj7b9ntu5가 07:48에 시작해서 올림. 자동 DM은 07:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "brulee",
+   "no": 18,
+   "name": "브륄레 치즈케이크",
+   "title": [
+    "오븐 없이 만드는",
+    "브륄레 치즈케이크"
+   ],
+   "cat": "디저트",
+   "status": "예약 완료",
+   "date": "2026-12-18",
+   "time": "12:00",
+   "cards": [
+    {
+     "src": "img/brulee_1.jpg",
+     "file": "brulee_card1_v1.jpg"
+    },
+    {
+     "src": "img/brulee_2.jpg",
+     "file": "brulee_card2_v1.jpg"
+    },
+    {
+     "src": "img/brulee_3.jpg",
+     "file": "brulee_card3_v1.jpg"
+    },
+    {
+     "src": "img/brulee_4.jpg",
+     "file": "brulee_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n오븐도 토치도 없이 만드는\n브륄레 치즈케이크 레시피예요🍮\n⠀\n크림치즈 반죽을 냉장고에 굳히고\n먹기 직전에 윗면 설탕을 불에 달군 숟가락으로 꾹 눌러 지져주면 끝이에요\n⠀\n포크로 톡 깨면 바삭한 설탕 아래 꾸덕한 치즈가 나와서\n카페 디저트 느낌 그대로예요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/495442",
+   "ig": null,
+   "dm": 137102,
+   "kick": "판젤라틴",
+   "note": "루틴 P1qYwgreN3WsAfZw가 11:48에 시작해서 올림. 자동 DM은 11:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "cupeggbread",
+   "no": 15,
+   "name": "종이컵 구름 계란빵",
+   "title": [
+    "종이컵 하나로",
+    "1분 구름 계란빵"
+   ],
+   "cat": "간식",
+   "status": "예약 완료",
+   "date": "2026-12-18",
+   "time": "15:00",
+   "cards": [
+    {
+     "src": "img/cupeggbread_1.jpg",
+     "file": "cupeggbread_card1_v3.jpg"
+    },
+    {
+     "src": "img/cupeggbread_2.jpg",
+     "file": "cupeggbread_card2_v3.jpg"
+    },
+    {
+     "src": "img/cupeggbread_3.jpg",
+     "file": "cupeggbread_card3_v3.jpg"
+    },
+    {
+     "src": "img/cupeggbread_4.jpg",
+     "file": "cupeggbread_card4_v3.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n볼도 틀도 없이 종이컵 하나로 만드는\n1분 구름 계란빵 레시피예요🥚\n⠀\n종이컵에 계란, 우유, 핫케이크 가루 넣고 젓가락으로 섞어서\n전자레인지에 1분만 돌려주면 끝이라 설거지할 게 없어요\n⠀\n손으로 가르면 속이 구름처럼 폭신해서\n바쁜 아침이나 아이 간식으로 딱이에요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/495437",
+   "ig": null,
+   "dm": 137103,
+   "kick": "핫케이크 가루",
+   "note": "루틴 ADqQYKskLjL4daCv가 14:48에 시작해서 올림. 자동 DM은 14:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "baechujeon",
+   "no": 17,
+   "name": "알배추전",
+   "title": [
+    "튀긴것 같이 바삭한",
+    "알배추전"
+   ],
+   "cat": "반찬",
+   "status": "예약 완료",
+   "date": "2026-12-18",
+   "time": "18:00",
+   "cards": [
+    {
+     "src": "img/baechujeon_1.jpg",
+     "file": "baechujeon_card1_v1.jpg"
+    },
+    {
+     "src": "img/baechujeon_2.jpg",
+     "file": "baechujeon_card2_v1.jpg"
+    },
+    {
+     "src": "img/baechujeon_3.jpg",
+     "file": "baechujeon_card3_v1.jpg"
+    },
+    {
+     "src": "img/baechujeon_4.jpg",
+     "file": "baechujeon_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n알배추 한 통으로 바삭하게 부치는\n초간단 알배추전 레시피예요🥬\n⠀\n반죽에 전분을 섞고 얼음물로 만들어주면\n가장자리가 튀긴 것처럼 바삭하고 속은 배추 단맛이 촉촉하게 살아 있어요\n⠀\n배추 남았을 때 막걸리 안주나 저녁 반찬으로 딱이에요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/495440",
+   "ig": null,
+   "dm": 137104,
+   "kick": "감자전분",
+   "note": "루틴 7RafpM7HlFeQrMv7가 17:48에 시작해서 올림. 자동 DM은 17:50에 예약으로 켜져서 다음 게시물에 붙음",
+   "steps": {
+    "select": true,
+    "photo": true,
+    "pre": true,
+    "up": false
+   }
+  },
+  {
+   "id": "mumochi",
+   "no": 16,
+   "name": "무 모찌전",
+   "title": [
+    "밀가루 없이 무로만",
+    "쫀득 무 모찌전"
+   ],
+   "cat": "간식",
+   "status": "예약 완료",
+   "date": "2026-12-18",
+   "time": "21:00",
+   "cards": [
+    {
+     "src": "img/mumochi_1.jpg",
+     "file": "mumochi_card1_v1.jpg"
+    },
+    {
+     "src": "img/mumochi_2.jpg",
+     "file": "mumochi_card2_v1.jpg"
+    },
+    {
+     "src": "img/mumochi_3.jpg",
+     "file": "mumochi_card3_v1.jpg"
+    },
+    {
+     "src": "img/mumochi_4.jpg",
+     "file": "mumochi_card4_v1.jpg"
+    }
+   ],
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루도 물도 없이 무 하나로 부치는\n쫀득쫀득 무 모찌전 레시피예요🥢\n⠀\n무를 곱게 갈아서 물기 짜고 감자전분만 넣어 반죽한 다음\n노릇하게 구워주면 겉은 바삭, 속은 모찌처럼 쫀득해요\n⠀\n겨울 무가 달 때 만들면 더 맛있고\n반찬으로도 간식으로도 좋아요 :)",
+   "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
+   "recipe": "https://moneying.biz/link/yammy_note/recipe/495438",
+   "ig": null,
+   "dm": 137106,
+   "kick": "감자전분",
+   "note": "루틴 4zMrG1nAiz6sYxIv가 20:48에 시작해서 올림. 자동 DM은 20:50에 예약으로 켜져서 다음 게시물에 붙음. 21시는 원래 디저트 칸인데 12/18엔 디저트가 브륄레 1개뿐이라 무 모찌전(반찬·간식)을 넣음",
    "steps": {
     "select": true,
     "photo": true,
