@@ -81,7 +81,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'')||'cal';const [r,a]=h.
   const y=window.scrollY;$('#app').innerHTML=v();window.scrollTo(0,route._keep?y:0);route._keep=false}
 window.addEventListener('hashchange',route);
 const dname=d=>{const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()} (${'일월화수목금토'[x.getDay()]})`};
-const slotOf=t=>{if(!t)return 'oth';const h=+t.split(':')[0];return h<16?'12':h<20?'18':'21'};
+const slotOf=t=>{if(!t)return 'oth';const h=+t.split(':')[0];return h<10?'08':h<14?'12':h<17?'15':h<20?'18':'21'};
 const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 function vCal(){
   const ds=[];for(let i=0;i<28;i++){const x=new Date(Date.UTC(2026,11,15+i));ds.push(x.toISOString().slice(0,10))}
@@ -89,10 +89,10 @@ function vCal(){
   const today=kst();
   const un=D.posts.filter(p=>!sched(p).date);
   const chip=p=>{const s=sched(p);const st=status(p);return `<a class="slot ${p.cat==='반찬'&&slotOf(s.time)!=='18'&&s.time?'mis':''}" href="#/post/${p.id}"><img src="${p.cards[0].src}"><span><b>${p.no}. ${esc(p.name)}</b><span class="chip ${stCls[st]||'s-pre'}">${st}</span>${s.time?`<span class="muted">${s.time}</span>`:''}</span></a>`};
-  let h=`<h2>일정</h2><p class="lead">게시물마다 날짜·시간은 <b>게시물</b> 탭에서 정해. 정한 건 여기 날짜별 칸에 바로 보여. 12시·21시는 디저트, 18시는 반찬 슬롯(레퍼런스 패턴). 반찬이 18시 밖에 있으면 주황 테두리.</p>`;
+  let h=`<h2>일정</h2><p class="lead">게시물마다 날짜·시간은 <b>게시물</b> 탭에서 정해. 정한 건 여기 날짜별 칸에 바로 보여. 하루 5개(12/16~): 08시 아침, 12시·21시 디저트, 15시 간식, 18시 반찬. 12·18·21시는 레퍼런스 패턴, 08·15시는 우땅이 추정. 반찬이 18시 밖에 있으면 주황 테두리.</p>`;
   h+=`<div class="box" style="margin-bottom:14px"><b>날짜 미정 ${un.length}개</b><div class="row" style="margin-top:8px">${un.map(chip).join('')||'<span class="empty">없음</span>'}</div></div>`;
-  const rows=[['12','12시 · 디저트'],['18','18시 · 반찬'],['21','21시 · 디저트'],['oth','시간 미정']];
-  h+=`<p class="muted">← 옆으로 넘기면 지난 업로드(12/15부터)도 보여. 오늘 칸이 주황색. 실제 올린 시각 기준이라 차돌·귤은 13:14로 12시 줄에 있어.</p><div class="hs"><table><tr><th class="rh">시간대</th>${ds.map(d=>`<th class="${d===today?'today':''}">${dname(d)}${d===today?' · 오늘':''}</th>`).join('')}</tr>`;
+  const rows=[['08','08시 · 아침'],['12','12시 · 디저트'],['15','15시 · 간식'],['18','18시 · 반찬'],['21','21시 · 디저트'],['oth','시간 미정']];
+  h+=`<p class="muted">← 옆으로 넘기면 지난 업로드(12/15부터)도 보여. 오늘 칸이 주황색. 실제 올린 시각 기준이라 차돌·귤은 13:14로 12시 줄에 있어(10~13시 = 12시 줄).</p><div class="hs"><table><tr><th class="rh">시간대</th>${ds.map(d=>`<th class="${d===today?'today':''}">${dname(d)}${d===today?' · 오늘':''}</th>`).join('')}</tr>`;
   rows.forEach(([k,l])=>{h+=`<tr><td class="rh">${l}</td>`+ds.map(d=>{const ps=D.posts.filter(p=>sched(p).date===d&&slotOf(sched(p).time)===k);return `<td class="${d===today?'today':(d<today?'past':'')}">${ps.map(chip).join('')||'<span class="empty">·</span>'}</td>`}).join('')+'</tr>'});
   return h+'</table></div>'}
 function vPosts(){const order=['업로드 준비 끝','업로드 전','사진 컨펌','레시피 선정','예약 완료','업로드 완료'];

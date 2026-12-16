@@ -1,5 +1,5 @@
 window.DATA={
- "updated": "2026-12-16 05:40",
+ "updated": "2026-12-16 09:50",
  "posts": [
   {
    "id": "hotteok",
@@ -258,9 +258,9 @@ window.DATA={
     "노밀가루 고구마케이크"
    ],
    "cat": "디저트",
-   "status": "업로드 전",
-   "date": "",
-   "time": "",
+   "status": "예약 완료",
+   "date": "2026-12-17",
+   "time": "08:00",
    "cards": [
     {
      "src": "img/goguma_1.jpg",
@@ -279,17 +279,17 @@ window.DATA={
      "file": "goguma_card4_v2.jpg"
     }
    ],
-   "caption": "",
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 없이 전자레인지로 8분이면 끝나는\n노밀가루 고구마케이크 레시피예요🍠\n⠀\n고구마를 따뜻할 때 으깨서 달걀, 요거트, 올리고당만 섞고\n전자레인지용 그릇에 부어서 돌려주면 끝이에요\n⠀\n오븐 없이도 촉촉하고 달달해서\n아침 대용이나 출출할 때 가볍게 먹기 좋아요 :)",
    "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
    "recipe": "https://moneying.biz/link/yammy_note/recipe/492283",
    "ig": null,
-   "dm": null,
+   "dm": 136756,
    "kick": "아몬드 슬라이스",
-   "note": "12/16 썸네일 새 생성 시도 → v6 유지",
+   "note": "루틴 6XBwj9mDiFljTBT5가 07:48에 시작해서 올림. 자동 DM은 07:50에 예약으로 켜져서 다음 게시물에 붙음",
    "steps": {
     "select": true,
     "photo": true,
-    "pre": false,
+    "pre": true,
     "up": false
    }
   },
@@ -302,9 +302,9 @@ window.DATA={
     "초간단 식빵 딸기케이크"
    ],
    "cat": "디저트",
-   "status": "업로드 전",
-   "date": "",
-   "time": "",
+   "status": "예약 완료",
+   "date": "2026-12-17",
+   "time": "21:00",
    "cards": [
     {
      "src": "img/sikppang_1.jpg",
@@ -323,17 +323,17 @@ window.DATA={
      "file": "sikppang_card4_v2.jpg"
     }
    ],
-   "caption": "",
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n오븐 없이 식빵으로 뚝딱 만드는\n초간단 식빵 딸기케이크 레시피예요🍰\n⠀\n생크림을 단단하게 휘핑해서\n식빵, 크림, 딸기 순서로 층층이 쌓아주기만 하면 돼요\n⠀\n냉장고에 잠깐 굳혔다 자르면 단면이 예쁘게 나와서\n크리스마스나 생일 케이크로도 추천해 드려요 :)",
    "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
    "recipe": "https://moneying.biz/link/yammy_note/recipe/492285",
    "ig": null,
-   "dm": null,
+   "dm": 136757,
    "kick": "동물성 생크림",
-   "note": "크리스마스 전에 올리는 게 좋음 [추정]",
+   "note": "루틴 GWW0EoJTaxNSlGQB가 20:48에 시작해서 올림. 자동 DM은 20:50에 예약으로 켜져서 다음 게시물에 붙음",
    "steps": {
     "select": true,
     "photo": true,
-    "pre": false,
+    "pre": true,
     "up": false
    }
   },
@@ -346,9 +346,9 @@ window.DATA={
     "딸기 찹쌀떡"
    ],
    "cat": "디저트",
-   "status": "업로드 전",
-   "date": "",
-   "time": "",
+   "status": "예약 완료",
+   "date": "2026-12-16",
+   "time": "15:00",
    "cards": [
     {
      "src": "img/strawberry_1.jpg",
@@ -367,17 +367,17 @@ window.DATA={
      "file": "strawberry_card4_v6.jpg"
     }
    ],
-   "caption": "",
+   "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n전자레인지로 반죽 익혀서 만드는\n말랑말랑 딸기 찹쌀떡 레시피예요🍓\n⠀\n딸기를 팥앙금으로 한 번 감싸고\n따뜻한 찹쌀 반죽으로 오므려주면 생각보다 금방 완성돼요\n⠀\n반으로 자르면 빨간 딸기 단면이 쏙 나와서\n오후 간식이나 손님 디저트로 내기 딱 좋아요 :)",
    "firstComment": "레시피 필요하신분은 ❤️ 남겨주세용",
    "recipe": "https://moneying.biz/link/yammy_note/recipe/492286",
    "ig": null,
-   "dm": null,
+   "dm": 136755,
    "kick": "건식 찹쌀가루",
-   "note": "",
+   "note": "루틴 L7xpNDS2nsRrNF0s가 14:48에 시작해서 올림. 자동 DM은 14:50에 예약으로 켜져서 다음 게시물에 붙음",
    "steps": {
     "select": true,
     "photo": true,
-    "pre": false,
+    "pre": true,
     "up": false
    }
   },
