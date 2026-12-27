@@ -1,10 +1,12 @@
 window.CANDIDATES={
- "collected_at": "2026-12-20 04:00",
+ "collected_at": "2026-12-28 00:50",
  "accounts": [
   {
    "handle": "hankki_ssok",
    "followers": "1.9만",
-   "why_similar": "10/20 시작, 캐러셀만, 키워드 댓글 → DM 레시피. 59일 만에 1.9만. 우리랑 같은 방식인데 메뉴·제목만 다름"
+   "why_similar": "10/20 시작, 캐러셀만, 키워드 댓글 → DM 레시피. 59일 만에 1.9만. 우리랑 같은 방식인데 메뉴·제목만 다름",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "sweet._.record",
@@ -13,7 +15,10 @@ window.CANDIDATES={
    "median_comments": 512,
    "n_posts_seen": 106,
    "recipe_share": "68/106",
-   "why_similar": "원래 레퍼런스"
+   "why_similar": "원래 레퍼런스",
+   "given_by": "도땅이",
+   "tracked": false,
+   "role": "형식·사진 스타일 참고용 (글감 찾기 제외, 12/28)"
   },
   {
    "handle": "ournakwon",
@@ -22,7 +27,9 @@ window.CANDIDATES={
    "median_comments": 1649,
    "n_posts_seen": 48,
    "recipe_share": "44/48",
-   "why_similar": "디저트 레시피 부부 계정, 댓글형"
+   "why_similar": "디저트 레시피 부부 계정, 댓글형",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "daldal_jubu",
@@ -31,7 +38,9 @@ window.CANDIDATES={
    "median_comments": 87,
    "n_posts_seen": 48,
    "recipe_share": "46/48",
-   "why_similar": "초간단 레시피 주부 계정, 링크형"
+   "why_similar": "초간단 레시피 주부 계정, 링크형",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "sooming1",
@@ -40,7 +49,9 @@ window.CANDIDATES={
    "median_comments": 112,
    "n_posts_seen": 48,
    "recipe_share": "34/48",
-   "why_similar": "집밥·다이어트 레시피"
+   "why_similar": "집밥·다이어트 레시피",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "easyoppe",
@@ -49,7 +60,9 @@ window.CANDIDATES={
    "median_comments": 523,
    "n_posts_seen": 48,
    "recipe_share": "44/48",
-   "why_similar": "살림+따라하기 쉬운 레시피, 댓글형(댓글 매우 많음)"
+   "why_similar": "살림+따라하기 쉬운 레시피, 댓글형(댓글 매우 많음)",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "low_sugar_dieter",
@@ -58,7 +71,9 @@ window.CANDIDATES={
    "median_comments": 17,
    "n_posts_seen": 48,
    "recipe_share": "28/48",
-   "why_similar": "무설탕·노밀가루 다이어트 디저트"
+   "why_similar": "무설탕·노밀가루 다이어트 디저트",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "naramom_",
@@ -67,7 +82,9 @@ window.CANDIDATES={
    "median_comments": 537,
    "n_posts_seen": 28,
    "recipe_share": "24/28",
-   "why_similar": "생활 꿀템+레시피, 쿠파스 고지"
+   "why_similar": "생활 꿀템+레시피, 쿠파스 고지",
+   "given_by": "도땅이",
+   "tracked": true
   },
   {
    "handle": "meogeoboni_pick",
@@ -76,22 +93,37 @@ window.CANDIDATES={
    "median_comments": 96,
    "n_posts_seen": 48,
    "recipe_share": "48/48",
-   "why_similar": "먹거리 픽+레시피, 소형 계정"
+   "why_similar": "먹거리 픽+레시피, 소형 계정",
+   "given_by": "우땅이",
+   "tracked": true
   },
   {
    "handle": "roy.mom_",
    "followers": "",
-   "why_similar": "호빵 음식 저장 2건, 최근 42개 확인"
+   "why_similar": "호빵 음식 저장 2건, 최근 42개 확인",
+   "given_by": "도땅이",
+   "tracked": true
   },
   {
    "handle": "gollabom",
    "followers": "",
-   "why_similar": "호빵 음식 저장 2건, 쿠팡파트너스 같은 구조, 최근 26개 확인"
+   "why_similar": "호빵 음식 저장 2건, 쿠팡파트너스 같은 구조, 최근 26개 확인",
+   "given_by": "도땅이",
+   "tracked": true
   },
   {
    "handle": "tem.duck",
    "followers": "",
-   "why_similar": "호빵 음식 저장 1건, 음식 계정 아님(꿀템 계정)"
+   "why_similar": "호빵 음식 저장 1건, 음식 계정 아님(꿀템 계정)",
+   "given_by": "도땅이",
+   "tracked": true
+  },
+  {
+   "handle": "ko.kkiri.pick",
+   "followers": "12.7만",
+   "why_similar": "상품 추천형(핑크 블루베리), 키워드 댓글 → DM",
+   "given_by": "도땅이",
+   "tracked": true
   }
  ],
  "hypotheses": [
@@ -986,7 +1018,8 @@ window.CANDIDATES={
       "캡션 마지막 + 12~1월 슬롯"
      ]
     ]
-   }
+   },
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "DgJGNK0v0if",
@@ -1279,7 +1312,8 @@ window.CANDIDATES={
       "2번 카드 + 4번 카드"
      ]
     ]
-   }
+   },
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "DgZ0gZ_R2qD",
@@ -1665,7 +1699,8 @@ window.CANDIDATES={
    "overlap": "겹침 주의: 고구마케이크(전자레인지·노밀가루)",
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/DfzWAOAEvm5.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "Dg1SgbnEgNj",
@@ -1692,7 +1727,8 @@ window.CANDIDATES={
    "overlap": null,
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/Dg1SgbnEgNj.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "DgZA-UNCWjV",
@@ -1719,7 +1755,8 @@ window.CANDIDATES={
    "overlap": null,
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/DgZA-UNCWjV.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "Df6uDaiiY0p",
@@ -1746,7 +1783,8 @@ window.CANDIDATES={
    "overlap": "겹침 주의: 귤 치즈케이크(귤 쓰면)",
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/Df6uDaiiY0p.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "Dg7LIxVTqtz",
@@ -1801,7 +1839,8 @@ window.CANDIDATES={
    "overlap": null,
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/Dg4h_YIkpl6.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "DgoAJp2ho41",
@@ -1884,7 +1923,8 @@ window.CANDIDATES={
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/DgpGJ6UEjBq.jpg",
    "source_label": "비슷한 계정",
-   "note": "메뉴 미확인 (캡션 앞부분만 받음)"
+   "note": "메뉴 미확인 (캡션 앞부분만 받음)",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "DgZu9u7giaS",
@@ -1931,7 +1971,8 @@ window.CANDIDATES={
    "overlap": null,
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/DgfGPnrEqWm.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "Dge4ksXohjA",
@@ -1951,30 +1992,6 @@ window.CANDIDATES={
    "confidence": "숫자 확인 / 분석 추정",
    "thumb": "thumbs/Dge4ksXohjA.jpg",
    "cap_head": "건강하게 먹는 장수영양밥🍚💚\n\n✔️ 한 그릇만으로도 든든하고 고소한 풍미 가득!\n✔️ 야채 싫어하는 사람도 맛있게 먹을 수 있는 조합!\n✔️ 고소하고 든든해서 한 그릇 뚝딱🍚\n\n🥰💬 '장수' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함' 꼭 확인"
-  },
-  {
-   "id": "DgOd7DJidQj",
-   "source": "hopppangg_saved",
-   "url": "https://www.instagram.com/p/DgOd7DJidQj/",
-   "account": "roy.mom_",
-   "posted_at": "2026-11-26",
-   "likes": 893,
-   "comments": 2254,
-   "ratio": 3.31,
-   "card1_title": null,
-   "dish": "5분 컷 한 그릇 TOP4",
-   "angles": [
-    "모음형",
-    "초간단형"
-   ],
-   "search_keywords_checked": [],
-   "why_hit": "\"5분 컷\" 시간 + TOP4 묶음.",
-   "our_version": null,
-   "overlap": null,
-   "confidence": "확인(숫자: og 메타)/추정(분석)",
-   "thumb": "thumbs/DgOd7DJidQj.jpg",
-   "source_label": "호빵 저장",
-   "format": "캐러셀 6장"
   },
   {
    "id": "Df6FKULCToE",
@@ -2001,7 +2018,8 @@ window.CANDIDATES={
    "overlap": "겹침 주의: 식빵 딸기케이크(딸기 크림)",
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/Df6FKULCToE.jpg",
-   "source_label": "비슷한 계정"
+   "source_label": "비슷한 계정",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "Df4SyrHRNbB",
@@ -2161,7 +2179,8 @@ window.CANDIDATES={
    "confidence": "확인(숫자)/추정(분석)",
    "thumb": "thumbs/DgPshCmEl1l.jpg",
    "source_label": "비슷한 계정",
-   "note": "메뉴 미확인 (캡션 앞부분만 받음)"
+   "note": "메뉴 미확인 (캡션 앞부분만 받음)",
+   "excluded": "스위트레시피는 형식 참고용이라 글감에서 뺌 (12/28 룰)"
   },
   {
    "id": "DgqZk9mElKX",
@@ -2184,30 +2203,6 @@ window.CANDIDATES={
    "hyp": [
     "H4"
    ]
-  },
-  {
-   "id": "Dgd6sOUnFCW",
-   "source": "hopppangg_saved",
-   "url": "https://www.instagram.com/p/Dgd6sOUnFCW/",
-   "account": "roy.mom_",
-   "posted_at": "2026-12-02",
-   "likes": 631,
-   "comments": 1675,
-   "ratio": 2.43,
-   "card1_title": null,
-   "dish": "단백질 한 그릇 TOP4",
-   "angles": [
-    "모음형",
-    "다이어트형"
-   ],
-   "search_keywords_checked": [],
-   "why_hit": "\"TOP4\" 4가지 메뉴 묶음 + 단백질·포만감. 댓글 1,675로 DM형 반응. 캐러셀 장마다 다른 메뉴라 저장 가치가 큼.",
-   "our_version": null,
-   "overlap": null,
-   "confidence": "확인(숫자: og 메타)/추정(분석)",
-   "thumb": "thumbs/Dgd6sOUnFCW.jpg",
-   "source_label": "호빵 저장",
-   "format": "캐러셀 6장"
   },
   {
    "id": "DgucAldk02h",
@@ -2234,27 +2229,448 @@ window.CANDIDATES={
    "format": "캐러셀 2장"
   },
   {
-   "id": "DgYu0CZGW6E",
-   "source": "hopppangg_saved",
-   "url": "https://www.instagram.com/p/DgYu0CZGW6E/",
-   "account": "naramom_",
-   "posted_at": "2026-11-30",
-   "likes": 310,
-   "comments": 1159,
-   "ratio": null,
-   "card1_title": null,
-   "dish": "건강한 식단 레시피 모음",
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "Dg7NWWbh8PY",
+   "dish": "밥솥 카스테라",
+   "account": "roy.mom_ · tem.duck",
+   "url": "https://www.instagram.com/p/Dg7NWWbh8PY/",
+   "posted_at": "2026-12-14",
+   "likes": 417,
+   "comments": 3326,
+   "source_label": "지정 계정",
    "angles": [
-    "모음형",
-    "다이어트형"
+    "간식",
+    "노오븐"
    ],
-   "search_keywords_checked": [],
-   "why_hit": "[저장 필수📌] 대괄호 첫 줄 + 돌려 먹는 식단 모음.",
-   "our_version": null,
-   "overlap": null,
-   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/Dg7NWWbh8PY.jpg",
+   "why_hit": "두 계정이 2주 사이에 같은 메뉴를 올렸고 둘 다 댓글 2천 넘음. 오븐 없이 전기밥솥 하나, 방학 아이 간식 앵글.",
+   "ours": {
+    "title": [
+     "오븐 없이 밥솥으로",
+     "폭신 카스테라"
+    ]
+   },
+   "note": "같은 메뉴 tem.duck 12/26 좋아요 354 · 댓글 2,365 (https://www.instagram.com/p/DhacAPWvOHx/). 도구: 전기밥솥"
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "trend_meringue_roll",
+   "dish": "머랭롤",
+   "account": "뉴스 (한국경제·위키트리·중앙일보)",
+   "url": "https://www.hankyung.com/article/2026122135401",
+   "posted_at": "2026-12-21",
+   "source_label": "요즘 유행",
+   "angles": [
+    "간식",
+    "오픈런"
+   ],
+   "why_hit": "12월 백화점 오픈런, 편의점까지 출시. 기사 기준 구글 트렌드 관심도 11 → 100(11/21 → 12/4).",
+   "ours": {
+    "title": [
+     "바스락 소리 나는",
+     "머랭롤"
+    ]
+   },
+   "note": "머랭 시트를 구워야 해서 오븐·에어프라이어 필요 → 도구 규칙에 걸림. 레시피 대신 상품 추천형도 가능"
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "DhQJGK7z7gq",
+   "dish": "방학 아이 간식 (구워 먹는 쫀득 간식)",
+   "account": "tem.duck",
+   "url": "https://www.instagram.com/p/DhQJGK7z7gq/",
+   "posted_at": "2026-12-22",
+   "likes": 1586,
+   "comments": 20036,
+   "source_label": "지정 계정",
+   "angles": [
+    "간식",
+    "상품 추천형"
+   ],
+   "why_hit": "방학 아이 간식 + 구워주기만 하면 끝. 댓글 2만은 키워드 댓글이 대부분.",
+   "note": "상품 정체는 영상이라 아직 확인 못 함"
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "Dg7EfIgkhFW",
+   "dish": "두부 숙주 볶음",
+   "account": "ko.kkiri.pick",
+   "url": "https://www.instagram.com/p/Dg7EfIgkhFW/",
+   "posted_at": "2026-12-14",
+   "likes": 1642,
+   "comments": 2632,
+   "source_label": "지정 계정",
+   "angles": [
+    "다이어트",
+    "반찬"
+   ],
+   "thumb": "thumbs/Dg7EfIgkhFW.jpg",
+   "why_hit": "식단 중인데 양은 못 줄이겠다는 고민을 정면으로 찌름. 재료 2개, 프라이팬 하나.",
+   "ours": {
+    "title": [
+     "배부르게 먹어도 가벼운",
+     "두부숙주볶음"
+    ]
+   }
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "DgozAP7E0uc",
+   "dish": "연예인 비밀 간식 (코스트코, 무설탕 쫀득)",
+   "account": "tem.duck",
+   "url": "https://www.instagram.com/p/DgozAP7E0uc/",
+   "posted_at": "2026-12-07",
+   "likes": 382,
+   "comments": 3434,
+   "source_label": "지정 계정",
+   "angles": [
+    "연예인 간식",
+    "상품 추천형"
+   ],
+   "thumb": "thumbs/DgozAP7E0uc.jpg",
+   "why_hit": "'코스트코 점장 친구가 알려준 연예인 비밀 간식' 앵글 + 무설탕. 키워드 '뭐야'로 궁금증 유도.",
+   "note": "상품 정체 확인 필요 (사진상 치즈류로 보임 [추정])"
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "DhXiB8pCiOo",
+   "dish": "커피큐브",
+   "account": "roy.mom_",
+   "url": "https://www.instagram.com/p/DhXiB8pCiOo/",
+   "posted_at": "2026-12-25",
+   "likes": 527,
+   "comments": 2734,
+   "source_label": "지정 계정",
+   "angles": [
+    "간식",
+    "홈카페"
+   ],
+   "thumb": "thumbs/DhXiB8pCiOo.jpg",
+   "why_hit": "'카페 가서 커피 사 먹지 마세요' + 찬물·찬우유에도 녹는 큐브. 겨울 홈카페.",
+   "ours": {
+    "title": [
+     "찬우유에도 녹는",
+     "커피큐브"
+    ]
+   },
+   "note": "레시피인지 상품인지 확인 필요"
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "DhFSpxdxqDe",
+   "dish": "베리 티라미수",
+   "account": "ournakwon",
+   "url": "https://www.instagram.com/p/DhFSpxdxqDe/",
+   "posted_at": "2026-12-18",
+   "likes": 713,
+   "comments": 2374,
+   "source_label": "지정 계정",
+   "angles": [
+    "간식",
+    "노오븐",
+    "딸기 제철"
+   ],
+   "why_hit": "딸기 제철 + 오븐 없이. 연말 홈파티 디저트.",
+   "ours": {
+    "title": [
+     "오븐 없이 만드는",
+     "딸기 티라미수"
+    ]
+   }
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "DhKqCMboNgO",
+   "dish": "밥 없는 김밥",
+   "account": "roy.mom_",
+   "url": "https://www.instagram.com/p/DhKqCMboNgO/",
+   "posted_at": "2026-12-20",
+   "likes": 410,
+   "comments": 2188,
+   "source_label": "지정 계정",
+   "angles": [
+    "다이어트",
+    "한끼"
+   ],
+   "thumb": "thumbs/DhKqCMboNgO.jpg",
+   "why_hit": "'밥 없는 김밥 그냥 먹지 마세요' 금지형 제목 + 저탄수.",
+   "ours": {
+    "title": [
+     "밥 대신 꽉 채운",
+     "키토 김밥"
+    ]
+   }
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "Dg_FsqPvtmm",
+   "dish": "오트밀 포켓빵",
+   "account": "easyoppe",
+   "url": "https://www.instagram.com/p/Dg_FsqPvtmm/",
+   "posted_at": "2026-12-16",
+   "likes": 462,
+   "comments": 2086,
+   "source_label": "지정 계정",
+   "angles": [
+    "다이어트",
+    "아침"
+   ],
+   "thumb": "thumbs/Dg_FsqPvtmm.jpg",
+   "why_hit": "밀가루 없이 + 아랫배 앵글. 아침 대용.",
+   "ours": {
+    "title": [
+     "밀가루 없이 만드는",
+     "오트밀 포켓빵"
+    ]
+   }
+  },
+  {
+   "added": "2026-12-27",
+   "confidence": "숫자 확인(12/27 22시 공개 값) / 분석 추정",
+   "id": "DhM5GAfEiAz",
+   "dish": "돈카츠집 양배추 샐러드",
+   "account": "ko.kkiri.pick",
+   "url": "https://www.instagram.com/p/DhM5GAfEiAz/",
+   "posted_at": "2026-12-21",
+   "likes": 236,
+   "comments": 1964,
+   "source_label": "지정 계정",
+   "angles": [
+    "맛집 비법",
+    "반찬"
+   ],
+   "thumb": "thumbs/DhM5GAfEiAz.jpg",
+   "why_hit": "'후쿠오카 줄 서는 돈카츠집, 고기보다 샐러드' 맛집 이야기 + 드레싱 하나가 킥.",
+   "ours": {
+    "title": [
+     "돈카츠보다 유명한",
+     "양배추 샐러드"
+    ]
+   },
+   "note": "후킹 \"억대 매출\"은 원본 그대로 (12/28 룰)"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DgjZ-gEyEC9",
+   "dish": "장원영 초콜릿 (트루프루 냉동 라즈베리 초코)",
+   "account": "purinurse",
+   "url": "https://www.instagram.com/purinurse/reel/DgjZ-gEyEC9/",
+   "posted_at": "2026-12-04",
+   "likes": 10000,
+   "comments": 12,
+   "angles": [
+    "연예인 간식",
+    "상품 추천형"
+   ],
+   "thumb": "thumbs/DgjZ-gEyEC9.jpg",
+   "why_hit": "'장원영 초콜릿?' 연예인 간식 훅 + 해외에서 난리. 과일이라 건강식 느낌.",
+   "note": "호주 판매 상품. 국내 쿠팡 판매 여부 확인 필요. 좋아요 10K는 반올림 표시"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DejgdQ-M5zC",
+   "dish": "노벨 소르베구미 (세븐일레븐)",
+   "account": "muk_joongsa",
+   "url": "https://www.instagram.com/muk_joongsa/reel/DejgdQ-M5zC/",
+   "posted_at": "2026-10-16",
+   "likes": 36000,
+   "comments": 147,
+   "angles": [
+    "간식",
+    "편의점 신상"
+   ],
+   "thumb": "thumbs/DejgdQ-M5zC.jpg",
+   "why_hit": "일본 편의점 유명 젤리가 국내 세븐일레븐에 출시. 소르베 식감.",
+   "note": "2달 전 글. 좋아요 36K는 반올림 표시"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "Dfy8fu6TmhN",
+   "dish": "아이스 탕후루 (달콤왕가탕후루)",
+   "account": "model_unni_",
+   "url": "https://www.instagram.com/model_unni_/reel/Dfy8fu6TmhN/",
+   "posted_at": "2026-11-16",
+   "likes": 4471,
+   "comments": 35,
+   "angles": [
+    "간식",
+    "상품 추천형"
+   ],
+   "thumb": "thumbs/Dfy8fu6TmhN.jpg",
+   "why_hit": "'쿠팡에서 보이면 꼭 사야 할 히든간식' + 얼려 먹는 탕후루 4가지 맛.",
+   "note": "원본은 #광고. 쿠팡 판매 표시 있음, 링크는 확인 필요"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DfbFm4zT9Q6",
+   "dish": "레드하임 (화이트하임 상위 버전)",
+   "account": "food._.slimee",
+   "url": "https://www.instagram.com/food._.slimee/reel/DfbFm4zT9Q6/",
+   "posted_at": "2026-11-06",
+   "likes": 5829,
+   "comments": 56,
+   "angles": [
+    "간식",
+    "신상 과자"
+   ],
+   "thumb": "thumbs/DfbFm4zT9Q6.jpg",
+   "why_hit": "'보이면 그냥 사세요' + 레드벨벳 크림 맛."
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DhKGnmumLXs",
+   "dish": "미국 연구진이 주목한 한국 차",
+   "account": "how___pick",
+   "url": "https://www.instagram.com/how___pick/p/DhKGnmumLXs/",
+   "posted_at": "2026-12-19",
+   "likes": 253,
+   "comments": 3549,
+   "angles": [
+    "건강",
+    "상품 추천형"
+   ],
+   "thumb": "thumbs/DhKGnmumLXs.jpg",
+   "why_hit": "외국 연구 + 한국인이 모르는 차 앵글. 키워드 \"차\"로 댓글 유도.",
+   "note": "차 종류 확인 필요"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DhAwNzEElAX",
+   "dish": "모링가 라떼 [추정]",
+   "account": "living_pluss",
+   "url": "https://www.instagram.com/living_pluss/p/DhAwNzEElAX/",
+   "posted_at": "2026-12-16",
+   "likes": 139,
+   "comments": 1875,
+   "angles": [
+    "건강",
+    "홈카페"
+   ],
+   "thumb": "thumbs/DhAwNzEElAX.jpg",
+   "why_hit": "'우리나라 사람들은 모른다' + 말차처럼 생긴 '기적의 나무' 라떼.",
+   "note": "'기적의 나무'를 모링가로 본 건 추정"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "Df6kejOEvKw",
+   "dish": "황금꿀 (꿀 + 비법 가루 + 상큼한 것)",
+   "account": "dayzhome",
+   "url": "https://www.instagram.com/dayzhome/p/Df6kejOEvKw/",
+   "posted_at": "2026-11-18",
+   "likes": 387,
+   "comments": 3961,
+   "angles": [
+    "건강",
+    "레시피"
+   ],
+   "thumb": "thumbs/Df6kejOEvKw.jpg",
+   "why_hit": "'하버드 연구진도 공복에 먹는다' + 꿀에 두 가지만 섞으면 끝.",
+   "note": "재료는 강황·레몬으로 보임 [추정]"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "Dg3tyDCk1z7",
+   "dish": "오이 사과 무침",
+   "account": "my_zipcode",
+   "url": "https://www.instagram.com/my_zipcode/p/Dg3tyDCk1z7/",
+   "posted_at": "2026-12-12",
+   "likes": 913,
+   "comments": 3414,
+   "angles": [
+    "반찬",
+    "5분"
+   ],
+   "thumb": "thumbs/Dg3tyDCk1z7.jpg",
+   "why_hit": "냉털 재료 2개로 5분 + 고기 곁들임. 의외의 조합.",
+   "ours": {
+    "title": [
+     "오이에 사과를 넣으면",
+     "상큼 별미 무침"
+    ]
+   },
+   "note": "도구 없이 칼만. 레시피형으로 바로 만들 수 있음"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "Dgd6sOUnFCW",
+   "dish": "든든한 단백질 한 그릇 TOP4",
+   "account": "roy.mom_",
+   "url": "https://www.instagram.com/roy.mom_/p/Dgd6sOUnFCW/",
+   "posted_at": "2026-12-02",
+   "likes": 705,
+   "comments": 1817,
+   "angles": [
+    "다이어트",
+    "모음형"
+   ],
+   "thumb": "thumbs/Dgd6sOUnFCW.jpg",
+   "why_hit": "단백질 한 그릇 4가지를 한 번에. 저장 유도형 모음.",
+   "note": "4개 메뉴 모음이라 장마다 다른 메뉴 (두부 김 조림 등)"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DgOd7DJidQj",
+   "dish": "5분 컷 한 그릇 TOP4",
+   "account": "roy.mom_",
+   "url": "https://www.instagram.com/roy.mom_/p/DgOd7DJidQj/",
+   "posted_at": "2026-11-26",
+   "likes": 917,
+   "comments": 2300,
+   "angles": [
+    "한끼",
+    "모음형"
+   ],
+   "thumb": "thumbs/DgOd7DJidQj.jpg",
+   "why_hit": "5분 완성 한 그릇 4가지 모음.",
+   "note": "4개 메뉴 모음"
+  },
+  {
+   "added": "2026-12-28",
+   "source_label": "호빵 저장함",
+   "confidence": "숫자 확인(12/28 00시 공개 값) / 분석 추정",
+   "id": "DgYu0CZGW6E",
+   "dish": "건강한 식단 레시피 모음",
+   "account": "naramom_",
+   "url": "https://www.instagram.com/naramom_/p/DgYu0CZGW6E/",
+   "posted_at": "2026-11-30",
+   "likes": 312,
+   "comments": 1167,
+   "angles": [
+    "다이어트",
+    "모음형"
+   ],
    "thumb": "thumbs/DgYu0CZGW6E.jpg",
-   "source_label": "호빵 저장"
+   "why_hit": "돌아가며 먹는 식단 레시피 모음. 저장 필수 훅.",
+   "note": "모음형"
   }
  ],
  "notes": [
@@ -2267,6 +2683,41 @@ window.CANDIDATES={
   "배수 = (좋아요+댓글) ÷ 그 계정 최근 글 (좋아요+댓글) 중앙값. 숫자는 확인, 왜 터졌나·우리 버전은 우땅이 추정.",
   "호빵 저장 \"음식\" 컬렉션은 6개(12/16 다시 확인). 저장 글 자체는 그 계정 평소의 1.9~5.8배라 엄청 터진 건 아니고, 그 계정들 안에서 더 터진 글을 추가로 뽑았어(roy.mom_ 김밥 34.8배 등).",
   "roy.mom_ 상위 글은 릴스(영상)라 우리 캐러셀로 옮길 땐 과정 6컷이 영상 대신 역할을 해야 함.",
-  "검색 앵글(레시피/다이어트/연예인) 근거는 아직 약함: 인스타 키워드 검색 첫 화면이 광고 위주였음."
- ]
+  "검색 앵글(레시피/다이어트/연예인) 근거는 아직 약함: 인스타 키워드 검색 첫 화면이 광고 위주였음.",
+  "12/27 22시 수집: 지정 계정 13개 최근 30일 613개 중 최소 기준(댓글 1,000 또는 좋아요 1,000) 통과 122개 → 음식·만들 수 있는 것·이미 만든 것 제외 후 상위 9개 + 뉴스 유행 1개(머랭롤). 릴스 조회수는 웹에서 안 보여서 릴스도 좋아요·댓글 기준으로 봄. 호빵 저장함은 로그인 문제로 못 봄. 예비: 청담 엄마 간식(naramom_ DhR4KOmlvxE), 말차딸기 케이크(naramom_ DhPxYvdGVQ5), 슬라이스치즈 카스테라(easyoppe DgYZrkIPSyf), 5분 초코칩 쿠키(ko.kkiri.pick DhMNtylSAuk), 겹겹이 찹쌀떡(뉴스).",
+  "12/28 00시: 호빵 저장함 음식 컬렉션 11개 전부 추가(1순위, 기준 없이). 도땅이가 \"미리 보고\"라고 해서 10~20시 규칙 밖에서 봄.",
+  "12/28 룰 변경: sweet._.record는 형식·사진 스타일 참고용. 글감에서 뺌(기존 11개 숨김). 글감 아이템·후킹은 원본 그대로."
+ ],
+ "sources": [
+  {
+   "rank": 1,
+   "name": "호빵 계정 저장함 '음식' 컬렉션",
+   "who": "맥 Aside · 평일 10~20시",
+   "rule": "기준 없이 전부 (도땅이가 직접 고른 것)"
+  },
+  {
+   "rank": 2,
+   "name": "지정 계정 12개",
+   "who": "서버 · 새벽 4시",
+   "rule": "새 글 + 첫 등록 때 최근 30일 · 최소 기준 넘은 것만"
+  },
+  {
+   "rank": 2,
+   "name": "호빵 추천 피드",
+   "who": "맥 Aside · 평일 10~20시",
+   "rule": "최소 기준 넘은 것만 · 보기만 · 하루 50개까지"
+  },
+  {
+   "rank": 3,
+   "name": "블로그·뉴스 '요즘 난리' · 제철",
+   "who": "서버 · 새벽 4시",
+   "rule": "2주 이내 · 인스타는 안 봄"
+  }
+ ],
+ "thresholds": {
+  "carousel": "댓글 1,000 이상 또는 좋아요 1,000 이상",
+  "reels": "조회수 10만 이상",
+  "bonus": "간식 · 연예인 간식 가산",
+  "max_per_run": 10
+ }
 };
