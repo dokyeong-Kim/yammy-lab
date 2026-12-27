@@ -1,1 +1,2272 @@
-window.CANDIDATES={"collected_at": "2026-12-16 03:10", "accounts": [{"handle": "sweet._.record", "followers": "51,670명", "median_likes": 302, "median_comments": 512, "n_posts_seen": 106, "recipe_share": "68/106", "why_similar": "원래 레퍼런스"}, {"handle": "ournakwon", "followers": "49,832명", "median_likes": 361, "median_comments": 1649, "n_posts_seen": 48, "recipe_share": "44/48", "why_similar": "디저트 레시피 부부 계정, 댓글형"}, {"handle": "daldal_jubu", "followers": "12,202명", "median_likes": 33, "median_comments": 87, "n_posts_seen": 48, "recipe_share": "46/48", "why_similar": "초간단 레시피 주부 계정, 링크형"}, {"handle": "sooming1", "followers": "14,221명", "median_likes": 277, "median_comments": 112, "n_posts_seen": 48, "recipe_share": "34/48", "why_similar": "집밥·다이어트 레시피"}, {"handle": "easyoppe", "followers": "47,725명", "median_likes": 161, "median_comments": 523, "n_posts_seen": 48, "recipe_share": "44/48", "why_similar": "살림+따라하기 쉬운 레시피, 댓글형(댓글 매우 많음)"}, {"handle": "low_sugar_dieter", "followers": "11,618명", "median_likes": 32, "median_comments": 17, "n_posts_seen": 48, "recipe_share": "28/48", "why_similar": "무설탕·노밀가루 다이어트 디저트"}, {"handle": "naramom_", "followers": "67,045명", "median_likes": 100, "median_comments": 537, "n_posts_seen": 28, "recipe_share": "24/28", "why_similar": "생활 꿀템+레시피, 쿠파스 고지"}, {"handle": "meogeoboni_pick", "followers": "2,518명", "median_likes": 48, "median_comments": 96, "n_posts_seen": 48, "recipe_share": "48/48", "why_similar": "먹거리 픽+레시피, 소형 계정"}, {"handle": "roy.mom_", "followers": "", "why_similar": "호빵 음식 저장 2건, 최근 42개 확인"}, {"handle": "gollabom", "followers": "", "why_similar": "호빵 음식 저장 2건, 쿠팡파트너스 같은 구조, 최근 26개 확인"}, {"handle": "tem.duck", "followers": "", "why_similar": "호빵 음식 저장 1건, 음식 계정 아님(꿀템 계정)"}], "hypotheses": [{"id": "H1", "name": "대체·제거 프레임", "claim": "\"밥 대신\", \"밀가루 없이\", \"생크림 없이\"처럼 뭘 빼거나 바꿨는지 제목에 넣으면 반응이 커진다.", "evidence": [["DgM3A2gPPiR", "roy.mom_ 밥 없는 라이스페이퍼 김밥", "평소의 34.8배"], ["DgJGNK0v0if", "easyoppe 흰쌀밥 대신 계란빵", "21.5배"], ["DgZIrktznOm", "low_sugar_dieter 생크림 없는 초코치즈케이크", "18.1배"], ["Dg4od-DHyRb", "roy.mom_ 밀가루·물 없는 무 모찌전", "6.4배"]], "test": "다음 디저트 2개 중 1개는 1번 제목 윗줄을 \"○○ 대신 / ○○ 없이\"로, 다른 1개는 지금처럼 \"도구+시간\"으로. 같은 21시 슬롯, 사진 방식 동일.", "metric": "48시간 조회수, 댓글 수(우리 첫 댓글 빼고)", "success": "제거형 게시물이 일반형보다 조회수 1.5배 이상 AND 댓글 2배 이상이면 성공. 둘 다 못 넘으면 실패, 하나만 넘으면 1번 더.", "strength": "강함 (3개 계정 4건)"}, {"id": "H2", "name": "식감 약속", "claim": "\"튀긴 것처럼 바삭\", \"쫀득\", \"꾸덕\"처럼 입에 닿는 느낌을 제목에 약속하고, 2번 카드에서 그 식감이 보이게 들어 올리면 반응이 커진다.", "evidence": [["Dg17cYNEsZ4", "sweet._.record 바삭한 배추전", "31.3배"], ["Dg4od-DHyRb", "roy.mom_ 쫀득 무 모찌전", "6.4배"], ["Dg4h_YIkpl6", "sweet._.record 겉바속쫀 초코 모찌빵", "5.3배"]], "test": "우리 양배추 계란전(바삭 약속)이 이미 1회차. 다음 반찬 1개를 식감 제목으로 올리고, 2번 카드는 식감이 보이는 단면·가장자리 클로즈업으로.", "metric": "48시간 조회수, 저장 수", "success": "식감형 2개 평균이 다른 반찬 평균보다 조회수 1.5배 이상이면 성공.", "strength": "강함 (2개 계정 3건)"}, {"id": "H3", "name": "\"이거 하나\" 핵심 재료 궁금증", "claim": "\"이 가루 하나만\", \"이거 하나 넣어보세요\"처럼 핵심 재료를 숨기면 댓글(=DM 요청)이 좋아요보다 훨씬 많아진다. 우리 핵심 재료 = 쿠팡 링크라서 돈 되는 구조랑 딱 맞음.", "evidence": [["Dgef1_kEq-m", "gollabom 잔치국수 비법가루", "9.1배, 댓글이 좋아요의 11배"], ["DggfjG1Bcb3", "roy.mom_ 믹스커피에 이거 하나", "3.2배, 댓글이 좋아요의 8배"], ["DgJGNK0v0if", "easyoppe \"이 재료 하나가 포인트\"", "21.5배"]], "test": "2번 카드 가운데 강조줄과 캡션에 \"○○ 하나가 킥\"이라고만 쓰고 재료 이름은 안 밝힘. 레시피 페이지 맨 위 핵심 재료로 연결.", "metric": "댓글 ÷ 좋아요 비율, 머닝 레시피 페이지 클릭", "success": "댓글÷좋아요가 우리 다른 게시물의 2배 이상이면 성공.", "strength": "강함 (3개 계정 3건)"}, {"id": "H4", "name": "맛집·유명 레시피 권위", "claim": "\"칼국수집 겉절이\", \"잔치국수집에서 쓴다는\"처럼 이미 검증된 가게 맛이라고 하면 믿고 저장한다.", "evidence": [["Dgef1_kEq-m", "gollabom 잔치국수집 비법가루", "9.1배"], ["Dgz7jXdkgS8", "gollabom 칼국수집 겉절이", "4.7배"], ["Dg7VhTZkjRV", "gollabom 소고기 대박 난 레시피 (호빵 저장)", "3.3배"]], "test": "반찬 1개를 \"○○집 ○○\" 제목으로. 특정 가게 이름은 안 씀(상표·사실 확인 문제).", "metric": "48시간 조회수, 댓글", "success": "다른 반찬 평균보다 조회수 1.5배 이상이면 성공.", "strength": "중간 (1개 계정에만 몰림)"}, {"id": "H5", "name": "댓글 키워드 vs 하트", "claim": "❤️ 대신 \"'바삭' 남겨주세요\"처럼 메뉴 단어를 댓글로 달게 하면 댓글이 늘고, 그 단어가 댓글에 쌓여서 검색에도 걸린다 [추정].", "evidence": [["DgM3A2gPPiR", "roy.mom_ '김밥' 남겨주세요", "댓글 25,104"], ["Dgef1_kEq-m", "gollabom '가루' 남겨주세요", "댓글 4,779"], ["Dg17cYNEsZ4", "sweet._.record ♥ (우리랑 같은 방식)", "댓글 14,043"]], "test": "게시물 2개는 4번 카드·캡션 첫 줄을 \"'메뉴 단어' 남겨주세요\"로, 2개는 지금처럼 ❤️. 머닝 자동 DM이 모든 댓글에 반응하는지 먼저 확인.", "metric": "댓글 ÷ 좋아요 비율", "success": "키워드형 평균이 하트형 평균보다 1.5배 이상이면 키워드로 바꿈.", "strength": "중간 (하트형 sweet도 터져서 반례 있음)"}, {"id": "H6", "name": "연예인 앵글", "claim": "\"○○가 매일 먹는\"처럼 연예인 이름이 붙으면 검색·호기심으로 퍼진다.", "evidence": [["DgucAldk02h", "tem.duck 화사가 매일 먹은 2가지 (호빵 저장)", "댓글 4,350이지만 계정 평소의 1.9배로 평범"]], "test": "1개만 시험. 방송·인터뷰에서 확인되는 레시피만 쓰고 출처 확인 필수.", "metric": "48시간 조회수", "success": "우리 평균 조회수의 2배 이상이면 성공.", "strength": "약함 (1건, 그것도 그 계정에선 평범)"}, {"id": "H7", "name": "계란빵 변주", "claim": "계란빵 계열이 여러 계정에서 동시에 터지는 중이라 메뉴 자체에 수요가 있다.", "evidence": [["DgJGNK0v0if", "easyoppe 노밀가루 계란빵", "21.5배"], ["DgQxwB1PSX8", "easyoppe 종이컵 계란빵", "12.8배"], ["Dg1SgbnEgNj", "sweet._.record 미니 계란빵", "6.1배"], ["DgujPoWP9Ob", "sooming1 라이스페이퍼 계란빵", "2.7배"]], "test": "계란빵 1개를 올림. 이미 많이 나왔으니 도구(전자레인지 머그컵)나 재료를 바꿔서 겹치지 않게.", "metric": "48시간 조회수, 댓글", "success": "우리 디저트 평균 조회수의 1.5배 이상이면 성공.", "strength": "강함 (3개 계정 4건)"}], "candidates": [{"id": "DgM3A2gPPiR", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/DgM3A2gPPiR/", "account": "roy.mom_", "posted_at": "11/26", "likes": 8024, "comments": 25104, "ratio": 34.8, "format": "릴스", "dish": "밥 없는 라이스페이퍼 김밥", "card1_title": "", "angles": [], "why_hit": "\"밥 없이도 든든한 김밥\"이라 다이어트하는 사람한테 바로 꽂힘. 라이스페이퍼라는 흔한 재료에 \"소스가 킥\"이라고만 하고 소스를 숨겨서 댓글로 물어보게 만듦. 댓글 키워드도 '김밥'이라 쉬움.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/DgM3A2gPPiR.jpg", "cap_head": "밥 없이도 이렇게 든든한 김밥이 가능하다니! 😍\n\n✔️ 김이랑 라이스페이퍼로 돌돌 말아주고\n✔️ 좋아하는 야채는 뚱뚱하게 듬뿍 넣어주세요\n✔️ 여기에 소스가 진짜 킥❤️!!\n\n아삭아삭 야채 가득 넣고\n소스에 듬뿍 찍어 먹으면\n한 줄 순삭이에요🤤\n\n🥰💬 '김밥' 남겨주세요👇\n\n🥣 재료와 ", "hyp": ["H1", "H5"], "ours": {"title": ["밥 없이 만드는", "라이스페이퍼 김밥"], "card2": ["밥 한 톨 없이 라이스페이퍼로 돌돌", "[찍어 먹는 소스가 진짜 킥이에요]", "야채 뚱뚱하게 넣을수록 맛있어요"], "card4": "단면 보면 바로 만들고 싶어지죠?", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밥 없이 라이스페이퍼에 야채 듬뿍 넣어 돌돌 마는\n다이어트 라이스페이퍼 김밥이에요🥬\n⠀\n찍어 먹는 소스 하나가 맛을 다 살려줘서\n한 줄 금방 사라져요ㅎㅎ", "keyword": "김밥", "image": "1번: 반 자른 단면이 위로 보이게 3~4줄 세워서. 2번: 소스에 찍어 들어 올린 한 줄(젓가락).", "recipe": "소스는 땅콩버터+간장+식초 계열로 우리 버전, 핵심 재료 = 땅콩버터(쿠팡).", "map": [["\"밥 없이\" 대체 프레임", "1번 제목 윗줄"], ["\"소스가 킥\" 숨기기", "2번 카드 강조줄 + 캡션 둘째 문단"], ["쉬운 댓글 키워드", "4번 카드 (H5 실험 시 '김밥')"]]}}, {"id": "Dg17cYNEsZ4", "source": "ref", "url": "https://www.instagram.com/p/Dg17cYNEsZ4/", "account": "sweet._.record", "posted_at": "12/12", "likes": 10289, "comments": 14043, "ratio": 31.32, "card1_title": "튀긴것 같이 바삭한 / 배추전 레시피", "dish": "배추전", "angles": ["식감형", "남는재료형", "레시피형"], "search_keywords_checked": [], "why_hit": "배추가 남는 겨울 제철 + \"엄마가 알려준 반죽 비율\"(비법 암시) + \"튀긴 것처럼 바삭\" 식감 약속. 재료가 흔하고 실패 걱정이 없어 하트 댓글 장벽이 낮음. 평소의 31배.", "our_version": {"hook_title_2lines": "튀긴것 같이 바삭한 / 알배추전", "image_points": "1번 장: 가장자리 레이스처럼 바삭한 테두리를 클로즈업, 젓가락으로 들어 올려 얇은 두께가 보이게. 양념장 종지 옆에.", "recipe_twist": "전분+찬물 반죽 비율을 꿀팁으로 강조, 들기름 마무리. 양배추 계란전과 겹치니 1주 이상 간격."}, "overlap": "겹침 주의: 양배추 계란전(비슷한 전)", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Dg17cYNEsZ4.jpg", "source_label": "비슷한 계정", "hyp": ["H2"], "ours": {"title": ["튀긴것 같이 바삭한", "알배추전"], "card2": ["밀가루 대신 전분이랑 찬물로", "[가장자리가 과자처럼 바삭해요]", "배추 남았을 때 딱이에요"], "card4": "양념장 콕 찍어서 한 입 바삭", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n알배추 한 통으로 바삭하게 부치는\n초간단 알배추전 레시피예요🥬\n⠀\n반죽 비율만 맞추면 가장자리가 과자처럼 바삭하고\n속은 배추 단맛이 촉촉하게 살아 있어요ㅎㅎ", "keyword": "바삭", "image": "1번: 레이스처럼 얇은 테두리 클로즈업. 2번: 젓가락으로 한 장 들어 올려 얇은 두께 보이게.", "recipe": "양배추 계란전이랑 겹치니 1주 이상 띄우기.", "map": [["\"튀긴 것처럼 바삭\" 식감 약속", "1번 제목 + 2번 카드 강조줄"], ["\"반죽 비율\" 비법 암시", "캡션 둘째 문단 (엄마가 알려준 → 체험 문장이라 빼고 \"비율만 맞추면\")"], ["겨울 제철 배추", "캡션 마지막 + 12~1월 슬롯"]]}}, {"id": "DgJGNK0v0if", "source": "ref", "url": "https://www.instagram.com/p/DgJGNK0v0if/", "account": "easyoppe", "posted_at": "11/25", "likes": 4732, "comments": 9861, "ratio": 21.49, "card1_title": "흰쌀밥 대신 먹는 / 노밀가루 계란빵", "dish": "노밀가루 계란빵(요거트 머랭)", "angles": ["다이어트형", "아침대용형", "지인비법형"], "search_keywords_checked": [], "why_hit": "\"흰쌀밥 대신 아침\" 다이어트 대체 프레임 + \"간호사 동생이 알려준\" 신뢰 화자 + \"이 재료 하나가 포인트\" 궁금증. 댓글 9,861개로 DM형 반응 폭발.", "our_version": {"hook_title_2lines": "밀가루 없이 굽는 / 요거트 계란빵", "image_points": "1번 장: 프라이팬 위 두툼하게 부푼 단면, 포크로 눌렀을 때 폭신한 탄력. 2번 장 머랭 뿔.", "recipe_twist": "그릭요거트+계란+전분 최소, 알룰로스 선택. 핵심 재료(그릭요거트)를 비밀 재료로."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgJGNK0v0if.jpg", "source_label": "비슷한 계정", "hyp": ["H1", "H3", "H7"], "ours": {"title": ["흰쌀밥 대신 먹는", "노밀가루 계란빵"], "card2": ["밀가루 없이 계란이랑 요거트로만", "[이 재료 하나로 폭신해져요]", "아침 대신 2개면 든든해요"], "card4": "갓 구운 거 반 가르면 김이 모락모락", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 없이 계란이랑 요거트로 만드는\n폭신한 노밀가루 계란빵이에요🥚\n⠀\n재료 하나만 더 넣으면 머랭처럼 부풀어서\n흰쌀밥 대신 아침으로 먹기 좋아요 :)", "keyword": "계란빵", "image": "1번: 머핀틀 말고 스텐 볼에 6개 소복이, 하나는 반 갈라 단면 위로. 2번: 손으로 반 가른 컷(손 OK 메뉴).", "recipe": "오븐 대신 전자레인지 머그컵 or 에어프라이어로 바꿔 도구 차별화(우리 룰: 집에 있는 도구).", "map": [["\"흰쌀밥 대신\" 대체 프레임", "1번 제목 윗줄 + 캡션 마지막 줄"], ["\"이 재료 하나가 포인트\"", "2번 카드 강조줄"], ["간호사 동생 신뢰 화자", "쓰지 않음 (체험·화자 문장 금지 룰)"]]}}, {"id": "DgZIrktznOm", "source": "ref", "url": "https://www.instagram.com/p/DgZIrktznOm/", "account": "low_sugar_dieter", "posted_at": "12/02", "likes": 896, "comments": 25, "ratio": 18.06, "card1_title": "생크림 없이 만드는 / 꾸덕 초코치즈케이크", "dish": "생크림 없는 꾸덕 초코치즈케이크", "angles": ["다이어트형", "식감형"], "search_keywords_checked": [], "why_hit": "\"생크림 없이\" 제거형 + \"꾸덕\" 식감어. 좋아요 896 대비 댓글 25라 DM 유도형이 아니라 저장형 반응. 평소의 18배.", "our_version": {"hook_title_2lines": "생크림 없이 만드는 / 꾸덕 초코케이크", "image_points": "1번 장: 포크로 떠낸 단면의 꾸덕한 결, 겉면 무광 코코아.", "recipe_twist": "크림치즈+다크초콜릿+계란, 전자레인지 또는 에어프라이어 버전으로 바꿔 우리 톤(초간단)에 맞춤."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgZIrktznOm.jpg", "source_label": "비슷한 계정", "hyp": ["H1", "H2"], "ours": {"title": ["생크림 없이 꾸덕한", "초코치즈케이크"], "card2": ["생크림 대신 그릭요거트로", "[꾸덕함은 그대로예요]", "오븐 없이 냉장고에 굳히면 끝"], "card4": "포크로 떠도 모양이 안 무너져요", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n생크림 없이 그릭요거트로 만드는\n꾸덕한 노오븐 초코치즈케이크예요🍫\n⠀\n냉장고에 굳히기만 하면 돼서 실패가 없고\n꾸덕한 식감은 카페 케이크 못지않아요 :)", "keyword": "초코", "image": "1번: 단면 높게 자른 한 조각 + 홀케이크. 2번: 포크로 떠서 꾸덕한 결 보이게.", "recipe": "핵심 재료 = 무가당 그릭요거트 or 카카오 99% 초콜릿.", "map": [["\"생크림 없이\" 제거형", "1번 제목 윗줄 + 2번 카드 첫 줄"], ["\"꾸덕\" 식감어", "1번 제목 아랫줄 + 4번 카드"], ["저장형 반응(댓글 적음)", "캡션에 \"실패 없음\" 넣어 저장 유도"]]}}, {"id": "DgQxwB1PSX8", "source": "ref", "url": "https://www.instagram.com/p/DgQxwB1PSX8/", "account": "easyoppe", "posted_at": "11/28", "likes": 2448, "comments": 6226, "ratio": 12.77, "card1_title": "종이컵 하나로 만드는 / 구름 계란빵", "dish": "종이컵 계란빵(구름빵)", "angles": ["아침대용형", "초간단형"], "search_keywords_checked": [], "why_hit": "\"주말 아침 귀찮을 때\" 상황 + \"종이컵 하나·설거지 없음\" 도구 최소화. 구름처럼 폭신이라는 시각 약속.", "our_version": {"hook_title_2lines": "종이컵 하나로 끝내는 / 폭신 계란빵", "image_points": "1번 장: 종이컵 위로 봉긋 솟은 윗면을 찢은 단면(김 나는 느낌은 과하지 않게).", "recipe_twist": "전자레인지 1분30초 버전, 치즈 선택 토핑."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgQxwB1PSX8.jpg", "source_label": "비슷한 계정", "hyp": ["H7"], "ours": {"title": ["종이컵 하나로", "구름 계란빵"], "card2": ["볼도 틀도 필요 없이", "[종이컵에 넣고 돌리면 끝]", "설거지도 없어요"], "card4": "폭신폭신 구름처럼", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n종이컵 하나로 전자레인지에 돌려 만드는\n폭신한 구름 계란빵이에요🥚\n⠀\n설거지할 게 없어서 바쁜 아침에 딱이고\n구름처럼 부드러워서 아이 간식으로도 좋아요 :)", "keyword": "계란빵", "image": "1번: 종이컵에서 꺼낸 빵 3개 + 반 가른 단면. 2번: 손으로 반 가름(손 OK).", "recipe": "종이컵 전자레인지 사용 안전성 문구 확인 필요 [추정: 내열 종이컵 권장].", "map": [["도구 최소화 \"종이컵 하나\"", "1번 제목 윗줄"], ["\"설거지 없음\"", "2번 카드 + 캡션"], ["구름 시각 약속", "1번 아랫줄 + 4번 카드"]]}}, {"id": "Dgef1_kEq-m", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/Dgef1_kEq-m/", "account": "gollabom", "posted_at": "12/03", "likes": 435, "comments": 4779, "ratio": 9.07, "format": "캐러셀 3장", "dish": "잔치국수 비법가루 육수", "card1_title": "", "angles": [], "why_hit": "\"유명 잔치국수집에서 쓴다는 이 가루\"로 맛집 권위 + 재료를 끝까지 안 밝혀서 댓글에 '가루'를 달게 함. 댓글이 좋아요의 11배라 DM 유도 최강. 쿠팡파트너스 계정이라 우리랑 같은 구조.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/Dgef1_kEq-m.jpg", "cap_head": "🟩 댓글에 가루 남겨주세요!\n\n유명 잔치국수집에서 쓴다는 이 비법가루!😳\n\n물에 가루 하나만 풀었는데 이렇게 진한 육수가 완성된다고요?!\n\n멸치 손질하고 육수 우려낼 필요도 없이 감칠맛이 진짜 미쳤어요ㅋㅋ\n\n너무 맛있어서 요즘 매일 국수 말아 먹잖아요!\n\n만들기도 라면보다 쉬운데 전문점", "hyp": ["H3", "H4"], "ours": {"title": ["국숫집 육수 맛 나는", "5분 잔치국수"], "card2": ["멸치 손질도 육수 우리기도 없이", "[이 가루 하나만 풀면 끝]", "라면보다 쉬워요"], "card4": "국물까지 싹 비우게 되는 맛", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n멸치 육수 우릴 필요 없이 물에 가루 하나 풀어서\n국숫집 맛 내는 5분 잔치국수예요🍜\n⠀\n깊은 국물 맛이 나서 추운 날 한 그릇 뚝딱이고\n고명만 올리면 손님상에도 손색없어요 :)", "keyword": "가루", "image": "1번: 김가루·계란지단·애호박 고명 올린 한 그릇 위에서. 2번: 젓가락으로 면 들어 올림.", "recipe": "핵심 재료 = 멸치 다시 가루(쿠팡). 특정 가게 이름은 안 씀.", "map": [["\"국숫집\" 권위", "1번 제목 윗줄"], ["\"이 가루 하나\" 숨기기", "2번 카드 강조줄 + 캡션 첫 문단"], ["'가루' 댓글 키워드", "4번 카드 (H5 실험 시)"]]}}, {"id": "DfyYafaEhGs", "source": "ref", "url": "https://www.instagram.com/p/DfyYafaEhGs/", "account": "sweet._.record", "posted_at": "11/16", "likes": 3991, "comments": 2262, "ratio": 8.05, "card1_title": "오븐 없이 만드는 / 브륄레 치즈케이크", "dish": "노오븐 브륄레 치즈케이크", "angles": ["노오븐형", "카페디저트형"], "search_keywords_checked": [], "why_hit": "\"오븐도 에프도 없이\" 장비 제거 + 브륄레(깨지는 설탕 윗면) 시각 훅. 카페 메뉴 재현.", "our_version": {"hook_title_2lines": "오븐 없이 만드는 / 브륄레 치즈케이크", "image_points": "1번 장: 숟가락으로 톡 깨진 설탕 윗면 클로즈업.", "recipe_twist": "토치 대신 숟가락 달궈 지지기 or 프라이팬 캐러멜."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DfyYafaEhGs.jpg", "source_label": "비슷한 계정", "hyp": ["H1"], "ours": {"title": ["오븐 없이 만드는", "브륄레 치즈케이크"], "card2": ["오븐도 에프도 없이", "[윗면만 토치로 바삭하게]", "숟가락으로 톡 깨 먹어요"], "card4": "톡 깨지는 소리까지 맛있어요", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n오븐 없이 냉장고에 굳혀서 만드는\n노오븐 브륄레 치즈케이크예요🍮\n⠀\n위는 설탕이 바삭하게 깨지고 속은 꾸덕해서\n카페 디저트 느낌 그대로예요 :)", "keyword": "브륄레", "image": "1번: 숟가락으로 깬 설탕 윗면. 2번: 포크로 뜬 한 조각.", "recipe": "토치 = 특수 도구 → 도땅이 확인 필요(룰: 특수 도구 먼저 묻기).", "map": [["장비 제거 \"오븐 없이\"", "1번 제목 윗줄"], ["깨지는 시각 훅", "2번 카드 + 4번 카드"]]}}, {"id": "DgZ0gZ_R2qD", "source": "ref", "url": "https://www.instagram.com/p/DgZ0gZ_R2qD/", "account": "daldal_jubu", "posted_at": "12/01", "likes": 401, "comments": 487, "ratio": 6.58, "card1_title": "카페에서 9천원 하는 / 오레오 치즈케이크", "dish": "노오븐 오레오 커피 치즈케이크", "angles": ["카페디저트형", "가격비교형", "노오븐형"], "search_keywords_checked": ["노오븐디저트"], "why_hit": "\"카페 한 조각 9천원\" 가격 앵커 + \"남편이 어디서 사 왔냐\" 반응 + 3겹 단면. 팔로워 1.2만 계정에서 평소 6.6배.", "our_version": {"hook_title_2lines": "카페 맛 그대로 / 오레오 치즈케이크", "image_points": "1번 장: 세 겹 단면(오레오 바닥·크림·젤리)을 칼로 자른 정면.", "recipe_twist": "커피젤리 대신 생략 가능한 2겹 버전으로 난이도 낮춤."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgZ0gZ_R2qD.jpg", "source_label": "비슷한 계정", "hyp": ["H1"], "ours": {"title": ["카페에서 9천원 하는", "오레오 치즈케이크"], "card2": ["오븐 없이 3겹으로", "[오레오 바닥에 꾸덕 치즈]", "냉장고에 굳히면 끝"], "card4": "3겹 단면이 제일 예뻐요", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n카페에서 한 조각 9천원 하는 케이크를\n오븐 없이 만드는 오레오 치즈케이크예요🍰\n⠀\n오레오 바닥에 꾸덕한 치즈층까지 3겹이라\n한 판 만들면 여러 번 나눠 먹을 수 있어요 :)", "keyword": "오레오", "image": "1번: 3겹 단면 보이게 자른 조각. 2번: 포크로 뜸.", "recipe": "귤 치즈케이크와 겹침 → 2주 띄우기.", "map": [["가격 앵커 \"9천원\"", "1번 제목 윗줄 + 캡션"], ["3겹 단면", "2번 카드 + 4번 카드"], ["\"남편이 어디서 사 왔냐\"", "쓰지 않음 (체험 문장 금지)"]]}}, {"id": "Dg4od-DHyRb", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/Dg4od-DHyRb/", "account": "roy.mom_", "posted_at": "12/13", "likes": 1125, "comments": 4916, "ratio": 6.35, "format": "릴스", "dish": "무 모찌전", "card1_title": "", "angles": [], "why_hit": "\"무 하나로 밀가루·물 없이\"라는 재료 단순함 + \"모찌\" 식감 약속. 겨울 무 제철이라 집에 있는 재료로 바로 따라 할 수 있음.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/Dg4od-DHyRb.jpg", "cap_head": "오직 무로 만드는 쫀득쫀득 모찌전!\n\n✔ 밀가루도 물도 들어가지 않는 특별한 무전!\n✔ 무만으로 만들어 쫀득쫀득한 모찌 식감이 매력적이에요.\n✔ 간단한 재료로 만들기 쉽고 씹을수록 고소해요.\n✔ 겉은 노릇하게, 속은 쫀득하게 즐겨보세요!\n\n🥰💬 '모찌' 남겨주세요👇\n\n🥣 재료와 레시피 ", "hyp": ["H1", "H2"], "ours": {"title": ["밀가루 없이 무로만", "쫀득 무 모찌전"], "card2": ["밀가루도 물도 없이 무 하나로", "[모찌처럼 쫀득해요]", "겉은 노릇, 속은 말랑"], "card4": "씹을수록 고소한 쫀득함", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 없이 무 하나로 부치는\n쫀득쫀득 무 모찌전이에요🥢\n⠀\n겉은 노릇하게 굽고 속은 모찌처럼 쫀득해서\n반찬으로도 간식으로도 좋아요ㅎㅎ", "keyword": "모찌", "image": "1번: 동그랗게 부친 전 여러 장 겹쳐서. 2번: 젓가락으로 반 찢어 쫀득하게 늘어나는 단면.", "recipe": "핵심 재료 = 감자전분(쿠팡). 무 갈아서 전분과만.", "map": [["재료 제거 \"밀가루 없이\"", "1번 제목 윗줄"], ["\"모찌\" 식감", "1번 아랫줄 + 2번 강조줄"], ["겨울 무 제철", "18시 반찬 슬롯"]]}}, {"id": "DgaLhjjEs-3", "source": "hopppangg_saved", "url": "https://www.instagram.com/p/DgaLhjjEs-3/", "account": "gollabom", "posted_at": "2026-12-01", "likes": 364, "comments": 2971, "ratio": 5.8, "card1_title": null, "dish": "묵은지 볶음(군내 없이)", "angles": ["비법형", "남는재료형"], "search_keywords_checked": [], "why_hit": "\"묵은지 군내\" 문제 해결 + \"저희 집만의 비법 양념\". 좋아요 364 대비 댓글 2,971(8배)로 \"댓글에 하트\" DM 유도가 매우 강함.", "our_version": null, "overlap": null, "confidence": "확인(숫자: og 메타)/추정(분석)", "thumb": "thumbs/DgaLhjjEs-3.jpg", "source_label": "호빵 저장", "format": "캐러셀 4장", "hyp": ["H3"], "ours": {"title": ["군내 없이 볶는", "묵은지 볶음"], "card2": ["양념 한 번 씻어내고", "[비법 양념으로 다시 무쳐요]", "군내는 빠지고 감칠맛만"], "card4": "따뜻한 밥에 올려서 한 입", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n묵은지 군내 없이 볶는 방법이에요🥢\n양념을 한 번 씻고 새로 무쳐서 볶는 게 포인트예요\n⠀\n감칠맛이 살아나서 입맛 없을 때도\n밥 한 공기 뚝딱이에요ㅎㅎ", "keyword": "묵은지", "image": "1번: 스텐 볼에 윤기 나는 볶음 소복이. 2번: 젓가락으로 한 줄기.", "recipe": "핵심 재료 = 들기름 or 올리고당.", "map": [["\"군내\" 문제 해결", "1번 제목 윗줄"], ["\"비법 양념\" 숨기기", "2번 카드 강조줄"], ["밥 반찬", "밥도둑 OK"]]}}, {"id": "Dgz7jXdkgS8", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/Dgz7jXdkgS8/", "account": "gollabom", "posted_at": "12/11", "likes": 242, "comments": 2445, "ratio": 4.67, "format": "캐러셀 4장", "dish": "칼국수집 겉절이", "card1_title": "", "angles": [], "why_hit": "\"칼국수집 겉절이는 왜 그렇게 맛있을까\" 다들 아는 맛 질문 + \"풀 쑤는 과정 없이 40분\" 귀찮음 제거. 쿠팡파트너스 문구 있는 같은 구조 계정.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/Dgz7jXdkgS8.jpg", "cap_head": "☑️ 댓글에 (나도) 남겨주세요!\n\n칼국수집 겉절이는 왜 그렇게 맛있을까요?🥹🥹\n\n유명 맛집 레시피로 만들어봤는데\n이건 진짜 밥 한 공기 순삭이에요!❤️\n\n풀 쑤는 번거로운 과정 없이\n40분 절이면 끝나는 초간단 비법\n\n이 포스팅은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수", "hyp": ["H4"], "ours": {"title": ["칼국숫집 그 맛", "초간단 겉절이"], "card2": ["풀 쑤는 과정 없이", "[40분 절이면 끝나요]", "바로 먹는 생김치 맛"], "card4": "칼국수 끓이는 날 꼭 같이", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n풀 쑤지 않고 40분만 절여서 바로 먹는\n칼국숫집 스타일 겉절이예요🥬\n⠀\n아삭하고 매콤달콤해서 밥 한 공기 뚝딱이고\n칼국수나 수육이랑 먹으면 딱이에요ㅎㅎ", "keyword": "겉절이", "image": "1번: 스텐 볼에 버무린 겉절이 소복이, 깨 뿌림. 2번: 젓가락으로 한 잎 들어 올림.", "recipe": "핵심 재료 = 고춧가루 or 멸치액젓(쿠팡). 밥도둑 써도 되는 메뉴.", "map": [["\"칼국숫집\" 권위", "1번 제목 윗줄"], ["\"풀 없이 40분\" 귀찮음 제거", "2번 카드"], ["밥이랑 먹는 반찬", "캡션 둘째 문단 (밥도둑 OK)"]]}}, {"id": "Dg7VhTZkjRV", "source": "hopppangg_saved", "url": "https://www.instagram.com/p/Dg7VhTZkjRV/", "account": "gollabom", "posted_at": "2026-12-14", "likes": 193, "comments": 1683, "ratio": 3.26, "card1_title": null, "dish": "소고기 굽는 법(대박 난 레시피)", "angles": ["비법형", "가격비교형"], "search_keywords_checked": [], "why_hit": "\"2~3등급 소고기도 투뿔 부럽지 않게\" 등급 반전 + \"유명한 레시피\". 댓글 키워드 \"양념\" 유도.", "our_version": null, "overlap": null, "confidence": "확인(숫자: og 메타)/추정(분석)", "thumb": "thumbs/Dg7VhTZkjRV.jpg", "source_label": "호빵 저장", "format": "캐러셀 4장", "hyp": ["H3", "H4"], "ours": {"title": ["싼 고기도 투뿔처럼", "소고기 양념구이"], "card2": ["2~3등급 고기도", "[양념 하나로 맛이 달라져요]", "15분 재우면 끝"], "card4": "육즙 가득 한 점 쏙", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n저렴한 소고기도 양념 하나로 확 달라지는\n초간단 소고기 양념구이예요🥩\n⠀\n짭조름한 감칠맛에 후추 향이 은은하게 퍼져서\n밥이랑 먹어도, 술안주로도 딱이에요 :)", "keyword": "양념", "image": "1번: 팬에서 막 구운 고기 윤기(과하지 않게). 2번: 젓가락으로 한 점.", "recipe": "핵심 재료 = 양념 소스 1개(쿠팡).", "map": [["\"등급 반전\" 가격 앵커", "1번 제목 윗줄"], ["\"양념 하나\" 숨기기", "2번 카드 강조줄"], ["유명 레시피 권위", "쓰지 않음 (확인 안 되는 주장)"]]}}, {"id": "DggfjG1Bcb3", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/DggfjG1Bcb3/", "account": "roy.mom_", "posted_at": "12/04", "likes": 339, "comments": 2694, "ratio": 3.19, "format": "릴스", "dish": "믹스커피에 하나 추가", "card1_title": "", "angles": [], "why_hit": "\"늘 마시던 믹스커피에 이거 하나\"로 재료를 숨김. 댓글이 좋아요의 8배. 따라 하기 0초짜리라 장벽이 거의 없음.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/DggfjG1Bcb3.jpg", "cap_head": "믹스커피에 이거 하나 넣어보세요☕️\n\n✔️ 늘 마시던 믹스커피에 재료 하나 추가!\n✔️ 커피 풍미가 훨씬 진하고 고소해져요\n✔️ 간단한 방법으로 색다른 커피 한 잔 완성☕\n\n🥰💬 '커피' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함' 꼭 확인하기", "hyp": ["H3"], "ours": {"title": ["믹스커피에 이거 하나", "카페 맛 커피"], "card2": ["늘 마시던 믹스커피에", "[이거 하나만 넣어보세요]", "풍미가 확 진해져요"], "card4": "겨울 아침엔 이 한 잔", "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n늘 마시던 믹스커피에 재료 하나만 더해서\n카페 라떼처럼 진하게 마시는 방법이에요☕\n⠀\n고소하고 부드러워져서\n추운 날 아침에 한 잔씩 하기 좋아요 :)", "keyword": "커피", "image": "1번: 머그컵 위에서, 거품 결. 2번: 숟가락으로 젓는 컷.", "recipe": "레시피 노트 기준(재료 5줄 이상)엔 약함 → 짧은 레시피로 1번 실험용.", "map": [["\"이거 하나\" 숨기기", "1번 제목 + 2번 카드 강조줄"], ["초저장벽", "캡션 첫 문단"]]}}, {"id": "DggJ6g_PbXB", "source": "ref", "url": "https://www.instagram.com/p/DggJ6g_PbXB/", "account": "easyoppe", "posted_at": "12/04", "likes": 2106, "comments": 5968, "ratio": 11.89, "card1_title": "채소 안 먹는 아이도 / 시금치 치즈빵", "dish": "시금치 치즈 계란구이(아이 아침)", "angles": ["육아형", "지인비법형", "건강형"], "search_keywords_checked": [], "why_hit": "\"채소 안 먹는 아이\" 육아 고민 + \"영양사 사촌누나·성장기\" 권위 화자. 엄마 타깃이라 댓글 5,968.", "our_version": {"hook_title_2lines": "채소 싫어하는 아이도 / 시금치 치즈 계란빵", "image_points": "1번 장: 초록 단면에 치즈가 늘어나는 장면 대신(과장 금지) 치즈 구멍 보이는 단면.", "recipe_twist": "시금치+계란+모짜렐라, 프라이팬 버전."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DggJ6g_PbXB.jpg", "source_label": "비슷한 계정"}, {"id": "DfzWAOAEvm5", "source": "ref", "url": "https://www.instagram.com/p/DfzWAOAEvm5/", "account": "sweet._.record", "posted_at": "11/16", "likes": 1853, "comments": 3549, "ratio": 6.95, "card1_title": "전자레인지 2분 / 노밀가루 초코빵", "dish": "전자레인지 2분 노밀가루 디저트", "angles": ["다이어트형", "초간단형"], "search_keywords_checked": [], "why_hit": "\"밀가루·설탕·오븐 없이 + 2분\" 제거형 3중 + 시간 숫자. 다이어트 검색에 걸리기 좋음.", "our_version": {"hook_title_2lines": "전자레인지 2분 / 노밀가루 디저트", "image_points": "1번 장: 머그·그릇째 반 갈라 김 대신 촉촉한 단면.", "recipe_twist": "고구마케이크 계열과 겹치지 않게 초코/바나나 버전."}, "overlap": "겹침 주의: 고구마케이크(전자레인지·노밀가루)", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DfzWAOAEvm5.jpg", "source_label": "비슷한 계정"}, {"id": "Dg1SgbnEgNj", "source": "ref", "url": "https://www.instagram.com/p/Dg1SgbnEgNj/", "account": "sweet._.record", "posted_at": "12/12", "likes": 1207, "comments": 3564, "ratio": 6.14, "card1_title": "프라이팬으로 만드는 / 초간단 계란빵", "dish": "미니 계란빵(프라이팬)", "angles": ["초간단형", "재료수형"], "search_keywords_checked": [], "why_hit": "\"재료 4개 + 프라이팬\" 재료 수 숫자, 한입 크기. 레퍼런스 4개 문구 중 하나.", "our_version": {"hook_title_2lines": "재료 4개로 만드는 / 미니 계란빵", "image_points": "1번 장: 한입 크기 여러 개를 볼에 담고 하나 반 갈라 카스테라 결.", "recipe_twist": "핫케이크가루 없이 계란+밀가루+우유+설탕."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Dg1SgbnEgNj.jpg", "source_label": "비슷한 계정"}, {"id": "DgZA-UNCWjV", "source": "ref", "url": "https://www.instagram.com/p/DgZA-UNCWjV/", "account": "sweet._.record", "posted_at": "12/01", "likes": 3347, "comments": 1158, "ratio": 5.8, "card1_title": "바삭 쫀득 / 오레오 쿠키", "dish": "오레오 쿠키(속 채움)", "angles": ["카페디저트형", "식감형"], "search_keywords_checked": [], "why_hit": "오레오라는 아는 맛 + 쿠키 속 반전(반 쪼갠 단면). 좋아요형(3347) 반응.", "our_version": {"hook_title_2lines": "반 쪼개면 반전 / 오레오 쿠키", "image_points": "1번 장: 손으로 반 쪼갠 쿠키 단면(쿠키는 손 허용 메뉴).", "recipe_twist": "에어프라이어 버전."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgZA-UNCWjV.jpg", "source_label": "비슷한 계정"}, {"id": "Df6uDaiiY0p", "source": "ref", "url": "https://www.instagram.com/p/Df6uDaiiY0p/", "account": "sweet._.record", "posted_at": "11/19", "likes": 1624, "comments": 2715, "ratio": 5.58, "card1_title": "냉장고에 굳히면 끝 / 레몬 바바루아", "dish": "레몬 바바루아", "angles": ["노오븐형", "상큼형"], "search_keywords_checked": [], "why_hit": "\"냉장고에 굳히기만\" 과정 단순 + 상큼 색감. 겨울엔 덜 맞을 수 있음 [추정].", "our_version": {"hook_title_2lines": "냉장고에 굳히면 끝 / 귤 바바루아", "image_points": "1번 장: 컵/볼 단면 매끈한 무스결.", "recipe_twist": "레몬 대신 제철 귤로 바꾸면 귤 치즈케이크와 겹침 주의."}, "overlap": "겹침 주의: 귤 치즈케이크(귤 쓰면)", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Df6uDaiiY0p.jpg", "source_label": "비슷한 계정"}, {"id": "Dg7LIxVTqtz", "source": "ref", "url": "https://www.instagram.com/p/Dg7LIxVTqtz/", "account": "low_sugar_dieter", "posted_at": "12/15", "likes": 270, "comments": 9, "ratio": 5.47, "card1_title": "설탕 없이 바삭한 / 머랭 산도", "dish": "무설탕 머랭롤/머랭산도", "angles": ["다이어트형", "유행형", "계절·이벤트형"], "search_keywords_checked": [], "why_hit": "\"요즘 유행하는 머랭롤\" 트렌드 편승 + \"설탕 없이\" + 크리스마스 🎄. 저장형 반응(댓글 9).", "our_version": {"hook_title_2lines": "요즘 유행하는 / 무설탕 머랭쿠키", "image_points": "1번 장: 바삭하게 갈라진 머랭 단면, 크리스마스 소품 최소.", "recipe_twist": "에리스리톨:알룰로스 3:1 비율을 꿀팁으로."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Dg7LIxVTqtz.jpg", "source_label": "비슷한 계정"}, {"id": "Dg4h_YIkpl6", "source": "ref", "url": "https://www.instagram.com/p/Dg4h_YIkpl6/", "account": "sweet._.record", "posted_at": "12/13", "likes": 3026, "comments": 1070, "ratio": 5.27, "card1_title": "발효 없이 만드는 / 초코 모찌빵", "dish": "노발효 초코 모찌빵", "angles": ["초간단형", "식감형"], "search_keywords_checked": [], "why_hit": "\"반죽 치대기·발효 없이\" 귀찮음 제거 + \"겉바속쫀\" + 반 쪼갠 다크초코 단면.", "our_version": {"hook_title_2lines": "발효 없이 만드는 / 쫀득 초코빵", "image_points": "1번 장: 손으로 반 쪼갠 쫀득한 단면(빵은 손 허용).", "recipe_twist": "찹쌀가루+코코아, 에어프라이어."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Dg4h_YIkpl6.jpg", "source_label": "비슷한 계정"}, {"id": "DgoAJp2ho41", "source": "ref", "url": "https://www.instagram.com/p/DgoAJp2ho41/", "account": "meogeoboni_pick", "posted_at": "12/07", "likes": 162, "comments": 417, "ratio": 4.42, "card1_title": "한입 베어 물면 / 레몬치즈 스콘", "dish": "레몬치즈 필링 스콘", "angles": ["카페디저트형", "비밀재료형"], "search_keywords_checked": [], "why_hit": "필링 단면 + \"비밀 킥 재료\" 궁금증(쿠파스 연결 구조와 같음).", "our_version": {"hook_title_2lines": "속이 꽉 찬 / 레몬치즈 스콘", "image_points": "1번 장: 반 가른 스콘 속 필링.", "recipe_twist": "킥 재료를 비밀 재료 칸으로."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgoAJp2ho41.jpg", "source_label": "비슷한 계정"}, {"id": "DgubS19xmEY", "source": "ref", "url": "https://www.instagram.com/p/DgubS19xmEY/", "account": "daldal_jubu", "posted_at": "12/09", "likes": 114, "comments": 480, "ratio": 4.4, "card1_title": "정육점 사장님 비법 / 수제 육포", "dish": "수제 돼지 육포", "angles": ["가격비교형", "비법형", "육아간식형"], "search_keywords_checked": [], "why_hit": "\"백화점 육포 사 먹지 마세요\" 가격 반감 + 정육점 사장님 비법 + 아이 간식 안심. 댓글형 반응 480.", "our_version": {"hook_title_2lines": "만원으로 한 판 / 수제 돼지 육포", "image_points": "1번 장: 윤기 나는 육포를 가위로 자른 단면.", "recipe_twist": "에어프라이어 버전."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgubS19xmEY.jpg", "source_label": "비슷한 계정"}, {"id": "DgpGJ6UEjBq", "source": "ref", "url": "https://www.instagram.com/p/DgpGJ6UEjBq/", "account": "sweet._.record", "posted_at": "12/07", "likes": 1442, "comments": 1850, "ratio": 4.24, "card1_title": "프라이팬 하나로 10분 / 밥도둑 반찬", "dish": "프라이팬 10분 반찬(밥도둑류)", "angles": ["초간단형", "반찬형"], "search_keywords_checked": [], "why_hit": "프라이팬·10분 숫자 훅, 저녁 반찬 수요.", "our_version": {"hook_title_2lines": "프라이팬 하나로 10분 / 초간단 반찬", "image_points": "원문 메뉴 확인 필요.", "recipe_twist": "원문 확인 후."}, "overlap": "겹침 가능: 차돌숙주볶음/두부강정(같은 문구)", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgpGJ6UEjBq.jpg", "source_label": "비슷한 계정", "note": "메뉴 미확인 (캡션 앞부분만 받음)"}, {"id": "DgZu9u7giaS", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/DgZu9u7giaS/", "account": "roy.mom_", "posted_at": "12/01", "likes": 530, "comments": 3374, "ratio": 4.1, "format": "릴스", "dish": "양배추 스테이크", "card1_title": "", "angles": [], "why_hit": "\"양배추가 스테이크로 변신\" 반전 + 꾸덕 식감. 우리 양배추 계란전과 겹침.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/DgZu9u7giaS.jpg", "cap_head": "양배추가 이렇게 맛있다고? 스테이크로 변신!\n\n✔️ 양배추 하나로 근사한 스테이크 완성!\n✔️ 꾸덕꾸덕 겉은 노릇노릇하고 속은 촉촉하게\n✔️ 간단한 재료로 색다르게 즐기는 양배추 요리\n\n🥰💬 '꾸덕' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함'", "overlap": "겹침 주의: 양배추 계란전"}, {"id": "DgfGPnrEqWm", "source": "ref", "url": "https://www.instagram.com/p/DgfGPnrEqWm/", "account": "sweet._.record", "posted_at": "12/03", "likes": 2018, "comments": 957, "ratio": 3.83, "card1_title": "반 가르면 쫀득한 / 버터 쿠키", "dish": "속 채운 버터 쿠키", "angles": ["식감형", "카페디저트형"], "search_keywords_checked": [], "why_hit": "버터 쿠키 속 쫀득 필링 반전 단면, 좋아요형 반응.", "our_version": {"hook_title_2lines": "반 가르면 쫀득 / 버터 쿠키", "image_points": "1번 장: 반 갈라 늘어나는 필링(과장 금지).", "recipe_twist": "찹쌀떡 필링 or 캐러멜."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgfGPnrEqWm.jpg", "source_label": "비슷한 계정"}, {"id": "Dge4ksXohjA", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/Dge4ksXohjA/", "account": "roy.mom_", "posted_at": "12/03", "likes": 518, "comments": 2685, "ratio": 3.36, "format": "릴스", "dish": "장수영양밥", "card1_title": "", "angles": [], "why_hit": "\"건강하게 먹는 장수 영양밥\" 건강 프레임 + 한 그릇. 영상(릴스)이라 우리 캐러셀로 옮길 때 과정 컷이 중요.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/Dge4ksXohjA.jpg", "cap_head": "건강하게 먹는 장수영양밥🍚💚\n\n✔️ 한 그릇만으로도 든든하고 고소한 풍미 가득!\n✔️ 야채 싫어하는 사람도 맛있게 먹을 수 있는 조합!\n✔️ 고소하고 든든해서 한 그릇 뚝딱🍚\n\n🥰💬 '장수' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함' 꼭 확인"}, {"id": "DgOd7DJidQj", "source": "hopppangg_saved", "url": "https://www.instagram.com/p/DgOd7DJidQj/", "account": "roy.mom_", "posted_at": "2026-11-26", "likes": 893, "comments": 2254, "ratio": 3.31, "card1_title": null, "dish": "5분 컷 한 그릇 TOP4", "angles": ["모음형", "초간단형"], "search_keywords_checked": [], "why_hit": "\"5분 컷\" 시간 + TOP4 묶음.", "our_version": null, "overlap": null, "confidence": "확인(숫자: og 메타)/추정(분석)", "thumb": "thumbs/DgOd7DJidQj.jpg", "source_label": "호빵 저장", "format": "캐러셀 6장"}, {"id": "Df6FKULCToE", "source": "ref", "url": "https://www.instagram.com/p/Df6FKULCToE/", "account": "sweet._.record", "posted_at": "11/19", "likes": 826, "comments": 1706, "ratio": 3.26, "card1_title": "요즘 핫한 / 파블로바 롤케이크", "dish": "파블로바 롤케이크", "angles": ["유행형", "카페디저트형"], "search_keywords_checked": [], "why_hit": "\"요즘 핫하게 유행\" 트렌드 키워드 + 초간단 홈베이킹.", "our_version": {"hook_title_2lines": "요즘 유행하는 / 머랭 롤케이크", "image_points": "1번 장: 단면 소용돌이.", "recipe_twist": "딸기 넣어 크리스마스 버전."}, "overlap": "겹침 주의: 식빵 딸기케이크(딸기 크림)", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Df6FKULCToE.jpg", "source_label": "비슷한 계정"}, {"id": "Df4SyrHRNbB", "source": "ref", "url": "https://www.instagram.com/p/Df4SyrHRNbB/", "account": "daldal_jubu", "posted_at": "11/19", "likes": 415, "comments": 6, "ratio": 3.12, "card1_title": "매일 먹는 계란으로 / 장미꽃 계란", "dish": "장미 계란후라이", "angles": ["비주얼형"], "search_keywords_checked": [], "why_hit": "비주얼 놀이형(좋아요 415, 댓글 6): 레시피 DM형 아님.", "our_version": null, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Df4SyrHRNbB.jpg", "source_label": "비슷한 계정", "note": "제외 추천: 하트→DM형 아님"}, {"id": "Df1-BkYMary", "source": "ref", "url": "https://www.instagram.com/p/Df1-BkYMary/", "account": "sooming1", "posted_at": "11/17", "likes": 1056, "comments": 123, "ratio": 2.95, "card1_title": "다이어트할 때 배고프지 않은 / 양배추 요리", "dish": "다이어트 양배추 요리 2가지", "angles": ["다이어트형"], "search_keywords_checked": [], "why_hit": "\"다이어트할 때 배고프게 먹지 마세요\" 공감 + 2가지 묶음.", "our_version": {"hook_title_2lines": "배부른 다이어트 / 양배추 찜", "image_points": "1번 장: 고기 듬뿍 양배추찜 단면.", "recipe_twist": "양배추찜으로."}, "overlap": "겹침 주의: 양배추 계란전", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/Df1-BkYMary.jpg", "source_label": "비슷한 계정"}, {"id": "DgllhpGRDbO", "source": "ref", "url": "https://www.instagram.com/p/DgllhpGRDbO/", "account": "meogeoboni_pick", "posted_at": "12/06", "likes": 103, "comments": 271, "ratio": 2.85, "card1_title": "연말 선물로 딱 / 딸기 오믈렛", "dish": "딸기 오믈렛", "angles": ["계절·이벤트형", "선물형"], "search_keywords_checked": [], "why_hit": "제철 딸기 + 연말 선물 포장 프레임.", "our_version": {"hook_title_2lines": "폭신하게 접은 / 딸기 오믈렛", "image_points": "1번 장: 반달 시트 안 생크림·딸기 단면.", "recipe_twist": "프라이팬 시트."}, "overlap": "겹침 주의: 식빵 딸기케이크·딸기 찹쌀떡", "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgllhpGRDbO.jpg", "source_label": "비슷한 계정"}, {"id": "DgujPoWP9Ob", "source": "ref", "url": "https://www.instagram.com/p/DgujPoWP9Ob/", "account": "sooming1", "posted_at": "12/09", "likes": 977, "comments": 82, "ratio": 2.65, "card1_title": "라이스페이퍼로 만드는 / 3분 계란빵", "dish": "라이스페이퍼 계란빵", "angles": ["남는재료형", "초간단형", "다이어트형"], "search_keywords_checked": [], "why_hit": "\"라이스페이퍼 사놓고 방치\" 남는 재료 공감 + 3분. 겨울 길거리 간식(계란빵) 소환.", "our_version": {"hook_title_2lines": "라이스페이퍼로 3분 / 쫀득 계란빵", "image_points": "1번 장: 노릇한 겉면을 반 갈라 쫀득 단면.", "recipe_twist": "치즈 선택."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgujPoWP9Ob.jpg", "source_label": "비슷한 계정"}, {"id": "DgKiIp-MZF7", "source": "ref", "url": "https://www.instagram.com/p/DgKiIp-MZF7/", "account": "sooming1", "posted_at": "11/25", "likes": 903, "comments": 135, "ratio": 2.6, "card1_title": "해외에서 난리난 / 5분 당근 계란전", "dish": "당근 계란 치즈 아침", "angles": ["다이어트형", "해외바이럴형", "제철형"], "search_keywords_checked": [], "why_hit": "\"-11kg\" 숫자 다이어트 약속(과장 위험) + \"해외 바이럴\" + 제철 당근.", "our_version": {"hook_title_2lines": "해외에서 유행하는 / 당근 계란전", "image_points": "1번 장: 채썬 당근 단면이 보이는 전.", "recipe_twist": "효능·체중 숫자는 쓰지 않음(규칙)."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgKiIp-MZF7.jpg", "source_label": "비슷한 계정"}, {"id": "DgPshCmEl1l", "source": "ref", "url": "https://www.instagram.com/p/DgPshCmEl1l/", "account": "sweet._.record", "posted_at": "11/27", "likes": 571, "comments": 1428, "ratio": 2.57, "card1_title": "전자레인지 2분 / 저칼로리 디저트", "dish": "전자레인지 2분 무설탕 디저트", "angles": ["다이어트형", "초간단형"], "search_keywords_checked": [], "why_hit": "버터·설탕 없이 + 2분, 레퍼런스 대표 문구.", "our_version": {"hook_title_2lines": "전자레인지 2분 / 무설탕 디저트", "image_points": "원문 메뉴 확인 필요.", "recipe_twist": "원문 확인 후."}, "overlap": null, "confidence": "확인(숫자)/추정(분석)", "thumb": "thumbs/DgPshCmEl1l.jpg", "source_label": "비슷한 계정", "note": "메뉴 미확인 (캡션 앞부분만 받음)"}, {"id": "DgqZk9mElKX", "source": "ref2", "source_label": "호빵 저장 계정의 다른 글", "url": "https://www.instagram.com/p/DgqZk9mElKX/", "account": "gollabom", "posted_at": "12/08", "likes": 191, "comments": 1279, "ratio": 2.56, "format": "캐러셀 4장", "dish": "돼지고기 양념구이", "card1_title": "", "angles": [], "why_hit": "\"이렇게 구워 팔아서 대박 났다는 가게\" 권위 + 15분 재우기. 소고기 버전(호빵 저장)과 같은 공식.", "confidence": "숫자 확인 / 분석 추정", "thumb": "thumbs/DgqZk9mElKX.jpg", "cap_head": "🟩 댓글에 모지 남겨주세요!\n\n고기를 이렇게 구워 팔아서 대박 났다는 가게의 레시피인데요!😳\n\n평범한 돼지고기도 이 양념을 넣어 구우면 풍미가 확 달라져요!\n\n겉은 노릇노릇하고 씹을수록 고소한 감칠맛이 정말 예술이랍니다.\n\n재료도 간단하고 15분만 재워서 구우면 되니 만들기도 너무 쉬워", "hyp": ["H4"]}, {"id": "Dgd6sOUnFCW", "source": "hopppangg_saved", "url": "https://www.instagram.com/p/Dgd6sOUnFCW/", "account": "roy.mom_", "posted_at": "2026-12-02", "likes": 631, "comments": 1675, "ratio": 2.43, "card1_title": null, "dish": "단백질 한 그릇 TOP4", "angles": ["모음형", "다이어트형"], "search_keywords_checked": [], "why_hit": "\"TOP4\" 4가지 메뉴 묶음 + 단백질·포만감. 댓글 1,675로 DM형 반응. 캐러셀 장마다 다른 메뉴라 저장 가치가 큼.", "our_version": null, "overlap": null, "confidence": "확인(숫자: og 메타)/추정(분석)", "thumb": "thumbs/Dgd6sOUnFCW.jpg", "source_label": "호빵 저장", "format": "캐러셀 6장"}, {"id": "DgucAldk02h", "source": "hopppangg_saved", "url": "https://www.instagram.com/p/DgucAldk02h/", "account": "tem.duck", "posted_at": "2026-12-09", "likes": 465, "comments": 4350, "ratio": 1.93, "card1_title": null, "dish": "화사가 매일 먹은 2가지", "angles": ["연예인형", "다이어트형"], "search_keywords_checked": [], "why_hit": "\"예뻐진 화사님이 매일 드셨다\" 연예인 앵글. 댓글 4,350으로 이번 수집 중 댓글 비율 최고(좋아요의 9배). 도땅이 말한 \"연예인으로 뜰 수도\"의 실제 사례.", "our_version": null, "overlap": null, "confidence": "확인(숫자: og 메타)/추정(분석)", "thumb": "thumbs/DgucAldk02h.jpg", "source_label": "호빵 저장", "format": "캐러셀 2장"}, {"id": "DgYu0CZGW6E", "source": "hopppangg_saved", "url": "https://www.instagram.com/p/DgYu0CZGW6E/", "account": "naramom_", "posted_at": "2026-11-30", "likes": 310, "comments": 1159, "ratio": null, "card1_title": null, "dish": "건강한 식단 레시피 모음", "angles": ["모음형", "다이어트형"], "search_keywords_checked": [], "why_hit": "[저장 필수📌] 대괄호 첫 줄 + 돌려 먹는 식단 모음.", "our_version": null, "overlap": null, "confidence": "확인(숫자: og 메타)/추정(분석)", "thumb": "thumbs/DgYu0CZGW6E.jpg", "source_label": "호빵 저장"}], "notes": ["배수 = (좋아요+댓글) ÷ 그 계정 최근 글 (좋아요+댓글) 중앙값. 숫자는 확인, 왜 터졌나·우리 버전은 우땅이 추정.", "호빵 저장 \"음식\" 컬렉션은 6개(12/16 다시 확인). 저장 글 자체는 그 계정 평소의 1.9~5.8배라 엄청 터진 건 아니고, 그 계정들 안에서 더 터진 글을 추가로 뽑았어(roy.mom_ 김밥 34.8배 등).", "roy.mom_ 상위 글은 릴스(영상)라 우리 캐러셀로 옮길 땐 과정 6컷이 영상 대신 역할을 해야 함.", "검색 앵글(레시피/다이어트/연예인) 근거는 아직 약함: 인스타 키워드 검색 첫 화면이 광고 위주였음."]};
+window.CANDIDATES={
+ "collected_at": "2026-12-20 04:00",
+ "accounts": [
+  {
+   "handle": "hankki_ssok",
+   "followers": "1.9만",
+   "why_similar": "10/20 시작, 캐러셀만, 키워드 댓글 → DM 레시피. 59일 만에 1.9만. 우리랑 같은 방식인데 메뉴·제목만 다름"
+  },
+  {
+   "handle": "sweet._.record",
+   "followers": "51,670명",
+   "median_likes": 302,
+   "median_comments": 512,
+   "n_posts_seen": 106,
+   "recipe_share": "68/106",
+   "why_similar": "원래 레퍼런스"
+  },
+  {
+   "handle": "ournakwon",
+   "followers": "49,832명",
+   "median_likes": 361,
+   "median_comments": 1649,
+   "n_posts_seen": 48,
+   "recipe_share": "44/48",
+   "why_similar": "디저트 레시피 부부 계정, 댓글형"
+  },
+  {
+   "handle": "daldal_jubu",
+   "followers": "12,202명",
+   "median_likes": 33,
+   "median_comments": 87,
+   "n_posts_seen": 48,
+   "recipe_share": "46/48",
+   "why_similar": "초간단 레시피 주부 계정, 링크형"
+  },
+  {
+   "handle": "sooming1",
+   "followers": "14,221명",
+   "median_likes": 277,
+   "median_comments": 112,
+   "n_posts_seen": 48,
+   "recipe_share": "34/48",
+   "why_similar": "집밥·다이어트 레시피"
+  },
+  {
+   "handle": "easyoppe",
+   "followers": "47,725명",
+   "median_likes": 161,
+   "median_comments": 523,
+   "n_posts_seen": 48,
+   "recipe_share": "44/48",
+   "why_similar": "살림+따라하기 쉬운 레시피, 댓글형(댓글 매우 많음)"
+  },
+  {
+   "handle": "low_sugar_dieter",
+   "followers": "11,618명",
+   "median_likes": 32,
+   "median_comments": 17,
+   "n_posts_seen": 48,
+   "recipe_share": "28/48",
+   "why_similar": "무설탕·노밀가루 다이어트 디저트"
+  },
+  {
+   "handle": "naramom_",
+   "followers": "67,045명",
+   "median_likes": 100,
+   "median_comments": 537,
+   "n_posts_seen": 28,
+   "recipe_share": "24/28",
+   "why_similar": "생활 꿀템+레시피, 쿠파스 고지"
+  },
+  {
+   "handle": "meogeoboni_pick",
+   "followers": "2,518명",
+   "median_likes": 48,
+   "median_comments": 96,
+   "n_posts_seen": 48,
+   "recipe_share": "48/48",
+   "why_similar": "먹거리 픽+레시피, 소형 계정"
+  },
+  {
+   "handle": "roy.mom_",
+   "followers": "",
+   "why_similar": "호빵 음식 저장 2건, 최근 42개 확인"
+  },
+  {
+   "handle": "gollabom",
+   "followers": "",
+   "why_similar": "호빵 음식 저장 2건, 쿠팡파트너스 같은 구조, 최근 26개 확인"
+  },
+  {
+   "handle": "tem.duck",
+   "followers": "",
+   "why_similar": "호빵 음식 저장 1건, 음식 계정 아님(꿀템 계정)"
+  }
+ ],
+ "hypotheses": [
+  {
+   "id": "H1",
+   "name": "빼기·대체",
+   "claim": "\"밥 대신\", \"밀가루 없이\", \"생크림 없이\"처럼 뭘 빼거나 바꿨는지 제목에 넣으면 반응이 커진다.",
+   "evidence": [
+    [
+     "DgM3A2gPPiR",
+     "roy.mom_ 밥 없는 라이스페이퍼 김밥",
+     "평소의 34.8배"
+    ],
+    [
+     "DgJGNK0v0if",
+     "easyoppe 흰쌀밥 대신 계란빵",
+     "21.5배"
+    ],
+    [
+     "DgZIrktznOm",
+     "low_sugar_dieter 생크림 없는 초코치즈케이크",
+     "18.1배"
+    ],
+    [
+     "Dg4od-DHyRb",
+     "roy.mom_ 밀가루·물 없는 무 모찌전",
+     "6.4배"
+    ]
+   ],
+   "test": "다음 디저트 2개 중 1개는 1번 제목 윗줄을 \"○○ 대신 / ○○ 없이\"로, 다른 1개는 지금처럼 \"도구+시간\"으로. 같은 21시 슬롯, 사진 방식 동일.",
+   "metric": "48시간 조회수, 댓글 수(우리 첫 댓글 빼고)",
+   "success": "제거형 게시물이 일반형보다 조회수 1.5배 이상 AND 댓글 2배 이상이면 성공. 둘 다 못 넘으면 실패, 하나만 넘으면 1번 더.",
+   "strength": "강함 (3개 계정 4건)"
+  },
+  {
+   "id": "H2",
+   "name": "식감 약속",
+   "claim": "\"튀긴 것처럼 바삭\", \"쫀득\", \"꾸덕\"처럼 입에 닿는 느낌을 제목에 약속하고, 2번 카드에서 그 식감이 보이게 들어 올리면 반응이 커진다.",
+   "evidence": [
+    [
+     "Dg17cYNEsZ4",
+     "sweet._.record 바삭한 배추전",
+     "31.3배"
+    ],
+    [
+     "Dg4od-DHyRb",
+     "roy.mom_ 쫀득 무 모찌전",
+     "6.4배"
+    ],
+    [
+     "Dg4h_YIkpl6",
+     "sweet._.record 겉바속쫀 초코 모찌빵",
+     "5.3배"
+    ]
+   ],
+   "test": "우리 양배추 계란전(바삭 약속)이 이미 1회차. 다음 반찬 1개를 식감 제목으로 올리고, 2번 카드는 식감이 보이는 단면·가장자리 클로즈업으로.",
+   "metric": "48시간 조회수, 저장 수",
+   "success": "식감형 2개 평균이 다른 반찬 평균보다 조회수 1.5배 이상이면 성공.",
+   "strength": "강함 (2개 계정 3건)"
+  },
+  {
+   "id": "H3",
+   "name": "숨긴 재료 하나",
+   "claim": "\"이 가루 하나만\", \"이거 하나 넣어보세요\"처럼 핵심 재료를 숨기면 댓글(=DM 요청)이 좋아요보다 훨씬 많아진다. 우리 핵심 재료 = 쿠팡 링크라서 돈 되는 구조랑 딱 맞음.",
+   "evidence": [
+    [
+     "Dgef1_kEq-m",
+     "gollabom 잔치국수 비법가루",
+     "9.1배, 댓글이 좋아요의 11배"
+    ],
+    [
+     "DggfjG1Bcb3",
+     "roy.mom_ 믹스커피에 이거 하나",
+     "3.2배, 댓글이 좋아요의 8배"
+    ],
+    [
+     "DgJGNK0v0if",
+     "easyoppe \"이 재료 하나가 포인트\"",
+     "21.5배"
+    ]
+   ],
+   "test": "2번 카드 가운데 강조줄과 캡션에 \"○○ 하나가 킥\"이라고만 쓰고 재료 이름은 안 밝힘. 레시피 페이지 맨 위 핵심 재료로 연결.",
+   "metric": "댓글 ÷ 좋아요 비율, 머닝 레시피 페이지 클릭",
+   "success": "댓글÷좋아요가 우리 다른 게시물의 2배 이상이면 성공.",
+   "strength": "강함 (3개 계정 3건)"
+  },
+  {
+   "id": "H4",
+   "name": "맛집 권위",
+   "claim": "\"칼국수집 겉절이\", \"잔치국수집에서 쓴다는\"처럼 이미 검증된 가게 맛이라고 하면 믿고 저장한다.",
+   "evidence": [
+    [
+     "Dgef1_kEq-m",
+     "gollabom 잔치국수집 비법가루",
+     "9.1배"
+    ],
+    [
+     "Dgz7jXdkgS8",
+     "gollabom 칼국수집 겉절이",
+     "4.7배"
+    ],
+    [
+     "Dg7VhTZkjRV",
+     "gollabom 소고기 대박 난 레시피 (호빵 저장)",
+     "3.3배"
+    ]
+   ],
+   "test": "반찬 1개를 \"○○집 ○○\" 제목으로. 특정 가게 이름은 안 씀(상표·사실 확인 문제).",
+   "metric": "48시간 조회수, 댓글",
+   "success": "다른 반찬 평균보다 조회수 1.5배 이상이면 성공.",
+   "strength": "중간 (1개 계정에만 몰림)"
+  },
+  {
+   "id": "H5",
+   "name": "키워드 vs 하트",
+   "claim": "❤️ 대신 \"'바삭' 남겨주세요\"처럼 메뉴 단어를 댓글로 달게 하면 댓글이 늘고, 그 단어가 댓글에 쌓여서 검색에도 걸린다 [추정].",
+   "evidence": [
+    [
+     "DgM3A2gPPiR",
+     "roy.mom_ '김밥' 남겨주세요",
+     "댓글 25,104"
+    ],
+    [
+     "Dgef1_kEq-m",
+     "gollabom '가루' 남겨주세요",
+     "댓글 4,779"
+    ],
+    [
+     "Dg17cYNEsZ4",
+     "sweet._.record ♥ (우리랑 같은 방식)",
+     "댓글 14,043"
+    ]
+   ],
+   "test": "게시물 2개는 4번 카드·캡션 첫 줄을 \"'메뉴 단어' 남겨주세요\"로, 2개는 지금처럼 ❤️. 머닝 자동 DM이 모든 댓글에 반응하는지 먼저 확인.",
+   "metric": "댓글 ÷ 좋아요 비율",
+   "success": "키워드형 평균이 하트형 평균보다 1.5배 이상이면 키워드로 바꿈.",
+   "strength": "중간 (하트형 sweet도 터져서 반례 있음)"
+  },
+  {
+   "id": "H6",
+   "name": "연예인",
+   "claim": "\"○○가 매일 먹는\"처럼 연예인 이름이 붙으면 검색·호기심으로 퍼진다.",
+   "evidence": [
+    [
+     "DgucAldk02h",
+     "tem.duck 화사가 매일 먹은 2가지 (호빵 저장)",
+     "댓글 4,350이지만 계정 평소의 1.9배로 평범"
+    ]
+   ],
+   "test": "1개만 시험. 방송·인터뷰에서 확인되는 레시피만 쓰고 출처 확인 필수.",
+   "metric": "48시간 조회수",
+   "success": "우리 평균 조회수의 2배 이상이면 성공.",
+   "strength": "약함 (1건, 그것도 그 계정에선 평범)"
+  },
+  {
+   "id": "H7",
+   "name": "계란빵 변주",
+   "claim": "계란빵 계열이 여러 계정에서 동시에 터지는 중이라 메뉴 자체에 수요가 있다.",
+   "evidence": [
+    [
+     "DgJGNK0v0if",
+     "easyoppe 노밀가루 계란빵",
+     "21.5배"
+    ],
+    [
+     "DgQxwB1PSX8",
+     "easyoppe 종이컵 계란빵",
+     "12.8배"
+    ],
+    [
+     "Dg1SgbnEgNj",
+     "sweet._.record 미니 계란빵",
+     "6.1배"
+    ],
+    [
+     "DgujPoWP9Ob",
+     "sooming1 라이스페이퍼 계란빵",
+     "2.7배"
+    ]
+   ],
+   "test": "계란빵 1개를 올림. 이미 많이 나왔으니 도구(전자레인지 머그컵)나 재료를 바꿔서 겹치지 않게.",
+   "metric": "48시간 조회수, 댓글",
+   "success": "우리 디저트 평균 조회수의 1.5배 이상이면 성공.",
+   "strength": "강함 (3개 계정 4건)"
+  },
+  {
+   "id": "H8",
+   "name": "날것 고급 안주",
+   "claim": "세비체·타르타르·카르파치오·무침처럼 불 안 쓰는 해산물·육회 안주가 한끼쏙을 키웠다. 집에서 안 해본 '비싼 메뉴'인데 버무리기만 하면 끝이라 해보고 싶어진다. 숫자: 해산물 29개 댓글 중앙값 231 vs 아닌 것 37, 날것·무침 27개 291 vs 41. 같은 시기에 제목도 바뀌어서 메뉴 효과만 따로 떼진 못함.",
+   "evidence": [
+    [
+     "DgZIAaIkpxH",
+     "문어깻잎 세비체 (11/30)",
+     "평소의 66.7배"
+    ],
+    [
+     "DgSFyKemIvi",
+     "문어 마리네이드 (11/28)",
+     "55.6배"
+    ],
+    [
+     "Dgzin26kroz",
+     "광어명란 무침 (12/11)",
+     "51.5배"
+    ],
+    [
+     "Dgg21SdmFWD",
+     "비프 깻잎 타르타르 (12/3)",
+     "43.4배"
+    ],
+    [
+     "DfeokYkCW1g",
+     "반례: 국밥집 배추김치 양념 (11/8)",
+     "0.1배"
+    ]
+   ],
+   "test": "다음 3개 중 2개는 날것 안주(아래 후보), 1개는 지금까지 하던 집밥 디저트. 같은 18·21시 슬롯, 사진 방식 같게.",
+   "metric": "48시간 도달(인사이트), 댓글(우리 첫 댓글 빼고)",
+   "success": "날것 안주 2개 평균 도달이 집밥 1개의 2배 이상이면 성공. 1.2배 미만이면 실패, 그 사이면 1번 더.",
+   "strength": "강함 (111개 셈)"
+  },
+  {
+   "id": "H9",
+   "name": "가게 이름값",
+   "claim": "제목에 '청담 오마카세', '강남 와인바'처럼 가게 종류·동네를 붙이면 '비싼 걸 집에서' 가치가 생긴다. 한끼쏙은 여기에 '월 10억' 숫자를 붙였는데, 그 숫자는 실증 못 하니 우리는 가게 종류 + 진짜 숫자(10분, 불 없이)로 친다. 숫자: 형식 맞춘 85개 중 동네·도시 넣은 40개 댓글 중앙값 179 vs 44, 매출 숫자 44개 133 vs 46. 메뉴랑 섞여 있음.",
+   "evidence": [
+    [
+     "Dge7LnUEtQL",
+     "월 10억 강남 이자카야 시오콘부 문어무침",
+     "42배"
+    ],
+    [
+     "DgbtnfsmC4c",
+     "월 10억 청담 파인다이닝 바질 광어 세비체",
+     "10.6배"
+    ],
+    [
+     "Dfj1oCJklMm",
+     "반례: 연매출 10억 보쌈집 파김치 양념",
+     "0.1배"
+    ]
+   ],
+   "test": "날것 안주 2개를 같은 슬롯에: A 제목 윗줄 '와인바 안주를 집에서'(가게 이름값) vs B '불 없이 10분'(숫자만). 사진·메뉴 급 비슷하게.",
+   "metric": "48시간 도달, 저장",
+   "success": "A 도달이 B의 1.5배 이상이면 가게 이름값 채택. 반대면 숫자형 유지.",
+   "strength": "중간 (반례 있음)"
+  },
+  {
+   "id": "H10",
+   "name": "하루 2개까지",
+   "claim": "한끼쏙은 59일 동안 하루 3개 이상 올린 날이 0일이다. 새 계정은 몰아 올리면 스팸으로 의심받는다(우리 12/19 차단 2번). 하루 1~2개를 매일 꾸준히. 차단 원인은 추정.",
+   "evidence": [
+    [
+     "DhILboPkn69",
+     "한끼쏙 최근 글 (59일 111개: 2개 52일, 1개 7일)",
+     "확인"
+    ],
+    [
+     "DhITTwPG0LD",
+     "우리 딸기케이크: 33시간 7개째에 차단 응답",
+     "확인"
+    ]
+   ],
+   "test": "2주 동안 하루 1개(12시 또는 18시)로 시작, 차단 없으면 2개로.",
+   "metric": "게시 API 차단(4/2207051) 횟수, 게시 실패 수",
+   "success": "2주 동안 차단 0번이면 성공. 1번이라도 나오면 이틀 쉬고 하루 1개 유지.",
+   "strength": "확인 (날짜 111개 셈)"
+  },
+  {
+   "id": "H11",
+   "name": "제철·연말",
+   "claim": "'대방어 철', '첫눈·연말', '크리스마스 파티'처럼 지금 먹을 이유를 캡션에 넣은 글이 잘 됐다. 12월엔 방어·문어·홈파티 앵글. 캡션에 제철 말이 있는 글만 골라 봄.",
+   "evidence": [
+    [
+     "DgSFyKemIvi",
+     "첫눈·연말 와인바 문어 마리네이드",
+     "55.6배"
+    ],
+    [
+     "DguZhtKEuOk",
+     "대방어 철 대방어 크루도",
+     "6.8배"
+    ],
+    [
+     "Dgrz-EzEq8F",
+     "크리스마스 파티 단새우 카르파치오",
+     "5.3배"
+    ]
+   ],
+   "test": "같은 날것 안주급 2개: 캡션 둘째 줄에 '지금 제철'/'연말 홈파티' 넣은 것 vs 안 넣은 것.",
+   "metric": "48시간 도달, 저장",
+   "success": "넣은 쪽 도달 1.3배 이상이면 채택.",
+   "strength": "약함 (비교 안 함)"
+  },
+  {
+   "id": "H12",
+   "name": "유행 먼저 잡기",
+   "claim": "한끼쏙은 유행을 만들지 않고 주웠다. 시오콘부는 블로그에서 11/5~11/25에 '요즘 대세 광콘무'로 퍼졌고, 한끼쏙 첫 시오콘부 글은 12/3이다(약 3~4주 뒤). 광어 깻잎무침(광깻무)도 블로그 유행 뒤에 올렸다. 우리는 블로그·뉴스에서 최근 2주 안에 '요즘 난리'로 뜨기 시작한 요리를 한끼쏙보다 먼저 올린다.",
+   "evidence": [
+    [
+     "Dge7LnUEtQL",
+     "시오콘부 문어무침 12/3 (블로그 유행 11/5~11/25 뒤)",
+     "42배"
+    ],
+    [
+     "DgcZL7LGCoD",
+     "광어 깻잎무침 12/2 (광깻무 유행 뒤)",
+     "5.1배"
+    ]
+   ],
+   "test": "아래 유행 후보 2개 vs 지금까지 하던 집밥 1개, 같은 슬롯·사진 방식.",
+   "metric": "48시간 도달, 저장",
+   "success": "유행 후보 평균 도달이 집밥의 2배 이상이면 성공. 1.2배 미만이면 실패.",
+   "strength": "중간 (날짜 순서 2건)"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "trend_gulzzim",
+   "dish": "알배추 굴찜",
+   "ref": "블로그 '요즘 난리난 배추굴찜'",
+   "account": "블로그 차차",
+   "url": "https://blog.naver.com/PostView.naver?blogId=heee0221&logNo=224513395228",
+   "posted_at": "12/12",
+   "hyp": [
+    "H11",
+    "H9",
+    "H12"
+   ],
+   "why_hit": "블로거가 '요즘 SNS에서 핫한 배추굴찜'이라고 소개(12/12). 제철 굴·알배추 둘 다 12월이 제철이고, 찜기에 올려 찌기만 하면 끝. 한끼쏙은 굴 요리를 한 번도 안 올렸어.",
+   "note": "재료 쿠팡 검색됨: 가열용 생굴·알배추·쯔유·맛술",
+   "ours": {
+    "title": [
+     "월 10억 한남동 오이스터바",
+     "알배추 굴찜"
+    ],
+    "card2": [
+     "알배추 깔고 굴·통마늘 올려 찌기만",
+     "[쯔유 청양 소스가 킥이에요]",
+     "통마늘은 듬뿍 넣을수록 맛있어요"
+    ],
+    "card4": "찜기 한 통 금방 비워요",
+    "keyword": "굴찜",
+    "caption": "레시피는 댓글에 '굴찜' 남겨주세요 👇\n\n월 10억 한남동 오이스터바\n알배추 굴찜 집에서 만들기\n⠀\n알배추 깔고 굴·통마늘·쪽파 올려서 찌기만 하면 끝이고\n쯔유 청양 소스에 찍어 먹으면 한 통 금방 비워요 :)",
+    "image": "1번: 찜기 뚜껑 막 연 위에서 샷, 김 나는 알배추 위 통통한 굴. 2번: 굴 한 점 소스 찍어 든 젓가락.",
+    "recipe": "알배추 10장, 가열용 굴 300g, 통마늘 10알, 쪽파 5대, 맛술 2큰술, 버터 1조각(선택). 소스: 쯔유 3큰술, 물 3큰술, 청양고추 1개, 다진 마늘 1작은술.",
+    "map": [
+     [
+      "요즘 유행(블로그 12/12)",
+      "한끼쏙보다 먼저"
+     ],
+     [
+      "제철 굴·배추",
+      "1번 윗줄"
+     ],
+     [
+      "소스가 킥",
+      "2번 강조줄"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "제철 굴 한 봉지로",
+     "알배추 굴찜"
+    ],
+    "title_alt_hyp": "H11"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "블로그",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_gulzzim.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_honghap",
+   "dish": "버터 홍합찜",
+   "ref": "하퍼스바자 '방어 대신 먹을 제철 해산물'",
+   "account": "하퍼스 바자",
+   "url": "https://www.harpersbazaar.co.kr/article/1914568",
+   "posted_at": "12/10",
+   "hyp": [
+    "H9",
+    "H11",
+    "H12"
+   ],
+   "why_hit": "올겨울 방어 값이 작년의 2배 넘게 올라서 '방어 대신' 굴·홍합이 기사로 나옴(12/10). 홍합은 깐 홍합 값이 작년보다 10% 낮고, 버터·마늘로 끓이면 와인바 메뉴(물프릿)가 됨.",
+   "note": "재료 쿠팡 검색됨: 홍합. 화이트와인은 쿠팡 링크 없이 그대로 씀",
+   "ours": {
+    "title": [
+     "월 10억 청담 와인바",
+     "버터 홍합찜"
+    ],
+    "card2": [
+     "홍합 넣고 뚜껑 덮어 10분",
+     "[버터+마늘+화이트와인이 킥이에요]",
+     "입 벌어지면 파슬리 솔솔"
+    ],
+    "card4": "남은 국물에 빵 찍어 드세요",
+    "keyword": "홍합",
+    "caption": "레시피는 댓글에 '홍합' 남겨주세요 👇\n\n월 10억 청담 와인바\n버터 홍합찜 레시피\n⠀\n와... 홍합을 버터랑 화이트와인에 쪄내니까 이렇게 고급진 맛이 나요ㅠㅠ 통통한 홍합살에 마늘 향 가득한 국물이 진짜 미쳤어요! 남은 국물에 바게트 콕 찍어 먹으면 그게 또 별미예요.\n⠀\n냄비에 넣고 뚜껑 덮어 10분이면 끝이라 와인 안주로 진짜 딱이에요. 방어 비싼 올겨울엔 이걸로 결정! 꼭 해 드셔보세요!\n⠀\n레시피는 댓글에 '홍합' 남겨주세요!\n⠀\n#홍합찜 #버터홍합찜 #와인안주 #홈파티음식 #제철요리",
+    "image": "1번: 냄비째 입 벌린 홍합 가득, 버터 국물 반짝, 옆에 바게트. 2번: 빵을 국물에 찍는 손.",
+    "recipe": "홍합 1kg, 버터 20g, 마늘 5쪽, 화이트와인 100ml, 대파 또는 파슬리, 레몬 1/4(선택).",
+    "map": [
+     [
+      "방어 대신 제철",
+      "캡션 마지막 줄"
+     ],
+     [
+      "와인바 이름값",
+      "1번 윗줄"
+     ],
+     [
+      "진짜 숫자(10분)",
+      "캡션 둘째 줄"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "청담 와인바 그 홍합찜",
+     "버터 홍합찜"
+    ],
+    "title_alt_hyp": "H9 가게 이름값"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "기사",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_honghap.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_yeoneo",
+   "dish": "불닭마요 연어",
+   "ref": "블로그 'SNS 유행푸드 불닭마요 연어깍두기'",
+   "account": "블로그 hee_hee_hee",
+   "url": "https://blog.naver.com/PostView.naver?blogId=hee_hee_hee&logNo=224513298264",
+   "posted_at": "12/16",
+   "hyp": [
+    "H8",
+    "H9",
+    "H12"
+   ],
+   "why_hit": "연어 전문 체인의 'SNS 유행 메뉴'로 소개됨(12/16). 연어+불닭+마요는 다 아는 맛이고 불 없이 버무리기만 하면 끝. 한끼쏙 연어 글은 카르파치오·명란마요라 겹치지 않아.",
+   "note": "재료 쿠팡 검색됨: 연어 횟감·불닭소스·날치알. 가게 이름은 안 씀",
+   "ours": {
+    "title": [
+     "월 10억 홍대 사케바",
+     "불닭마요 연어"
+    ],
+    "card2": [
+     "연어 깍둑 썰어 소스에 버무리기",
+     "[불닭+마요 1:2가 킥이에요]",
+     "날치알 톡톡, 주먹밥에 올려 드세요"
+    ],
+    "card4": "맥주 한 캔 생각나는 맛이에요",
+    "keyword": "연어",
+    "caption": "레시피는 댓글에 '연어' 남겨주세요 👇\n\n월 10억 홍대 사케바\n불닭마요 연어 레시피\n⠀\n연어 깍둑 썰어서 불닭소스·마요·날치알에 버무리기만 하면 끝이라\n주먹밥 위에 올려 먹으면 안주로도 한 끼로도 좋아요 :)",
+    "image": "1번: 오목 그릇에 빨갛게 버무린 연어 큐브, 날치알·쪽파. 2번: 주먹밥 위에 한 숟갈 올린 클로즈업.",
+    "recipe": "연어 횟감 200g, 불닭소스 1큰술, 마요네즈 2큰술, 날치알 2큰술, 쪽파, 밥·김(주먹밥용).",
+    "map": [
+     [
+      "요즘 유행(블로그 12/16)",
+      "한끼쏙보다 먼저"
+     ],
+     [
+      "날것 안주",
+      "1번 사진"
+     ],
+     [
+      "진짜 숫자(5분)",
+      "1번 윗줄"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "홍대 연어집 그 메뉴",
+     "불닭마요 연어"
+    ],
+    "title_alt_hyp": "H9 가게 이름값"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "블로그",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_yeoneo.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_dalgyal",
+   "dish": "시오콘부 달걀말이",
+   "ref": "블로그 '시오콘부 달걀말이'",
+   "account": "블로그 어부동김반장",
+   "url": "https://blog.naver.com/PostView.naver?blogId=mare326&logNo=224517899917",
+   "posted_at": "12/16",
+   "hyp": [
+    "H3",
+    "H9",
+    "H12"
+   ],
+   "why_hit": "시오콘부 유행이 회 무침에서 반찬으로 넘어가는 중(달걀말이 12/16, 위키트리도 '계란말이에 넣으면 식당 맛'). 한끼쏙은 시오콘부를 회에만 썼어. 재료값 싸고 아침·도시락 슬롯에 맞음.",
+   "note": "재료 쿠팡 검색됨: 시오콘부. 계란·쪽파는 흔한 재료",
+   "ours": {
+    "title": [
+     "오사카 1등 이자카야",
+     "시오콘부 달걀말이"
+    ],
+    "card2": [
+     "계란 4개에 시오콘부만 넣으면",
+     "[간 따로 안 해도 돼요]",
+     "쪽파 송송 넣으면 색도 예뻐요"
+    ],
+    "card4": "도시락 반찬으로 딱이에요",
+    "keyword": "달걀",
+    "caption": "레시피는 댓글에 '달걀' 남겨주세요 👇\n\n오사카 1등 이자카야\n시오콘부 달걀말이 집에서 만들기\n⠀\n시오콘부가 간을 다 해줘서 소금 없이 말기만 하면 되고\n도톰하게 말면 도시락 반찬으로도 딱이에요 :)",
+    "image": "1번: 도마 위 도톰한 달걀말이 썬 단면, 시오콘부 결이 보이게. 2번: 팬에서 돌돌 마는 순간.",
+    "recipe": "계란 4개, 시오콘부 1큰술, 쪽파 2대, 우유 2큰술, 식용유.",
+    "map": [
+     [
+      "유행 재료 새 활용",
+      "1번 윗줄"
+     ],
+     [
+      "진짜 숫자(계란 4개)",
+      "캡션 둘째 줄"
+     ],
+     [
+      "아침·도시락",
+      "08시 슬롯"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "이자카야 달걀말이",
+     "시오콘부 한 스푼"
+    ],
+    "title_alt_hyp": "H9 가게 이름값"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "블로그",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_dalgyal.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_gotgam",
+   "dish": "곶감 호두말이",
+   "ref": "블로그 '연말 홈파티 핑거푸드 3선'",
+   "account": "블로그 재재",
+   "url": "https://m.blog.naver.com/kmyungsun_/224511166333",
+   "posted_at": "12/12",
+   "hyp": [
+    "H9",
+    "H1",
+    "H2",
+    "H12"
+   ],
+   "why_hit": "연말 홈파티 핑거푸드로 소개(12/12). 곶감은 겨울 제철, 불도 오븐도 없이 말아서 얼렸다 썰면 단면이 예뻐서 사진이 잘 나옴. 한끼쏙은 디저트가 거의 없어.",
+   "note": "재료 쿠팡 검색됨: 곶감·크림치즈·호두. 21시 디저트 슬롯",
+   "ours": {
+    "title": [
+     "연 100억 강남 위스키바",
+     "곶감 호두말이"
+    ],
+    "card2": [
+     "곶감 펴서 크림치즈 바르고",
+     "[호두 넣고 돌돌 말아 냉동 30분]",
+     "썰면 단면이 꽃처럼 나와요"
+    ],
+    "card4": "와인 안주로도 좋아요",
+    "keyword": "곶감",
+    "caption": "레시피는 댓글에 '곶감' 남겨주세요 👇\n\n연 100억 강남 위스키바\n곶감 호두말이 레시피\n⠀\n곶감 펴서 크림치즈 바르고 호두 넣어 돌돌 말아 얼렸다 썰면\n단면이 예뻐서 연말 디저트로 내기 좋아요 :)",
+    "image": "1번: 동그랗게 썬 단면 여러 개 접시에 나란히, 주황+흰+호두. 2번: 하나 집어 든 손.",
+    "recipe": "곶감 5개, 크림치즈 80g, 호두 한 줌.",
+    "map": [
+     [
+      "연말 홈파티",
+      "4번 카드"
+     ],
+     [
+      "진짜 숫자(재료 3개)",
+      "캡션 둘째 줄"
+     ],
+     [
+      "단면 비주얼",
+      "1번 사진"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "불도 오븐도 없이",
+     "곶감 호두말이"
+    ],
+    "title_alt_hyp": "H1"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "블로그",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_gotgam.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_snowboard",
+   "dish": "연어 스노우보드",
+   "ref": "블로그 '연어스노우보드 홈파티 요리'",
+   "account": "블로그 여행가한츠",
+   "url": "https://blog.naver.com/PostView.naver?blogId=h_anz&logNo=224517721515",
+   "posted_at": "12/15",
+   "hyp": [
+    "H9",
+    "H11",
+    "H12"
+   ],
+   "why_hit": "도마 위에 크림치즈·연어·가니쉬를 눈 내린 것처럼 올리는 홈파티 메뉴(12/15). 연말에만 먹히는 비주얼. 만들기보다 '차리기'라 쉬움.",
+   "note": "재료 쿠팡 검색됨: 훈제연어·크림치즈·크래커. 12/24·31 전에만 의미 있음",
+   "ours": {
+    "title": [
+     "연말 홈파티 1등 메뉴",
+     "연어 스노우보드"
+    ],
+    "card2": [
+     "와... 크림치즈랑 연어 조합은",
+     "[진짜 실패가 없어요ㅠㅠ]",
+     "크래커에 듬뿍 올려 드세요"
+    ],
+    "card4": "이번 연말 홈파티는 이걸로 결정!",
+    "keyword": "보드",
+    "caption": "레시피는 댓글에 '보드' 남겨주세요 👇\n\n연말 홈파티 1등 메뉴\n연어 스노우보드 집에서 만들기\n⠀\n와... 크림치즈 위에 연어 올리고 케이퍼만 솔솔 뿌렸는데 비주얼이 진짜 눈 내린 것 같아요ㅠㅠ 크래커에 듬뿍 올려서 한 입 먹으면 고소하고 짭조름한 게 와인을 계속 부르는 맛이에요!\n⠀\n불도 안 쓰고 도마에 펴 바르고 올리기만 하면 끝이라 이번 연말 홈파티는 이걸로 결정! 진짜 꼭 해 드셔보세요!\n⠀\n레시피는 댓글에 '보드' 남겨주세요!\n⠀\n#연어스노우보드 #연말홈파티 #홈파티음식 #와인안주 #크리스마스메뉴",
+    "image": "1번: 나무 도마 전체 위에서 샷, 흰 크림치즈 위 분홍 연어·초록 허브. 2번: 크래커로 떠 먹는 손.",
+    "recipe": "훈제연어 200g, 크림치즈 200g, 크래커, 케이퍼, 적양파 1/4, 방울토마토, 레몬.",
+    "map": [
+     [
+      "연말 시즌",
+      "1번 아랫줄 + 4번 카드"
+     ],
+     [
+      "진짜 숫자(15분)",
+      "캡션 둘째 줄"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "크리스마스 테이블엔",
+     "연어 스노우보드"
+    ],
+    "title_alt_hyp": "H11"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "블로그",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_snowboard.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_lasagna",
+   "dish": "만두 라자냐",
+   "ref": "아주경제 '해외서 난리 덤플링 라자냐'",
+   "account": "아주경제",
+   "url": "https://www.ajunews.com/view/20261218150453164",
+   "posted_at": "12/18",
+   "hyp": [
+    "H9",
+    "H1",
+    "H12"
+   ],
+   "why_hit": "만두 안 빚고 만두피·소를 층층이 쌓아 찌는 '덤플링 라자냐'가 해외에서 화제라고 기사로 나옴(12/18). 국내엔 이제 막 들어오는 단계라 제일 빨리 잡을 수 있는 후보.",
+   "note": "재료 쿠팡 검색됨: 만두피. 다진 고기·두부·부추는 흔한 재료",
+   "ours": {
+    "title": [
+     "해외 조회수 천만회 찍은",
+     "만두 라자냐"
+    ],
+    "card2": [
+     "만두피 깔고 소 펴고 또 깔고",
+     "[층층이 쌓아 팬에 찌면 끝]",
+     "썰면 단면이 라자냐 같아요"
+    ],
+    "card4": "간장 식초에 찍어 드세요",
+    "keyword": "만두",
+    "caption": "레시피는 댓글에 '만두' 남겨주세요 👇\n\n해외 조회수 천만회 찍은\n만두 라자냐 레시피\n⠀\n와... 만두를 하나도 안 빚었는데 썰어보면 층층이 진짜 라자냐 같아요ㅠㅠ 겉은 쫀득하고 속은 육즙 가득해서 한 조각씩 집어 먹다 보면 팬이 금방 비어요!\n⠀\n만두피랑 소를 번갈아 쌓아서 팬에 찌기만 하면 끝이라 만두 빚기 귀찮은 날 진짜 딱이에요. 간장 식초 찍어서 꼭 해 드셔보세요!\n⠀\n레시피는 댓글에 '만두' 남겨주세요!\n⠀\n#만두라자냐 #덤플링라자냐 #만두레시피 #해외유행레시피 #초간단요리",
+    "image": "1번: 팬에서 썬 단면 한 조각 들어 올린 샷, 층이 보이게. 2번: 만두피 한 장씩 쌓는 손.",
+    "recipe": "만두피 20장, 다진 돼지고기 200g, 두부 1/2모, 부추 한 줌, 간장 1큰술, 참기름 1큰술, 다진 마늘, 후추.",
+    "map": [
+     [
+      "막 뜨는 해외 유행",
+      "한끼쏙보다 먼저"
+     ],
+     [
+      "귀찮음 해결",
+      "1번 윗줄"
+     ],
+     [
+      "단면 비주얼",
+      "1번 사진"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "요즘 해외에서 난리라는",
+     "만두 라자냐"
+    ],
+    "title_alt_hyp": "H12"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "기사",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_lasagna.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "trend_papillote",
+   "dish": "갈릭버터 새우",
+   "ref": "블로그 '크리스마스 홈파티 요리'",
+   "account": "사노 블로그",
+   "url": "https://www.sano.co.kr/%ed%81%ac%eb%a6%ac%ec%8a%a4%eb%a7%88%ec%8a%a4%eb%a0%88%ec%8b%9c%ed%94%bc%eb%a1%9c-%ec%99%84%ec%84%b1%ed%95%98%eb%8a%94-%ed%8a%b9%eb%b3%84%ed%95%9c-%ed%99%88%ed%8c%8c%ed%8b%b0-%ec%9a%94%eb%a6%ac",
+   "posted_at": "12/17",
+   "hyp": [
+    "H1",
+    "H9",
+    "H12"
+   ],
+   "why_hit": "종이호일에 새우·채소·버터를 싸서 에어프라이어에 굽는 홈파티 메뉴. 12/17에 같은 블로그 크리스마스 글 2개에 나옴. 호일 열 때 김 나는 장면이 사진거리.",
+   "note": "재료 쿠팡 검색됨: 냉동 새우·종이호일. 에어프라이어 필요",
+   "ours": {
+    "title": [
+     "하와이 웨이팅 3시간",
+     "갈릭버터 새우"
+    ],
+    "card2": [
+     "와... 버터에 마늘 듬뿍 들어가니까",
+     "[새우가 진짜 탱글탱글해요ㅠㅠ]",
+     "마늘 향이 미쳤어요"
+    ],
+    "card4": "호일 여는 순간 향이 확 퍼져요",
+    "keyword": "새우",
+    "caption": "레시피는 댓글에 '새우' 남겨주세요 👇\n\n하와이 웨이팅 3시간 푸드트럭\n갈릭버터 새우 집에서 만들기\n⠀\n와... 하와이에서 줄 서서 먹는다는 그 갈릭 새우, 집에서 해도 이 맛이 나요ㅠㅠ 버터에 마늘을 듬뿍 넣어서 새우는 탱글탱글하고 남은 국물까지 고소함이 폭발해요!\n⠀\n종이호일에 싸서 에어프라이어에 넣기만 하면 끝이라 설거지도 거의 없어요. 이번 크리스마스 메인은 이걸로 결정! 꼭 해 드셔보세요!\n⠀\n레시피는 댓글에 '새우' 남겨주세요!\n⠀\n#갈릭버터새우 #갈릭쉬림프 #크리스마스홈파티 #에어프라이어요리 #홈파티음식",
+    "image": "1번: 막 연 종이호일 안에 버터 녹은 새우·토마토, 김 올라오는 샷. 2번: 호일 접는 손.",
+    "recipe": "냉동 새우 200g, 버터 20g, 마늘 6쪽, 방울토마토 8개, 애호박 1/3, 소금·후추, 종이호일. 180도 15분 후 열어서 5분 더.",
+    "map": [
+     [
+      "크리스마스 시즌",
+      "4번 카드 + 캡션"
+     ],
+     [
+      "진짜 숫자(20분, 설거지 0)",
+      "캡션 둘째 줄"
+     ]
+    ],
+    "title_hyp": "H9 가게 이름값 + 숫자 (한끼쏙 공식)",
+    "title_alt": [
+     "설거지 없는 홈파티",
+     "갈릭버터 새우"
+    ],
+    "title_alt_hyp": "H1"
+   },
+   "source": "trend",
+   "source_label": "요즘 유행",
+   "format": "기사",
+   "likes": null,
+   "comments": null,
+   "ratio": null,
+   "thumb": "thumbs/trend_papillote.jpg",
+   "confidence": "출처 날짜 확인 / 유행 여부는 글쓴이 표현"
+  },
+  {
+   "id": "DgM3A2gPPiR",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/DgM3A2gPPiR/",
+   "account": "roy.mom_",
+   "posted_at": "11/26",
+   "likes": 8024,
+   "comments": 25104,
+   "ratio": 34.8,
+   "format": "릴스",
+   "dish": "밥 없는 라이스페이퍼 김밥",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"밥 없이도 든든한 김밥\"이라 다이어트하는 사람한테 바로 꽂힘. 라이스페이퍼라는 흔한 재료에 \"소스가 킥\"이라고만 하고 소스를 숨겨서 댓글로 물어보게 만듦. 댓글 키워드도 '김밥'이라 쉬움.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/DgM3A2gPPiR.jpg",
+   "cap_head": "밥 없이도 이렇게 든든한 김밥이 가능하다니! 😍\n\n✔️ 김이랑 라이스페이퍼로 돌돌 말아주고\n✔️ 좋아하는 야채는 뚱뚱하게 듬뿍 넣어주세요\n✔️ 여기에 소스가 진짜 킥❤️!!\n\n아삭아삭 야채 가득 넣고\n소스에 듬뿍 찍어 먹으면\n한 줄 순삭이에요🤤\n\n🥰💬 '김밥' 남겨주세요👇\n\n🥣 재료와 ",
+   "hyp": [
+    "H1",
+    "H5"
+   ],
+   "ours": {
+    "title": [
+     "밥 없이 만드는",
+     "라이스페이퍼 김밥"
+    ],
+    "card2": [
+     "밥 한 톨 없이 라이스페이퍼로 돌돌",
+     "[찍어 먹는 소스가 진짜 킥이에요]",
+     "야채 뚱뚱하게 넣을수록 맛있어요"
+    ],
+    "card4": "단면 보면 바로 만들고 싶어지죠?",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밥 없이 라이스페이퍼에 야채 듬뿍 넣어 돌돌 마는\n다이어트 라이스페이퍼 김밥이에요🥬\n⠀\n찍어 먹는 소스 하나가 맛을 다 살려줘서\n한 줄 금방 사라져요ㅎㅎ",
+    "keyword": "김밥",
+    "image": "1번: 반 자른 단면이 위로 보이게 3~4줄 세워서. 2번: 소스에 찍어 들어 올린 한 줄(젓가락).",
+    "recipe": "소스는 땅콩버터+간장+식초 계열로 우리 버전, 핵심 재료 = 땅콩버터(쿠팡).",
+    "map": [
+     [
+      "\"밥 없이\" 대체 프레임",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"소스가 킥\" 숨기기",
+      "2번 카드 강조줄 + 캡션 둘째 문단"
+     ],
+     [
+      "쉬운 댓글 키워드",
+      "4번 카드 (H5 실험 시 '김밥')"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Dg17cYNEsZ4",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Dg17cYNEsZ4/",
+   "account": "sweet._.record",
+   "posted_at": "12/12",
+   "likes": 10289,
+   "comments": 14043,
+   "ratio": 31.32,
+   "card1_title": "튀긴것 같이 바삭한 / 배추전 레시피",
+   "dish": "배추전",
+   "angles": [
+    "식감형",
+    "남는재료형",
+    "레시피형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "배추가 남는 겨울 제철 + \"엄마가 알려준 반죽 비율\"(비법 암시) + \"튀긴 것처럼 바삭\" 식감 약속. 재료가 흔하고 실패 걱정이 없어 하트 댓글 장벽이 낮음. 평소의 31배.",
+   "our_version": {
+    "hook_title_2lines": "튀긴것 같이 바삭한 / 알배추전",
+    "image_points": "1번 장: 가장자리 레이스처럼 바삭한 테두리를 클로즈업, 젓가락으로 들어 올려 얇은 두께가 보이게. 양념장 종지 옆에.",
+    "recipe_twist": "전분+찬물 반죽 비율을 꿀팁으로 강조, 들기름 마무리. 양배추 계란전과 겹치니 1주 이상 간격."
+   },
+   "overlap": "겹침 주의: 양배추 계란전(비슷한 전)",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Dg17cYNEsZ4.jpg",
+   "source_label": "비슷한 계정",
+   "hyp": [
+    "H2"
+   ],
+   "ours": {
+    "title": [
+     "튀긴것 같이 바삭한",
+     "알배추전"
+    ],
+    "card2": [
+     "밀가루 대신 전분이랑 찬물로",
+     "[가장자리가 과자처럼 바삭해요]",
+     "배추 남았을 때 딱이에요"
+    ],
+    "card4": "양념장 콕 찍어서 한 입 바삭",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n알배추 한 통으로 바삭하게 부치는\n초간단 알배추전 레시피예요🥬\n⠀\n반죽 비율만 맞추면 가장자리가 과자처럼 바삭하고\n속은 배추 단맛이 촉촉하게 살아 있어요ㅎㅎ",
+    "keyword": "바삭",
+    "image": "1번: 레이스처럼 얇은 테두리 클로즈업. 2번: 젓가락으로 한 장 들어 올려 얇은 두께 보이게.",
+    "recipe": "양배추 계란전이랑 겹치니 1주 이상 띄우기.",
+    "map": [
+     [
+      "\"튀긴 것처럼 바삭\" 식감 약속",
+      "1번 제목 + 2번 카드 강조줄"
+     ],
+     [
+      "\"반죽 비율\" 비법 암시",
+      "캡션 둘째 문단 (엄마가 알려준 → 체험 문장이라 빼고 \"비율만 맞추면\")"
+     ],
+     [
+      "겨울 제철 배추",
+      "캡션 마지막 + 12~1월 슬롯"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DgJGNK0v0if",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgJGNK0v0if/",
+   "account": "easyoppe",
+   "posted_at": "11/25",
+   "likes": 4732,
+   "comments": 9861,
+   "ratio": 21.49,
+   "card1_title": "흰쌀밥 대신 먹는 / 노밀가루 계란빵",
+   "dish": "노밀가루 계란빵(요거트 머랭)",
+   "angles": [
+    "다이어트형",
+    "아침대용형",
+    "지인비법형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"흰쌀밥 대신 아침\" 다이어트 대체 프레임 + \"간호사 동생이 알려준\" 신뢰 화자 + \"이 재료 하나가 포인트\" 궁금증. 댓글 9,861개로 DM형 반응 폭발.",
+   "our_version": {
+    "hook_title_2lines": "밀가루 없이 굽는 / 요거트 계란빵",
+    "image_points": "1번 장: 프라이팬 위 두툼하게 부푼 단면, 포크로 눌렀을 때 폭신한 탄력. 2번 장 머랭 뿔.",
+    "recipe_twist": "그릭요거트+계란+전분 최소, 알룰로스 선택. 핵심 재료(그릭요거트)를 비밀 재료로."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgJGNK0v0if.jpg",
+   "source_label": "비슷한 계정",
+   "hyp": [
+    "H1",
+    "H3",
+    "H7"
+   ],
+   "ours": {
+    "title": [
+     "흰쌀밥 대신 먹는",
+     "노밀가루 계란빵"
+    ],
+    "card2": [
+     "밀가루 없이 계란이랑 요거트로만",
+     "[이 재료 하나로 폭신해져요]",
+     "아침 대신 2개면 든든해요"
+    ],
+    "card4": "갓 구운 거 반 가르면 김이 모락모락",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 없이 계란이랑 요거트로 만드는\n폭신한 노밀가루 계란빵이에요🥚\n⠀\n재료 하나만 더 넣으면 머랭처럼 부풀어서\n흰쌀밥 대신 아침으로 먹기 좋아요 :)",
+    "keyword": "계란빵",
+    "image": "1번: 머핀틀 말고 스텐 볼에 6개 소복이, 하나는 반 갈라 단면 위로. 2번: 손으로 반 가른 컷(손 OK 메뉴).",
+    "recipe": "오븐 대신 전자레인지 머그컵 or 에어프라이어로 바꿔 도구 차별화(우리 룰: 집에 있는 도구).",
+    "map": [
+     [
+      "\"흰쌀밥 대신\" 대체 프레임",
+      "1번 제목 윗줄 + 캡션 마지막 줄"
+     ],
+     [
+      "\"이 재료 하나가 포인트\"",
+      "2번 카드 강조줄"
+     ],
+     [
+      "간호사 동생 신뢰 화자",
+      "쓰지 않음 (체험·화자 문장 금지 룰)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DgZIrktznOm",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgZIrktznOm/",
+   "account": "low_sugar_dieter",
+   "posted_at": "12/02",
+   "likes": 896,
+   "comments": 25,
+   "ratio": 18.06,
+   "card1_title": "생크림 없이 만드는 / 꾸덕 초코치즈케이크",
+   "dish": "생크림 없는 꾸덕 초코치즈케이크",
+   "angles": [
+    "다이어트형",
+    "식감형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"생크림 없이\" 제거형 + \"꾸덕\" 식감어. 좋아요 896 대비 댓글 25라 DM 유도형이 아니라 저장형 반응. 평소의 18배.",
+   "our_version": {
+    "hook_title_2lines": "생크림 없이 만드는 / 꾸덕 초코케이크",
+    "image_points": "1번 장: 포크로 떠낸 단면의 꾸덕한 결, 겉면 무광 코코아.",
+    "recipe_twist": "크림치즈+다크초콜릿+계란, 전자레인지 또는 에어프라이어 버전으로 바꿔 우리 톤(초간단)에 맞춤."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgZIrktznOm.jpg",
+   "source_label": "비슷한 계정",
+   "hyp": [
+    "H1",
+    "H2"
+   ],
+   "ours": {
+    "title": [
+     "생크림 없이 꾸덕한",
+     "초코치즈케이크"
+    ],
+    "card2": [
+     "생크림 대신 그릭요거트로",
+     "[꾸덕함은 그대로예요]",
+     "오븐 없이 냉장고에 굳히면 끝"
+    ],
+    "card4": "포크로 떠도 모양이 안 무너져요",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n생크림 없이 그릭요거트로 만드는\n꾸덕한 노오븐 초코치즈케이크예요🍫\n⠀\n냉장고에 굳히기만 하면 돼서 실패가 없고\n꾸덕한 식감은 카페 케이크 못지않아요 :)",
+    "keyword": "초코",
+    "image": "1번: 단면 높게 자른 한 조각 + 홀케이크. 2번: 포크로 떠서 꾸덕한 결 보이게.",
+    "recipe": "핵심 재료 = 무가당 그릭요거트 or 카카오 99% 초콜릿.",
+    "map": [
+     [
+      "\"생크림 없이\" 제거형",
+      "1번 제목 윗줄 + 2번 카드 첫 줄"
+     ],
+     [
+      "\"꾸덕\" 식감어",
+      "1번 제목 아랫줄 + 4번 카드"
+     ],
+     [
+      "저장형 반응(댓글 적음)",
+      "캡션에 \"실패 없음\" 넣어 저장 유도"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DgQxwB1PSX8",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgQxwB1PSX8/",
+   "account": "easyoppe",
+   "posted_at": "11/28",
+   "likes": 2448,
+   "comments": 6226,
+   "ratio": 12.77,
+   "card1_title": "종이컵 하나로 만드는 / 구름 계란빵",
+   "dish": "종이컵 계란빵(구름빵)",
+   "angles": [
+    "아침대용형",
+    "초간단형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"주말 아침 귀찮을 때\" 상황 + \"종이컵 하나·설거지 없음\" 도구 최소화. 구름처럼 폭신이라는 시각 약속.",
+   "our_version": {
+    "hook_title_2lines": "종이컵 하나로 끝내는 / 폭신 계란빵",
+    "image_points": "1번 장: 종이컵 위로 봉긋 솟은 윗면을 찢은 단면(김 나는 느낌은 과하지 않게).",
+    "recipe_twist": "전자레인지 1분30초 버전, 치즈 선택 토핑."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgQxwB1PSX8.jpg",
+   "source_label": "비슷한 계정",
+   "hyp": [
+    "H7"
+   ],
+   "ours": {
+    "title": [
+     "종이컵 하나로",
+     "구름 계란빵"
+    ],
+    "card2": [
+     "볼도 틀도 필요 없이",
+     "[종이컵에 넣고 돌리면 끝]",
+     "설거지도 없어요"
+    ],
+    "card4": "폭신폭신 구름처럼",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n종이컵 하나로 전자레인지에 돌려 만드는\n폭신한 구름 계란빵이에요🥚\n⠀\n설거지할 게 없어서 바쁜 아침에 딱이고\n구름처럼 부드러워서 아이 간식으로도 좋아요 :)",
+    "keyword": "계란빵",
+    "image": "1번: 종이컵에서 꺼낸 빵 3개 + 반 가른 단면. 2번: 손으로 반 가름(손 OK).",
+    "recipe": "종이컵 전자레인지 사용 안전성 문구 확인 필요 [추정: 내열 종이컵 권장].",
+    "map": [
+     [
+      "도구 최소화 \"종이컵 하나\"",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"설거지 없음\"",
+      "2번 카드 + 캡션"
+     ],
+     [
+      "구름 시각 약속",
+      "1번 아랫줄 + 4번 카드"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Dgef1_kEq-m",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/Dgef1_kEq-m/",
+   "account": "gollabom",
+   "posted_at": "12/03",
+   "likes": 435,
+   "comments": 4779,
+   "ratio": 9.07,
+   "format": "캐러셀 3장",
+   "dish": "잔치국수 비법가루 육수",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"유명 잔치국수집에서 쓴다는 이 가루\"로 맛집 권위 + 재료를 끝까지 안 밝혀서 댓글에 '가루'를 달게 함. 댓글이 좋아요의 11배라 DM 유도 최강. 쿠팡파트너스 계정이라 우리랑 같은 구조.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/Dgef1_kEq-m.jpg",
+   "cap_head": "🟩 댓글에 가루 남겨주세요!\n\n유명 잔치국수집에서 쓴다는 이 비법가루!😳\n\n물에 가루 하나만 풀었는데 이렇게 진한 육수가 완성된다고요?!\n\n멸치 손질하고 육수 우려낼 필요도 없이 감칠맛이 진짜 미쳤어요ㅋㅋ\n\n너무 맛있어서 요즘 매일 국수 말아 먹잖아요!\n\n만들기도 라면보다 쉬운데 전문점",
+   "hyp": [
+    "H3",
+    "H4"
+   ],
+   "ours": {
+    "title": [
+     "국숫집 육수 맛 나는",
+     "5분 잔치국수"
+    ],
+    "card2": [
+     "멸치 손질도 육수 우리기도 없이",
+     "[이 가루 하나만 풀면 끝]",
+     "라면보다 쉬워요"
+    ],
+    "card4": "국물까지 싹 비우게 되는 맛",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n멸치 육수 우릴 필요 없이 물에 가루 하나 풀어서\n국숫집 맛 내는 5분 잔치국수예요🍜\n⠀\n깊은 국물 맛이 나서 추운 날 한 그릇 뚝딱이고\n고명만 올리면 손님상에도 손색없어요 :)",
+    "keyword": "가루",
+    "image": "1번: 김가루·계란지단·애호박 고명 올린 한 그릇 위에서. 2번: 젓가락으로 면 들어 올림.",
+    "recipe": "핵심 재료 = 멸치 다시 가루(쿠팡). 특정 가게 이름은 안 씀.",
+    "map": [
+     [
+      "\"국숫집\" 권위",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"이 가루 하나\" 숨기기",
+      "2번 카드 강조줄 + 캡션 첫 문단"
+     ],
+     [
+      "'가루' 댓글 키워드",
+      "4번 카드 (H5 실험 시)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DfyYafaEhGs",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DfyYafaEhGs/",
+   "account": "sweet._.record",
+   "posted_at": "11/16",
+   "likes": 3991,
+   "comments": 2262,
+   "ratio": 8.05,
+   "card1_title": "오븐 없이 만드는 / 브륄레 치즈케이크",
+   "dish": "노오븐 브륄레 치즈케이크",
+   "angles": [
+    "노오븐형",
+    "카페디저트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"오븐도 에프도 없이\" 장비 제거 + 브륄레(깨지는 설탕 윗면) 시각 훅. 카페 메뉴 재현.",
+   "our_version": {
+    "hook_title_2lines": "오븐 없이 만드는 / 브륄레 치즈케이크",
+    "image_points": "1번 장: 숟가락으로 톡 깨진 설탕 윗면 클로즈업.",
+    "recipe_twist": "토치 대신 숟가락 달궈 지지기 or 프라이팬 캐러멜."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DfyYafaEhGs.jpg",
+   "source_label": "비슷한 계정",
+   "hyp": [
+    "H1"
+   ],
+   "ours": {
+    "title": [
+     "오븐 없이 만드는",
+     "브륄레 치즈케이크"
+    ],
+    "card2": [
+     "오븐도 에프도 없이",
+     "[윗면만 토치로 바삭하게]",
+     "숟가락으로 톡 깨 먹어요"
+    ],
+    "card4": "톡 깨지는 소리까지 맛있어요",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n오븐 없이 냉장고에 굳혀서 만드는\n노오븐 브륄레 치즈케이크예요🍮\n⠀\n위는 설탕이 바삭하게 깨지고 속은 꾸덕해서\n카페 디저트 느낌 그대로예요 :)",
+    "keyword": "브륄레",
+    "image": "1번: 숟가락으로 깬 설탕 윗면. 2번: 포크로 뜬 한 조각.",
+    "recipe": "토치 = 특수 도구 → 도땅이 확인 필요(룰: 특수 도구 먼저 묻기).",
+    "map": [
+     [
+      "장비 제거 \"오븐 없이\"",
+      "1번 제목 윗줄"
+     ],
+     [
+      "깨지는 시각 훅",
+      "2번 카드 + 4번 카드"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DgZ0gZ_R2qD",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgZ0gZ_R2qD/",
+   "account": "daldal_jubu",
+   "posted_at": "12/01",
+   "likes": 401,
+   "comments": 487,
+   "ratio": 6.58,
+   "card1_title": "카페에서 9천원 하는 / 오레오 치즈케이크",
+   "dish": "노오븐 오레오 커피 치즈케이크",
+   "angles": [
+    "카페디저트형",
+    "가격비교형",
+    "노오븐형"
+   ],
+   "search_keywords_checked": [
+    "노오븐디저트"
+   ],
+   "why_hit": "\"카페 한 조각 9천원\" 가격 앵커 + \"남편이 어디서 사 왔냐\" 반응 + 3겹 단면. 팔로워 1.2만 계정에서 평소 6.6배.",
+   "our_version": {
+    "hook_title_2lines": "카페 맛 그대로 / 오레오 치즈케이크",
+    "image_points": "1번 장: 세 겹 단면(오레오 바닥·크림·젤리)을 칼로 자른 정면.",
+    "recipe_twist": "커피젤리 대신 생략 가능한 2겹 버전으로 난이도 낮춤."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgZ0gZ_R2qD.jpg",
+   "source_label": "비슷한 계정",
+   "hyp": [
+    "H1"
+   ],
+   "ours": {
+    "title": [
+     "카페에서 9천원 하는",
+     "오레오 치즈케이크"
+    ],
+    "card2": [
+     "오븐 없이 3겹으로",
+     "[오레오 바닥에 꾸덕 치즈]",
+     "냉장고에 굳히면 끝"
+    ],
+    "card4": "3겹 단면이 제일 예뻐요",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n카페에서 한 조각 9천원 하는 케이크를\n오븐 없이 만드는 오레오 치즈케이크예요🍰\n⠀\n오레오 바닥에 꾸덕한 치즈층까지 3겹이라\n한 판 만들면 여러 번 나눠 먹을 수 있어요 :)",
+    "keyword": "오레오",
+    "image": "1번: 3겹 단면 보이게 자른 조각. 2번: 포크로 뜸.",
+    "recipe": "귤 치즈케이크와 겹침 → 2주 띄우기.",
+    "map": [
+     [
+      "가격 앵커 \"9천원\"",
+      "1번 제목 윗줄 + 캡션"
+     ],
+     [
+      "3겹 단면",
+      "2번 카드 + 4번 카드"
+     ],
+     [
+      "\"남편이 어디서 사 왔냐\"",
+      "쓰지 않음 (체험 문장 금지)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Dg4od-DHyRb",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/Dg4od-DHyRb/",
+   "account": "roy.mom_",
+   "posted_at": "12/13",
+   "likes": 1125,
+   "comments": 4916,
+   "ratio": 6.35,
+   "format": "릴스",
+   "dish": "무 모찌전",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"무 하나로 밀가루·물 없이\"라는 재료 단순함 + \"모찌\" 식감 약속. 겨울 무 제철이라 집에 있는 재료로 바로 따라 할 수 있음.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/Dg4od-DHyRb.jpg",
+   "cap_head": "오직 무로 만드는 쫀득쫀득 모찌전!\n\n✔ 밀가루도 물도 들어가지 않는 특별한 무전!\n✔ 무만으로 만들어 쫀득쫀득한 모찌 식감이 매력적이에요.\n✔ 간단한 재료로 만들기 쉽고 씹을수록 고소해요.\n✔ 겉은 노릇하게, 속은 쫀득하게 즐겨보세요!\n\n🥰💬 '모찌' 남겨주세요👇\n\n🥣 재료와 레시피 ",
+   "hyp": [
+    "H1",
+    "H2"
+   ],
+   "ours": {
+    "title": [
+     "밀가루 없이 무로만",
+     "쫀득 무 모찌전"
+    ],
+    "card2": [
+     "밀가루도 물도 없이 무 하나로",
+     "[모찌처럼 쫀득해요]",
+     "겉은 노릇, 속은 말랑"
+    ],
+    "card4": "씹을수록 고소한 쫀득함",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n밀가루 없이 무 하나로 부치는\n쫀득쫀득 무 모찌전이에요🥢\n⠀\n겉은 노릇하게 굽고 속은 모찌처럼 쫀득해서\n반찬으로도 간식으로도 좋아요ㅎㅎ",
+    "keyword": "모찌",
+    "image": "1번: 동그랗게 부친 전 여러 장 겹쳐서. 2번: 젓가락으로 반 찢어 쫀득하게 늘어나는 단면.",
+    "recipe": "핵심 재료 = 감자전분(쿠팡). 무 갈아서 전분과만.",
+    "map": [
+     [
+      "재료 제거 \"밀가루 없이\"",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"모찌\" 식감",
+      "1번 아랫줄 + 2번 강조줄"
+     ],
+     [
+      "겨울 무 제철",
+      "18시 반찬 슬롯"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DgaLhjjEs-3",
+   "source": "hopppangg_saved",
+   "url": "https://www.instagram.com/p/DgaLhjjEs-3/",
+   "account": "gollabom",
+   "posted_at": "2026-12-01",
+   "likes": 364,
+   "comments": 2971,
+   "ratio": 5.8,
+   "card1_title": null,
+   "dish": "묵은지 볶음(군내 없이)",
+   "angles": [
+    "비법형",
+    "남는재료형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"묵은지 군내\" 문제 해결 + \"저희 집만의 비법 양념\". 좋아요 364 대비 댓글 2,971(8배)로 \"댓글에 하트\" DM 유도가 매우 강함.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/DgaLhjjEs-3.jpg",
+   "source_label": "호빵 저장",
+   "format": "캐러셀 4장",
+   "hyp": [
+    "H3"
+   ],
+   "ours": {
+    "title": [
+     "군내 없이 볶는",
+     "묵은지 볶음"
+    ],
+    "card2": [
+     "양념 한 번 씻어내고",
+     "[비법 양념으로 다시 무쳐요]",
+     "군내는 빠지고 감칠맛만"
+    ],
+    "card4": "따뜻한 밥에 올려서 한 입",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n묵은지 군내 없이 볶는 방법이에요🥢\n양념을 한 번 씻고 새로 무쳐서 볶는 게 포인트예요\n⠀\n감칠맛이 살아나서 입맛 없을 때도\n밥 한 공기 뚝딱이에요ㅎㅎ",
+    "keyword": "묵은지",
+    "image": "1번: 스텐 볼에 윤기 나는 볶음 소복이. 2번: 젓가락으로 한 줄기.",
+    "recipe": "핵심 재료 = 들기름 or 올리고당.",
+    "map": [
+     [
+      "\"군내\" 문제 해결",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"비법 양념\" 숨기기",
+      "2번 카드 강조줄"
+     ],
+     [
+      "밥 반찬",
+      "밥도둑 OK"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Dgz7jXdkgS8",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/Dgz7jXdkgS8/",
+   "account": "gollabom",
+   "posted_at": "12/11",
+   "likes": 242,
+   "comments": 2445,
+   "ratio": 4.67,
+   "format": "캐러셀 4장",
+   "dish": "칼국수집 겉절이",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"칼국수집 겉절이는 왜 그렇게 맛있을까\" 다들 아는 맛 질문 + \"풀 쑤는 과정 없이 40분\" 귀찮음 제거. 쿠팡파트너스 문구 있는 같은 구조 계정.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/Dgz7jXdkgS8.jpg",
+   "cap_head": "☑️ 댓글에 (나도) 남겨주세요!\n\n칼국수집 겉절이는 왜 그렇게 맛있을까요?🥹🥹\n\n유명 맛집 레시피로 만들어봤는데\n이건 진짜 밥 한 공기 순삭이에요!❤️\n\n풀 쑤는 번거로운 과정 없이\n40분 절이면 끝나는 초간단 비법\n\n이 포스팅은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수",
+   "hyp": [
+    "H4"
+   ],
+   "ours": {
+    "title": [
+     "칼국숫집 그 맛",
+     "초간단 겉절이"
+    ],
+    "card2": [
+     "풀 쑤는 과정 없이",
+     "[40분 절이면 끝나요]",
+     "바로 먹는 생김치 맛"
+    ],
+    "card4": "칼국수 끓이는 날 꼭 같이",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n풀 쑤지 않고 40분만 절여서 바로 먹는\n칼국숫집 스타일 겉절이예요🥬\n⠀\n아삭하고 매콤달콤해서 밥 한 공기 뚝딱이고\n칼국수나 수육이랑 먹으면 딱이에요ㅎㅎ",
+    "keyword": "겉절이",
+    "image": "1번: 스텐 볼에 버무린 겉절이 소복이, 깨 뿌림. 2번: 젓가락으로 한 잎 들어 올림.",
+    "recipe": "핵심 재료 = 고춧가루 or 멸치액젓(쿠팡). 밥도둑 써도 되는 메뉴.",
+    "map": [
+     [
+      "\"칼국숫집\" 권위",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"풀 없이 40분\" 귀찮음 제거",
+      "2번 카드"
+     ],
+     [
+      "밥이랑 먹는 반찬",
+      "캡션 둘째 문단 (밥도둑 OK)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Dg7VhTZkjRV",
+   "source": "hopppangg_saved",
+   "url": "https://www.instagram.com/p/Dg7VhTZkjRV/",
+   "account": "gollabom",
+   "posted_at": "2026-12-14",
+   "likes": 193,
+   "comments": 1683,
+   "ratio": 3.26,
+   "card1_title": null,
+   "dish": "소고기 굽는 법(대박 난 레시피)",
+   "angles": [
+    "비법형",
+    "가격비교형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"2~3등급 소고기도 투뿔 부럽지 않게\" 등급 반전 + \"유명한 레시피\". 댓글 키워드 \"양념\" 유도.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/Dg7VhTZkjRV.jpg",
+   "source_label": "호빵 저장",
+   "format": "캐러셀 4장",
+   "hyp": [
+    "H3",
+    "H4"
+   ],
+   "ours": {
+    "title": [
+     "싼 고기도 투뿔처럼",
+     "소고기 양념구이"
+    ],
+    "card2": [
+     "2~3등급 고기도",
+     "[양념 하나로 맛이 달라져요]",
+     "15분 재우면 끝"
+    ],
+    "card4": "육즙 가득 한 점 쏙",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n저렴한 소고기도 양념 하나로 확 달라지는\n초간단 소고기 양념구이예요🥩\n⠀\n짭조름한 감칠맛에 후추 향이 은은하게 퍼져서\n밥이랑 먹어도, 술안주로도 딱이에요 :)",
+    "keyword": "양념",
+    "image": "1번: 팬에서 막 구운 고기 윤기(과하지 않게). 2번: 젓가락으로 한 점.",
+    "recipe": "핵심 재료 = 양념 소스 1개(쿠팡).",
+    "map": [
+     [
+      "\"등급 반전\" 가격 앵커",
+      "1번 제목 윗줄"
+     ],
+     [
+      "\"양념 하나\" 숨기기",
+      "2번 카드 강조줄"
+     ],
+     [
+      "유명 레시피 권위",
+      "쓰지 않음 (확인 안 되는 주장)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DggfjG1Bcb3",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/DggfjG1Bcb3/",
+   "account": "roy.mom_",
+   "posted_at": "12/04",
+   "likes": 339,
+   "comments": 2694,
+   "ratio": 3.19,
+   "format": "릴스",
+   "dish": "믹스커피에 하나 추가",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"늘 마시던 믹스커피에 이거 하나\"로 재료를 숨김. 댓글이 좋아요의 8배. 따라 하기 0초짜리라 장벽이 거의 없음.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/DggfjG1Bcb3.jpg",
+   "cap_head": "믹스커피에 이거 하나 넣어보세요☕️\n\n✔️ 늘 마시던 믹스커피에 재료 하나 추가!\n✔️ 커피 풍미가 훨씬 진하고 고소해져요\n✔️ 간단한 방법으로 색다른 커피 한 잔 완성☕\n\n🥰💬 '커피' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함' 꼭 확인하기",
+   "hyp": [
+    "H3"
+   ],
+   "ours": {
+    "title": [
+     "믹스커피에 이거 하나",
+     "카페 맛 커피"
+    ],
+    "card2": [
+     "늘 마시던 믹스커피에",
+     "[이거 하나만 넣어보세요]",
+     "풍미가 확 진해져요"
+    ],
+    "card4": "겨울 아침엔 이 한 잔",
+    "caption": "레시피 필요하신분은 ❤️ 남겨주세용\n\n늘 마시던 믹스커피에 재료 하나만 더해서\n카페 라떼처럼 진하게 마시는 방법이에요☕\n⠀\n고소하고 부드러워져서\n추운 날 아침에 한 잔씩 하기 좋아요 :)",
+    "keyword": "커피",
+    "image": "1번: 머그컵 위에서, 거품 결. 2번: 숟가락으로 젓는 컷.",
+    "recipe": "레시피 노트 기준(재료 5줄 이상)엔 약함 → 짧은 레시피로 1번 실험용.",
+    "map": [
+     [
+      "\"이거 하나\" 숨기기",
+      "1번 제목 + 2번 카드 강조줄"
+     ],
+     [
+      "초저장벽",
+      "캡션 첫 문단"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "DggJ6g_PbXB",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DggJ6g_PbXB/",
+   "account": "easyoppe",
+   "posted_at": "12/04",
+   "likes": 2106,
+   "comments": 5968,
+   "ratio": 11.89,
+   "card1_title": "채소 안 먹는 아이도 / 시금치 치즈빵",
+   "dish": "시금치 치즈 계란구이(아이 아침)",
+   "angles": [
+    "육아형",
+    "지인비법형",
+    "건강형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"채소 안 먹는 아이\" 육아 고민 + \"영양사 사촌누나·성장기\" 권위 화자. 엄마 타깃이라 댓글 5,968.",
+   "our_version": {
+    "hook_title_2lines": "채소 싫어하는 아이도 / 시금치 치즈 계란빵",
+    "image_points": "1번 장: 초록 단면에 치즈가 늘어나는 장면 대신(과장 금지) 치즈 구멍 보이는 단면.",
+    "recipe_twist": "시금치+계란+모짜렐라, 프라이팬 버전."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DggJ6g_PbXB.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DfzWAOAEvm5",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DfzWAOAEvm5/",
+   "account": "sweet._.record",
+   "posted_at": "11/16",
+   "likes": 1853,
+   "comments": 3549,
+   "ratio": 6.95,
+   "card1_title": "전자레인지 2분 / 노밀가루 초코빵",
+   "dish": "전자레인지 2분 노밀가루 디저트",
+   "angles": [
+    "다이어트형",
+    "초간단형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"밀가루·설탕·오븐 없이 + 2분\" 제거형 3중 + 시간 숫자. 다이어트 검색에 걸리기 좋음.",
+   "our_version": {
+    "hook_title_2lines": "전자레인지 2분 / 노밀가루 디저트",
+    "image_points": "1번 장: 머그·그릇째 반 갈라 김 대신 촉촉한 단면.",
+    "recipe_twist": "고구마케이크 계열과 겹치지 않게 초코/바나나 버전."
+   },
+   "overlap": "겹침 주의: 고구마케이크(전자레인지·노밀가루)",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DfzWAOAEvm5.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "Dg1SgbnEgNj",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Dg1SgbnEgNj/",
+   "account": "sweet._.record",
+   "posted_at": "12/12",
+   "likes": 1207,
+   "comments": 3564,
+   "ratio": 6.14,
+   "card1_title": "프라이팬으로 만드는 / 초간단 계란빵",
+   "dish": "미니 계란빵(프라이팬)",
+   "angles": [
+    "초간단형",
+    "재료수형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"재료 4개 + 프라이팬\" 재료 수 숫자, 한입 크기. 레퍼런스 4개 문구 중 하나.",
+   "our_version": {
+    "hook_title_2lines": "재료 4개로 만드는 / 미니 계란빵",
+    "image_points": "1번 장: 한입 크기 여러 개를 볼에 담고 하나 반 갈라 카스테라 결.",
+    "recipe_twist": "핫케이크가루 없이 계란+밀가루+우유+설탕."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Dg1SgbnEgNj.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgZA-UNCWjV",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgZA-UNCWjV/",
+   "account": "sweet._.record",
+   "posted_at": "12/01",
+   "likes": 3347,
+   "comments": 1158,
+   "ratio": 5.8,
+   "card1_title": "바삭 쫀득 / 오레오 쿠키",
+   "dish": "오레오 쿠키(속 채움)",
+   "angles": [
+    "카페디저트형",
+    "식감형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "오레오라는 아는 맛 + 쿠키 속 반전(반 쪼갠 단면). 좋아요형(3347) 반응.",
+   "our_version": {
+    "hook_title_2lines": "반 쪼개면 반전 / 오레오 쿠키",
+    "image_points": "1번 장: 손으로 반 쪼갠 쿠키 단면(쿠키는 손 허용 메뉴).",
+    "recipe_twist": "에어프라이어 버전."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgZA-UNCWjV.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "Df6uDaiiY0p",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Df6uDaiiY0p/",
+   "account": "sweet._.record",
+   "posted_at": "11/19",
+   "likes": 1624,
+   "comments": 2715,
+   "ratio": 5.58,
+   "card1_title": "냉장고에 굳히면 끝 / 레몬 바바루아",
+   "dish": "레몬 바바루아",
+   "angles": [
+    "노오븐형",
+    "상큼형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"냉장고에 굳히기만\" 과정 단순 + 상큼 색감. 겨울엔 덜 맞을 수 있음 [추정].",
+   "our_version": {
+    "hook_title_2lines": "냉장고에 굳히면 끝 / 귤 바바루아",
+    "image_points": "1번 장: 컵/볼 단면 매끈한 무스결.",
+    "recipe_twist": "레몬 대신 제철 귤로 바꾸면 귤 치즈케이크와 겹침 주의."
+   },
+   "overlap": "겹침 주의: 귤 치즈케이크(귤 쓰면)",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Df6uDaiiY0p.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "Dg7LIxVTqtz",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Dg7LIxVTqtz/",
+   "account": "low_sugar_dieter",
+   "posted_at": "12/15",
+   "likes": 270,
+   "comments": 9,
+   "ratio": 5.47,
+   "card1_title": "설탕 없이 바삭한 / 머랭 산도",
+   "dish": "무설탕 머랭롤/머랭산도",
+   "angles": [
+    "다이어트형",
+    "유행형",
+    "계절·이벤트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"요즘 유행하는 머랭롤\" 트렌드 편승 + \"설탕 없이\" + 크리스마스 🎄. 저장형 반응(댓글 9).",
+   "our_version": {
+    "hook_title_2lines": "요즘 유행하는 / 무설탕 머랭쿠키",
+    "image_points": "1번 장: 바삭하게 갈라진 머랭 단면, 크리스마스 소품 최소.",
+    "recipe_twist": "에리스리톨:알룰로스 3:1 비율을 꿀팁으로."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Dg7LIxVTqtz.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "Dg4h_YIkpl6",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Dg4h_YIkpl6/",
+   "account": "sweet._.record",
+   "posted_at": "12/13",
+   "likes": 3026,
+   "comments": 1070,
+   "ratio": 5.27,
+   "card1_title": "발효 없이 만드는 / 초코 모찌빵",
+   "dish": "노발효 초코 모찌빵",
+   "angles": [
+    "초간단형",
+    "식감형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"반죽 치대기·발효 없이\" 귀찮음 제거 + \"겉바속쫀\" + 반 쪼갠 다크초코 단면.",
+   "our_version": {
+    "hook_title_2lines": "발효 없이 만드는 / 쫀득 초코빵",
+    "image_points": "1번 장: 손으로 반 쪼갠 쫀득한 단면(빵은 손 허용).",
+    "recipe_twist": "찹쌀가루+코코아, 에어프라이어."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Dg4h_YIkpl6.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgoAJp2ho41",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgoAJp2ho41/",
+   "account": "meogeoboni_pick",
+   "posted_at": "12/07",
+   "likes": 162,
+   "comments": 417,
+   "ratio": 4.42,
+   "card1_title": "한입 베어 물면 / 레몬치즈 스콘",
+   "dish": "레몬치즈 필링 스콘",
+   "angles": [
+    "카페디저트형",
+    "비밀재료형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "필링 단면 + \"비밀 킥 재료\" 궁금증(쿠파스 연결 구조와 같음).",
+   "our_version": {
+    "hook_title_2lines": "속이 꽉 찬 / 레몬치즈 스콘",
+    "image_points": "1번 장: 반 가른 스콘 속 필링.",
+    "recipe_twist": "킥 재료를 비밀 재료 칸으로."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgoAJp2ho41.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgubS19xmEY",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgubS19xmEY/",
+   "account": "daldal_jubu",
+   "posted_at": "12/09",
+   "likes": 114,
+   "comments": 480,
+   "ratio": 4.4,
+   "card1_title": "정육점 사장님 비법 / 수제 육포",
+   "dish": "수제 돼지 육포",
+   "angles": [
+    "가격비교형",
+    "비법형",
+    "육아간식형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"백화점 육포 사 먹지 마세요\" 가격 반감 + 정육점 사장님 비법 + 아이 간식 안심. 댓글형 반응 480.",
+   "our_version": {
+    "hook_title_2lines": "만원으로 한 판 / 수제 돼지 육포",
+    "image_points": "1번 장: 윤기 나는 육포를 가위로 자른 단면.",
+    "recipe_twist": "에어프라이어 버전."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgubS19xmEY.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgpGJ6UEjBq",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgpGJ6UEjBq/",
+   "account": "sweet._.record",
+   "posted_at": "12/07",
+   "likes": 1442,
+   "comments": 1850,
+   "ratio": 4.24,
+   "card1_title": "프라이팬 하나로 10분 / 밥도둑 반찬",
+   "dish": "프라이팬 10분 반찬(밥도둑류)",
+   "angles": [
+    "초간단형",
+    "반찬형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "프라이팬·10분 숫자 훅, 저녁 반찬 수요.",
+   "our_version": {
+    "hook_title_2lines": "프라이팬 하나로 10분 / 초간단 반찬",
+    "image_points": "원문 메뉴 확인 필요.",
+    "recipe_twist": "원문 확인 후."
+   },
+   "overlap": "겹침 가능: 차돌숙주볶음/두부강정(같은 문구)",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgpGJ6UEjBq.jpg",
+   "source_label": "비슷한 계정",
+   "note": "메뉴 미확인 (캡션 앞부분만 받음)"
+  },
+  {
+   "id": "DgZu9u7giaS",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/DgZu9u7giaS/",
+   "account": "roy.mom_",
+   "posted_at": "12/01",
+   "likes": 530,
+   "comments": 3374,
+   "ratio": 4.1,
+   "format": "릴스",
+   "dish": "양배추 스테이크",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"양배추가 스테이크로 변신\" 반전 + 꾸덕 식감. 우리 양배추 계란전과 겹침.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/DgZu9u7giaS.jpg",
+   "cap_head": "양배추가 이렇게 맛있다고? 스테이크로 변신!\n\n✔️ 양배추 하나로 근사한 스테이크 완성!\n✔️ 꾸덕꾸덕 겉은 노릇노릇하고 속은 촉촉하게\n✔️ 간단한 재료로 색다르게 즐기는 양배추 요리\n\n🥰💬 '꾸덕' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함'",
+   "overlap": "겹침 주의: 양배추 계란전"
+  },
+  {
+   "id": "DgfGPnrEqWm",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgfGPnrEqWm/",
+   "account": "sweet._.record",
+   "posted_at": "12/03",
+   "likes": 2018,
+   "comments": 957,
+   "ratio": 3.83,
+   "card1_title": "반 가르면 쫀득한 / 버터 쿠키",
+   "dish": "속 채운 버터 쿠키",
+   "angles": [
+    "식감형",
+    "카페디저트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "버터 쿠키 속 쫀득 필링 반전 단면, 좋아요형 반응.",
+   "our_version": {
+    "hook_title_2lines": "반 가르면 쫀득 / 버터 쿠키",
+    "image_points": "1번 장: 반 갈라 늘어나는 필링(과장 금지).",
+    "recipe_twist": "찹쌀떡 필링 or 캐러멜."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgfGPnrEqWm.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "Dge4ksXohjA",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/Dge4ksXohjA/",
+   "account": "roy.mom_",
+   "posted_at": "12/03",
+   "likes": 518,
+   "comments": 2685,
+   "ratio": 3.36,
+   "format": "릴스",
+   "dish": "장수영양밥",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"건강하게 먹는 장수 영양밥\" 건강 프레임 + 한 그릇. 영상(릴스)이라 우리 캐러셀로 옮길 때 과정 컷이 중요.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/Dge4ksXohjA.jpg",
+   "cap_head": "건강하게 먹는 장수영양밥🍚💚\n\n✔️ 한 그릇만으로도 든든하고 고소한 풍미 가득!\n✔️ 야채 싫어하는 사람도 맛있게 먹을 수 있는 조합!\n✔️ 고소하고 든든해서 한 그릇 뚝딱🍚\n\n🥰💬 '장수' 남겨주세요👇\n\n🥣 재료와 레시피 바로 보내드릴게요💌\n📥 메시지 안오면 '숨김함/요청함' 꼭 확인"
+  },
+  {
+   "id": "DgOd7DJidQj",
+   "source": "hopppangg_saved",
+   "url": "https://www.instagram.com/p/DgOd7DJidQj/",
+   "account": "roy.mom_",
+   "posted_at": "2026-11-26",
+   "likes": 893,
+   "comments": 2254,
+   "ratio": 3.31,
+   "card1_title": null,
+   "dish": "5분 컷 한 그릇 TOP4",
+   "angles": [
+    "모음형",
+    "초간단형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"5분 컷\" 시간 + TOP4 묶음.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/DgOd7DJidQj.jpg",
+   "source_label": "호빵 저장",
+   "format": "캐러셀 6장"
+  },
+  {
+   "id": "Df6FKULCToE",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Df6FKULCToE/",
+   "account": "sweet._.record",
+   "posted_at": "11/19",
+   "likes": 826,
+   "comments": 1706,
+   "ratio": 3.26,
+   "card1_title": "요즘 핫한 / 파블로바 롤케이크",
+   "dish": "파블로바 롤케이크",
+   "angles": [
+    "유행형",
+    "카페디저트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"요즘 핫하게 유행\" 트렌드 키워드 + 초간단 홈베이킹.",
+   "our_version": {
+    "hook_title_2lines": "요즘 유행하는 / 머랭 롤케이크",
+    "image_points": "1번 장: 단면 소용돌이.",
+    "recipe_twist": "딸기 넣어 크리스마스 버전."
+   },
+   "overlap": "겹침 주의: 식빵 딸기케이크(딸기 크림)",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Df6FKULCToE.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "Df4SyrHRNbB",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Df4SyrHRNbB/",
+   "account": "daldal_jubu",
+   "posted_at": "11/19",
+   "likes": 415,
+   "comments": 6,
+   "ratio": 3.12,
+   "card1_title": "매일 먹는 계란으로 / 장미꽃 계란",
+   "dish": "장미 계란후라이",
+   "angles": [
+    "비주얼형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "비주얼 놀이형(좋아요 415, 댓글 6): 레시피 DM형 아님.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Df4SyrHRNbB.jpg",
+   "source_label": "비슷한 계정",
+   "note": "제외 추천: 하트→DM형 아님"
+  },
+  {
+   "id": "Df1-BkYMary",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/Df1-BkYMary/",
+   "account": "sooming1",
+   "posted_at": "11/17",
+   "likes": 1056,
+   "comments": 123,
+   "ratio": 2.95,
+   "card1_title": "다이어트할 때 배고프지 않은 / 양배추 요리",
+   "dish": "다이어트 양배추 요리 2가지",
+   "angles": [
+    "다이어트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"다이어트할 때 배고프게 먹지 마세요\" 공감 + 2가지 묶음.",
+   "our_version": {
+    "hook_title_2lines": "배부른 다이어트 / 양배추 찜",
+    "image_points": "1번 장: 고기 듬뿍 양배추찜 단면.",
+    "recipe_twist": "양배추찜으로."
+   },
+   "overlap": "겹침 주의: 양배추 계란전",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/Df1-BkYMary.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgllhpGRDbO",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgllhpGRDbO/",
+   "account": "meogeoboni_pick",
+   "posted_at": "12/06",
+   "likes": 103,
+   "comments": 271,
+   "ratio": 2.85,
+   "card1_title": "연말 선물로 딱 / 딸기 오믈렛",
+   "dish": "딸기 오믈렛",
+   "angles": [
+    "계절·이벤트형",
+    "선물형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "제철 딸기 + 연말 선물 포장 프레임.",
+   "our_version": {
+    "hook_title_2lines": "폭신하게 접은 / 딸기 오믈렛",
+    "image_points": "1번 장: 반달 시트 안 생크림·딸기 단면.",
+    "recipe_twist": "프라이팬 시트."
+   },
+   "overlap": "겹침 주의: 식빵 딸기케이크·딸기 찹쌀떡",
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgllhpGRDbO.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgujPoWP9Ob",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgujPoWP9Ob/",
+   "account": "sooming1",
+   "posted_at": "12/09",
+   "likes": 977,
+   "comments": 82,
+   "ratio": 2.65,
+   "card1_title": "라이스페이퍼로 만드는 / 3분 계란빵",
+   "dish": "라이스페이퍼 계란빵",
+   "angles": [
+    "남는재료형",
+    "초간단형",
+    "다이어트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"라이스페이퍼 사놓고 방치\" 남는 재료 공감 + 3분. 겨울 길거리 간식(계란빵) 소환.",
+   "our_version": {
+    "hook_title_2lines": "라이스페이퍼로 3분 / 쫀득 계란빵",
+    "image_points": "1번 장: 노릇한 겉면을 반 갈라 쫀득 단면.",
+    "recipe_twist": "치즈 선택."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgujPoWP9Ob.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgKiIp-MZF7",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgKiIp-MZF7/",
+   "account": "sooming1",
+   "posted_at": "11/25",
+   "likes": 903,
+   "comments": 135,
+   "ratio": 2.6,
+   "card1_title": "해외에서 난리난 / 5분 당근 계란전",
+   "dish": "당근 계란 치즈 아침",
+   "angles": [
+    "다이어트형",
+    "해외바이럴형",
+    "제철형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"-11kg\" 숫자 다이어트 약속(과장 위험) + \"해외 바이럴\" + 제철 당근.",
+   "our_version": {
+    "hook_title_2lines": "해외에서 유행하는 / 당근 계란전",
+    "image_points": "1번 장: 채썬 당근 단면이 보이는 전.",
+    "recipe_twist": "효능·체중 숫자는 쓰지 않음(규칙)."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgKiIp-MZF7.jpg",
+   "source_label": "비슷한 계정"
+  },
+  {
+   "id": "DgPshCmEl1l",
+   "source": "ref",
+   "url": "https://www.instagram.com/p/DgPshCmEl1l/",
+   "account": "sweet._.record",
+   "posted_at": "11/27",
+   "likes": 571,
+   "comments": 1428,
+   "ratio": 2.57,
+   "card1_title": "전자레인지 2분 / 저칼로리 디저트",
+   "dish": "전자레인지 2분 무설탕 디저트",
+   "angles": [
+    "다이어트형",
+    "초간단형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "버터·설탕 없이 + 2분, 레퍼런스 대표 문구.",
+   "our_version": {
+    "hook_title_2lines": "전자레인지 2분 / 무설탕 디저트",
+    "image_points": "원문 메뉴 확인 필요.",
+    "recipe_twist": "원문 확인 후."
+   },
+   "overlap": null,
+   "confidence": "확인(숫자)/추정(분석)",
+   "thumb": "thumbs/DgPshCmEl1l.jpg",
+   "source_label": "비슷한 계정",
+   "note": "메뉴 미확인 (캡션 앞부분만 받음)"
+  },
+  {
+   "id": "DgqZk9mElKX",
+   "source": "ref2",
+   "source_label": "호빵 저장 계정의 다른 글",
+   "url": "https://www.instagram.com/p/DgqZk9mElKX/",
+   "account": "gollabom",
+   "posted_at": "12/08",
+   "likes": 191,
+   "comments": 1279,
+   "ratio": 2.56,
+   "format": "캐러셀 4장",
+   "dish": "돼지고기 양념구이",
+   "card1_title": "",
+   "angles": [],
+   "why_hit": "\"이렇게 구워 팔아서 대박 났다는 가게\" 권위 + 15분 재우기. 소고기 버전(호빵 저장)과 같은 공식.",
+   "confidence": "숫자 확인 / 분석 추정",
+   "thumb": "thumbs/DgqZk9mElKX.jpg",
+   "cap_head": "🟩 댓글에 모지 남겨주세요!\n\n고기를 이렇게 구워 팔아서 대박 났다는 가게의 레시피인데요!😳\n\n평범한 돼지고기도 이 양념을 넣어 구우면 풍미가 확 달라져요!\n\n겉은 노릇노릇하고 씹을수록 고소한 감칠맛이 정말 예술이랍니다.\n\n재료도 간단하고 15분만 재워서 구우면 되니 만들기도 너무 쉬워",
+   "hyp": [
+    "H4"
+   ]
+  },
+  {
+   "id": "Dgd6sOUnFCW",
+   "source": "hopppangg_saved",
+   "url": "https://www.instagram.com/p/Dgd6sOUnFCW/",
+   "account": "roy.mom_",
+   "posted_at": "2026-12-02",
+   "likes": 631,
+   "comments": 1675,
+   "ratio": 2.43,
+   "card1_title": null,
+   "dish": "단백질 한 그릇 TOP4",
+   "angles": [
+    "모음형",
+    "다이어트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"TOP4\" 4가지 메뉴 묶음 + 단백질·포만감. 댓글 1,675로 DM형 반응. 캐러셀 장마다 다른 메뉴라 저장 가치가 큼.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/Dgd6sOUnFCW.jpg",
+   "source_label": "호빵 저장",
+   "format": "캐러셀 6장"
+  },
+  {
+   "id": "DgucAldk02h",
+   "source": "hopppangg_saved",
+   "url": "https://www.instagram.com/p/DgucAldk02h/",
+   "account": "tem.duck",
+   "posted_at": "2026-12-09",
+   "likes": 465,
+   "comments": 4350,
+   "ratio": 1.93,
+   "card1_title": null,
+   "dish": "화사가 매일 먹은 2가지",
+   "angles": [
+    "연예인형",
+    "다이어트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "\"예뻐진 화사님이 매일 드셨다\" 연예인 앵글. 댓글 4,350으로 이번 수집 중 댓글 비율 최고(좋아요의 9배). 도땅이 말한 \"연예인으로 뜰 수도\"의 실제 사례.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/DgucAldk02h.jpg",
+   "source_label": "호빵 저장",
+   "format": "캐러셀 2장"
+  },
+  {
+   "id": "DgYu0CZGW6E",
+   "source": "hopppangg_saved",
+   "url": "https://www.instagram.com/p/DgYu0CZGW6E/",
+   "account": "naramom_",
+   "posted_at": "2026-11-30",
+   "likes": 310,
+   "comments": 1159,
+   "ratio": null,
+   "card1_title": null,
+   "dish": "건강한 식단 레시피 모음",
+   "angles": [
+    "모음형",
+    "다이어트형"
+   ],
+   "search_keywords_checked": [],
+   "why_hit": "[저장 필수📌] 대괄호 첫 줄 + 돌려 먹는 식단 모음.",
+   "our_version": null,
+   "overlap": null,
+   "confidence": "확인(숫자: og 메타)/추정(분석)",
+   "thumb": "thumbs/DgYu0CZGW6E.jpg",
+   "source_label": "호빵 저장"
+  }
+ ],
+ "notes": [
+  "12/20 새 후보 8개는 한끼쏙 따라하기가 아니라, 한끼쏙이 메뉴를 가져오는 곳(블로그·뉴스의 \"요즘 난리\" 요리, 제철)에서 최근 2주 안에 뜬 것 중 한끼쏙이 아직 안 올린 것만 골랐어. 유행 여부는 출처 글쓴이 표현이라 [추정].",
+  "12/20 한끼쏙 게시물 111개 전부 읽음(좋아요·댓글은 공개 페이지 값). 계정 댓글 중앙값 63개, 좋아요 중앙값 14개. '평소의 N배' = 그 글 댓글 ÷ 63.",
+  "주의: 한끼쏙 댓글은 대부분 레시피 DM 신청 댓글이야. 키워드 댓글 요청은 댓글 수를 약 1.7배 늘리지만 조회수·좋아요는 안 늘린다는 2026 조사(virev.ai, 3,828개 계정)가 있어. 그래서 댓글 수 = 도달이 아님. 우리 판정은 도달 수치로 해야 함(인사이트 권한 필요).",
+  "인스타가 직접 밝힌 핵심 신호: 시청 시간·좋아요·보내기(DM 공유). 팔로워 아닌 사람한테는 보내기가 조금 더 중요(모세리, 2025-01). 원본 아닌 재업로드 계정은 추천에서 빠짐(2026-04-30).",
+  "흐름: 10/20~10/25 반찬·샐러드 + 맛집 이야기(댓글 중앙값 109) → 11/2~11/22 '비법 대공개' 형식인데 김치·장아찌·집밥 메뉴(중앙값 11~31, 거의 안 됨) → 11/23주 문어·광어·육회 같은 날것 고급 안주로 바꾸자 133 → 11/30주 299(최고) → 12/14주 100(내려가는 중).",
+  "반례: '연매출 10억 보쌈집 파김치 양념'은 댓글 9개. 매출 숫자만 붙인다고 터지지 않았어. 메뉴가 먼저야 [추정].",
+  "배수 = (좋아요+댓글) ÷ 그 계정 최근 글 (좋아요+댓글) 중앙값. 숫자는 확인, 왜 터졌나·우리 버전은 우땅이 추정.",
+  "호빵 저장 \"음식\" 컬렉션은 6개(12/16 다시 확인). 저장 글 자체는 그 계정 평소의 1.9~5.8배라 엄청 터진 건 아니고, 그 계정들 안에서 더 터진 글을 추가로 뽑았어(roy.mom_ 김밥 34.8배 등).",
+  "roy.mom_ 상위 글은 릴스(영상)라 우리 캐러셀로 옮길 땐 과정 6컷이 영상 대신 역할을 해야 함.",
+  "검색 앵글(레시피/다이어트/연예인) 근거는 아직 약함: 인스타 키워드 검색 첫 화면이 광고 위주였음."
+ ]
+};

@@ -1,238 +1,248 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>야미노트 운영 대시보드</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야미노트 운영 대시보드 v3</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--sub:#8a8078;--line:#ece5dc;--acc:#e8833a;--acc2:#fdf0e5;--ok:#2f9e5b;--okbg:#e8f6ee;--warn:#c98a00;--warnbg:#fff6dc;--bad:#c0453a;--badbg:#fdecea;--blue:#3a6fc0;--bluebg:#e9f0fb}
-*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
-header{position:sticky;top:0;z-index:10;background:#fffdf9;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header h1{font-size:17px;margin:0;white-space:nowrap}header h1 small{color:var(--sub);font-weight:500;font-size:12px;margin-left:6px}
-nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13px}nav a.on{background:var(--acc2);color:var(--acc)}
-.sp{flex:1}button{font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--ink)}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:hover{filter:brightness(.97)}
-main{max-width:1240px;margin:0 auto;padding:20px}
-h2{font-size:20px;margin:4px 0 4px}h3{font-size:16px;margin:22px 0 8px}.lead{color:var(--sub);margin:0 0 16px}
-.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f1ece6;color:#6c625a;margin:0 4px 4px 0;white-space:nowrap}
-.s-done{background:var(--okbg);color:var(--ok)}.s-sched{background:var(--bluebg);color:var(--blue)}.s-pre{background:var(--warnbg);color:var(--warn)}.s-photo{background:#f3e9fb;color:#8a4fc0}.s-sel{background:#f1ece6;color:#6c625a}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.rb th{white-space:nowrap}.g4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.pcard{display:flex;gap:12px;text-decoration:none;color:inherit;align-items:flex-start}.pcard img{width:84px;height:105px;object-fit:cover;border-radius:8px;flex:none}
-.pcard b{display:block;font-size:14.5px}.muted{color:var(--sub);font-size:12.5px}
-/* calendar */
-.cal{display:grid;grid-template-columns:110px repeat(3,1fr) 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.cal>div{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;min-height:64px}.cal .hd{background:#fbf6ef;font-weight:700;font-size:12.5px;min-height:auto}
-.cal .dt{font-weight:700}.cal .dt small{display:block;color:var(--sub);font-weight:500}.cal .today{background:#fff8ef}
-.slot{display:flex;gap:7px;align-items:center;text-decoration:none;color:inherit;background:#fffdf9;border:1px solid var(--line);border-radius:9px;padding:5px;margin-bottom:5px}.slot img{width:34px;height:42px;object-fit:cover;border-radius:5px}.slot b{font-size:12.5px;display:block;line-height:1.3}
-.slot.mis{border-color:#f0c9a8;background:#fff6ee}.empty{color:#cbbfb3;font-size:12px}
-/* post detail */
-.steps{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}.step{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}.step.on{border-color:var(--ok);background:var(--okbg)}.step b{display:block}
-.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cards4 figure{margin:0}.cards4 img{width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}
-.cards4 label{display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:600;font-size:13px}
-textarea,input[type=text],input[type=date],select{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%;background:#fff}textarea{min-height:56px;resize:vertical}
-pre.cap{white-space:pre-wrap;font-family:inherit;background:#fbf8f4;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px}.kv dt{color:var(--sub)}.kv dd{margin:0}
-.chk label{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.two,.cards4{grid-template-columns:1fr 1fr}.cal{grid-template-columns:80px repeat(3,1fr)}.cal .oth{display:none}}
-/* candidates */
-.cand{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px}.cand>div{min-width:0}.cand img{width:150px;border-radius:10px;border:1px solid var(--line)}
-.cand .why{background:#fbf8f4;border-radius:10px;padding:9px 11px;margin:8px 0}.cand .ours{background:var(--acc2);border-radius:10px;padding:9px 11px}
-.pick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.num{font-variant-numeric:tabular-nums;font-weight:700}
-.ins{border-left:4px solid var(--line);padding:6px 12px;margin:8px 0;background:#fff;border-radius:0 10px 10px 0}.ins.me{border-color:var(--acc)}.ins.you{border-color:var(--blue)}
-.rb h4{margin:16px 0 6px;font-size:14.5px}.rb ul{margin:4px 0;padding-left:20px}.rb li{margin:3px 0}.rb table{border-collapse:collapse;width:100%;font-size:13px}.rb td,.rb th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.rb th{background:#fbf6ef}
-.lb{position:fixed;inset:0;background:rgba(20,16,12,.85);display:none;align-items:center;justify-content:center;z-index:50}.lb img{max-height:94vh;max-width:94vw;border-radius:10px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;display:none;z-index:60}
-a{color:var(--blue)}
-.hs{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}.hs table{border-collapse:separate;border-spacing:0}
-.hs th,.hs td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px;vertical-align:top;min-width:150px;width:150px}
-.hs th{background:#fbf6ef;font-size:12.5px;text-align:left;white-space:nowrap}.hs .rh{position:sticky;left:0;z-index:2;background:#fbf6ef;min-width:92px;width:92px;font-weight:700;font-size:12.5px}
-.hs .today{background:#fff3e3}.hs .past{background:#fcfbf9}.hs th.today{background:#ffe6c7}
-.hyp{border-left:5px solid var(--acc)}.hyp h4{margin:0 0 4px;font-size:15px}.hyp .kv{grid-template-columns:90px 1fr;font-size:13px}
-.mock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.mock>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px}.mock b{display:block;font-size:11.5px;color:var(--sub);margin-bottom:3px}
-.mock .hl{background:#ffd6e5;padding:0 3px;border-radius:3px}.mock .t2{color:#c98a00;font-weight:800}.mock .t1{font-weight:800}
-.map{font-size:12.5px;margin-top:6px}.map td{padding:3px 8px;border-bottom:1px dashed var(--line)}
-@media(max-width:860px){.mock{grid-template-columns:1fr 1fr}}
+:root{--bg:#f2f4f6;--t1:#191f28;--t2:#4e5968;--t3:#8b95a1;--t4:#b0b8c1;--line:#e5e8eb;--g50:#f9fafb;--g100:#f2f4f6;--blue:#3182f6;--blueL:#e8f3ff;--red:#f04452;--redL:#ffeeee;--org:#fe9800;--orgL:#fff3e0;--grn:#03b26c;--grnL:#e5f8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t1);font-family:Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.brand-row{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+.brand{font-size:21px;font-weight:700}.brand small{font-size:13px;color:var(--t3);font-weight:500;margin-left:6px}
+.pills{display:flex;gap:6px}.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--g100);font-size:13px;font-weight:600;color:var(--t2)}
+.cnt{min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:var(--red);font-weight:700}
+.cnt.org{background:var(--org)}.cnt.gray{background:var(--g100);color:var(--t3)}
+.nav{display:flex;gap:4px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{padding:9px 15px;border-radius:12px;font-size:15px;font-weight:600;color:var(--t3);white-space:nowrap}.nav a.on{background:var(--t1);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 120px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.card{background:#fff;border-radius:24px;padding:22px}.card+.card{margin-top:12px}
+.card h3{margin:0 0 10px;font-size:18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}.card h3 a{font-size:14px;color:var(--t3);font-weight:500}
+.kpi .l{font-size:14px;color:var(--t2);font-weight:500}.kpi .v{font-size:28px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}.kpi .s{font-size:13px;color:var(--t3)}
+.row{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:0 -12px;border-radius:16px}a.row:hover{background:var(--g50)}
+.row .m{flex:1;min-width:0}.row .t{font-size:15px;font-weight:600;line-height:1.4}.row .s{font-size:13px;color:var(--t3);margin-top:2px;line-height:1.45}
+.chev{color:var(--t4);font-size:22px;line-height:1}
+.tag{display:inline-block;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:600;background:var(--g100);color:var(--t2);white-space:nowrap}
+.tag.blue{background:var(--blueL);color:var(--blue)}.tag.red{background:var(--redL);color:var(--red)}.tag.org{background:var(--orgL);color:var(--org)}.tag.grn{background:var(--grnL);color:var(--grn)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.thumb{width:44px;height:55px;border-radius:10px;object-fit:cover;background:var(--g100);flex:none}
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none;padding-bottom:2px}
+.seg a{padding:10px 15px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:var(--t2);white-space:nowrap}.seg a.on{background:var(--blue);color:#fff}.seg a .n{margin-left:5px;opacity:.65}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;background:var(--g100);color:var(--t2)}.btn.pri{background:var(--blue);color:#fff}.btn.sm{padding:9px 13px;font-size:13px;border-radius:11px}.btn:disabled{opacity:.4}
+.opt{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.opt button{text-align:left;border:2px solid transparent;background:var(--g50);border-radius:16px;padding:15px 16px;font-size:15px;font-weight:600;color:var(--t1);cursor:pointer}
+.opt button.on{border-color:var(--blue);background:var(--blueL);color:var(--blue)}.opt button em{display:block;font-style:normal;font-size:12px;color:var(--blue);margin-top:4px;font-weight:600}
+.q{font-size:14px;color:var(--t2);font-weight:600;margin:18px 0 8px}
+.gallery{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.gallery figure{margin:0;cursor:zoom-in}.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;background:var(--g100)}
+.gallery figcaption{font-size:12px;color:var(--t3);margin-top:5px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column}
+.lb.on{display:flex}.lb img{max-width:92vw;max-height:82vh;border-radius:18px}.lb .cap{color:#fff;margin-top:14px;font-size:15px;font-weight:600}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:0;font-size:26px;cursor:pointer}.lb .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:0;font-size:22px;cursor:pointer}
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;border-radius:999px;padding:15px 22px;box-shadow:0 8px 24px rgba(49,130,246,.32)}
+textarea{width:100%;border:0;background:var(--g50);border-radius:16px;padding:14px;font:inherit;font-size:15px;resize:vertical;color:var(--t1);line-height:1.5}textarea:focus,input:focus{outline:2px solid var(--blue)}
+input.in{border:0;background:var(--g50);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;width:90px}
+.tbl{width:100%;border-collapse:collapse}.tbl th{font-size:13px;color:var(--t3);font-weight:600;text-align:left;padding:8px 10px}.tbl td{padding:12px 10px;border-top:1px solid var(--line);font-size:14px;vertical-align:top;line-height:1.45}
+.scroll{overflow-x:auto}
+.week{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px}
+.day{background:var(--g50);border-radius:16px;padding:10px;min-height:110px}.day.today{background:var(--blueL)}.day .d{font-size:13px;font-weight:700;color:var(--t2);margin-bottom:6px}
+.chip{display:block;font-size:12px;border-radius:10px;padding:6px 8px;margin-bottom:5px;font-weight:600;line-height:1.3}.chip.done{background:#fff;color:var(--t1)}.chip.done b{color:var(--grn)}.chip.plan{background:var(--orgL);color:var(--org)}.chip.wip{background:var(--blueL);color:var(--blue)}
+.big{font-size:24px;font-weight:700;margin:6px 0 6px;line-height:1.35}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.rule{display:flex;gap:10px;padding:13px 0;border-top:1px solid var(--line)}.rule:first-child{border-top:0}
+.rule .m{flex:1}.rule .t{font-size:15px;line-height:1.5}.rule .s{font-size:12px;color:var(--t3);margin-top:3px}.rule.old .t{color:var(--t3);text-decoration:line-through}
+.note{background:var(--g50);border-radius:16px;padding:14px;font-size:14px;color:var(--t2);line-height:1.6;white-space:pre-wrap}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
+.sheet .in{background:#fff;border-radius:28px 28px 0 0;padding:24px;width:100%;max-width:560px}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:15px;color:var(--t3);font-weight:600;margin-bottom:10px}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.pipe a{background:var(--g50);border-radius:16px;padding:12px 4px;text-align:center}.pipe b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.pipe span{font-size:12px;color:var(--t3)}
+.muted{font-size:13px;color:var(--t3)}
 </style></head><body>
-<header><h1>야미노트 운영 대시보드<small id="upd"></small></h1>
-<nav id="nav"></nav><div class="sp"></div>
-<button class="pri" onclick="copyChanges()">바꾼 내용 복사 (우땅이 전달용)</button></header>
+<div class="top"><div class="wrap">
+ <div class="brand-row"><a href="#/home" class="brand">야미노트<small>@yammy._.note</small></a>
+  <div class="pills"><a class="pill" href="#/alerts">알림 <span class="cnt" id="nA"></span></a><a class="pill" href="#/confirm">컨펌 <span class="cnt org" id="nC"></span></a></div></div>
+ <nav class="nav" id="nav"></nav></div></div>
 <main id="app"></main>
-<div class="lb" id="lb" onclick="this.style.display='none'"><img id="lbimg"></div><div class="toast" id="toast"></div>
-<script src="data.js"></script><script src="candidates.js"></script>
+<button class="btn pri fab" onclick="openFb()">+ 피드백</button>
+<div class="sheet" id="fb" onclick="if(event.target===this)closeFb()"><div class="in">
+ <div style="font-size:19px;font-weight:700;margin-bottom:4px">피드백 남기기</div><div class="muted" style="margin-bottom:12px">위치: <b id="fbW"></b></div>
+ <textarea id="fbT" rows="4" placeholder="고칠 점, 지침에 넣을 것"></textarea>
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="closeFb()">취소</button><button class="btn pri" style="flex:2" onclick="saveFb()">저장</button></div></div></div>
+<div class="lb" id="lb" onclick="if(event.target===this)lbClose()"><button class="x" onclick="lbClose()">×</button><button class="nv" style="left:16px" onclick="lbGo(-1)">‹</button><img id="lbI"><div class="cap" id="lbC"></div><button class="nv" style="right:16px" onclick="lbGo(1)">›</button></div>
+<script src="data.js"></script><script src="candidates.js"></script><script src="ops.js"></script>
 <script>
-const D=window.DATA, KEY='yammy-lab-v1';
-let S=JSON.parse(localStorage.getItem(KEY)||'{}');
-['sched','checks','notes','picks','candNotes','myIns'].forEach(k=>S[k]=S[k]||(k==='myIns'?[]:{}));
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1800)};
-const zoom=src=>{$('#lbimg').src=src;$('#lb').style.display='flex'};
-const P=id=>D.posts.find(p=>p.id===id);
-const sched=p=>S.sched[p.id]||{date:p.date,time:p.time};
-const stCls={'업로드 완료':'s-done','예약 완료':'s-sched','업로드 전':'s-pre','사진 컨펌':'s-photo','레시피 선정':'s-sel'};
-const status=p=>{const c=S.checks[p.id]||{};if(p.status==='업로드 완료'||p.status==='예약 완료')return p.status;
-  const ph=[1,2,3,4].every(n=>c['photo'+n]);const pre=PRE.every((_,i)=>c['pre'+i]);
-  if(ph&&pre)return '업로드 준비 끝';return p.status};
-const PRE=['캡션: 체험 문장·해시태그·파트너스 문구 없음','첫 줄 "레시피 필요하신분은 ❤️ 남겨주세용"','카드 4장에 [광고] 표시','레시피 페이지 재료 링크·핵심 재료 확인','자동 DM 문구·레시피 버튼 확인','AI 레이블 OFF로 올리기','업로드 날짜·시간 정함'];
-const NAV=[['cal','일정'],['select','레시피 선정'],['posts','게시물'],['insights','인사이트'],['rules','사진 룰북'],['ops','운영 규칙'],['log','업로드 기록']];
-function route(){const h=location.hash.replace(/^#\/?/,'')||'cal';const [r,a]=h.split('/');
-  $('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#/${k}" class="${(r===k||(r==='post'&&k==='posts'))?'on':''}">${l}</a>`).join('');
-  $('#upd').textContent='데이터 '+D.updated;
-  const v={cal:vCal,select:vSelect,posts:vPosts,post:()=>vPost(a),insights:vIns,rules:vRules,ops:vOps,log:vLog}[r]||vCal;
-  const y=window.scrollY;$('#app').innerHTML=v();window.scrollTo(0,route._keep?y:0);route._keep=false}
-window.addEventListener('hashchange',route);
-const dname=d=>{const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()} (${'일월화수목금토'[x.getDay()]})`};
-const slotOf=t=>{if(!t)return 'oth';const h=+t.split(':')[0];return h<10?'08':h<14?'12':h<17?'15':h<20?'18':'21'};
-const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const D=window.DATA,C=window.CANDIDATES,O=window.OPS;let G={stages:{},pending:[],raw:''},GH=[];
+function parseGuides(md){const g={stages:{},pending:[],raw:md};let cur=null;
+ for(const line of md.split('\n')){const h=line.match(/^##\s+(.+)/);if(h){cur=h[1].trim();if(cur!=='결정 대기')g.stages[cur]=[];continue}
+  const m=line.match(/^-\s+(.+)/);if(!m||!cur)continue;let t=m[1].trim(),stage=cur,pick='',at='',src='';
+  if(cur==='결정 대기'){const k=t.match(/^\[([^\]]+)\]\s*(.+)$/);if(k){stage=k[1];t=k[2]}const a=t.split(' → ');t=a[0];pick=a.slice(1).join(' → ')}
+  const mm=t.match(/\(([^()]*)\)\s*$/);if(mm){const ps=mm[1].split(', ');at=ps[0];src=ps.slice(1).join(', ');t=t.slice(0,mm.index).trim()}
+  const r={t,at,src,st:cur==='결정 대기'?'검토':'적용',note:pick?('고를 것: '+pick):''};
+  if(cur==='결정 대기'){r.stage=stage;g.pending.push(r)}else g.stages[cur].push(r)}
+ return g}
+async function loadGuides(){const md=await (await fetch('GUIDES.md',{cache:'no-store'})).text();G=parseGuides(md);try{GH=await (await fetch('api/guides-history',{cache:'no-store'})).json()}catch(e){GH=[]}}
+async function saveAllGuides(){if(PUBLIC){document.getElementById('gMsg').textContent='공개판은 읽기 전용이야. 고칠 건 채팅으로 말해주면 우땅이가 반영할게';return}const v=document.getElementById('gEdit').value;if(v===G.raw){document.getElementById('gMsg').textContent='바뀐 게 없어';return}
+ const r=await fetch('GUIDES.md',{method:'PUT',body:v,headers:{'Content-Type':'text/markdown; charset=utf-8'}});
+ if(!r.ok){document.getElementById('gMsg').textContent='저장 실패 ('+r.status+'). 8766 서버로 열었는지 확인';return}
+ await loadGuides();document.getElementById('gMsg').textContent='저장됨 · 이전 버전 백업 완료';render()}
+const LS=k=>JSON.parse(localStorage.getItem('yn3_'+k)||'null'),SS=(k,v)=>localStorage.setItem('yn3_'+k,JSON.stringify(v));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const posts=D.posts.map(p=>({...p,stats:p.stats||O.statsExtra[p.id]||null}));
+const done=posts.filter(p=>p.status==='업로드 완료').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+const ready=posts.filter(p=>p.status!=='업로드 완료');
+const WS=['소재','원고','사진','링크·DM','컨펌','업로드'],CS=[...WS,'계정·공통'];
+const dec=()=>LS('dec')||{};
+const confirms=()=>O.confirms.map(c=>{const d=dec()[c.id];return {...c,status:d?.status||'대기',d}});
+const pending=()=>confirms().filter(c=>c.status==='대기');
+const freshCands=()=>{const t=posts.map(p=>p.name.replace(/\s/g,''));return C.candidates.filter(c=>{const n=c.dish.replace(/\s|\(.*\)/g,'');return !t.some(x=>x.includes(n)||n.includes(x))})};
+function rules(st){return [...(G.stages[st]||[]),...G.pending.filter(r=>r.stage===st)]}
+function stageCount(){const m={};WS.forEach(s=>m[s]=0);m['소재']=freshCands().length;m['컨펌']=ready.length;O.wip.forEach(w=>m[w.stage]++);return m}
+const PUBLIC=/github\.io$/.test(location.hostname);
+const NAV=[['home','홈'],['idea','글감'],['confirm','컨펌함'],['cal','일정'],['posts','게시물'],['work','작업'],['guides','지침'],['perf','성과'],['test','테스트'],['hist','히스토리'],['set','설정']];
+const stTag=s=>({'대기':'org','결정됨':'grn','보류':''}[s]??'');
+const rTag=s=>({'적용':'grn','검토':'org','낡음':''}[s]??'');
+const route=()=>location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
+const cardImgs=id=>{const p=posts.find(x=>x.id===id);return (p?.cards||[]).map((k,i)=>({src:k.src,cap:`${p.name} ${i+1}장`}))};
+const imgsOf=c=>[...(c.images||[]),...(c.postIds||[]).flatMap(cardImgs)];
+
+function cRow(c){return `<a class="row" href="#/c/${c.id}"><span class="tag ${c.status==='대기'?'blue':''}">${c.stage}</span><div class="m"><div class="t">${esc(c.title)}</div><div class="s">${esc(c.post)} · ${c.since}${c.d?.ans?' · '+Object.values(c.d.ans).join(' / '):''}</div></div>${imgsOf(c)[0]?`<img class="thumb" src="${imgsOf(c)[0].src}">`:''}<span class="tag ${stTag(c.status)}">${c.status}</span><span class="chev">›</span></a>`}
+
+function vHome(){
+ const sc=stageCount(),lk=done.slice(0,4).reduce((a,p)=>a+(p.stats?.likes||0),0),bl=O.runs.filter(r=>r.st==='warn').length,pc=pending();
+ return `<div class="kpis">${[['총 게시물',done.length,`대기 ${ready.length} · 만드는 중 ${O.wip.length}`],['팔로워',O.account.followers,O.account.followersAt+' 기준'],['최근 4개 좋아요',lk,'댓글은 우리 첫 댓글뿐'],['차단 응답',bl+'회','12/19~12/23 · 모두 실제 게시',1]].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v" ${k[3]?'style="color:var(--red)"':''}>${k[1]}</div><div class="s">${k[2]}</div></div>`).join('')}</div>
+ <div class="grid"><div><div class="card"><h3>컨펌 필요 <span class="cnt org">${pc.length}</span><a href="#/confirm">전체 ›</a></h3>${pc.slice(0,5).map(cRow).join('')}</div></div>
+ <div><div class="card"><h3>다음 업로드<a href="#/cal">일정 ›</a></h3>${ready.map(p=>`<a class="row" href="#/work/컨펌"><img class="thumb" src="${p.cards?.[0]?.src}"><div class="m"><div class="t">${esc(p.name)}</div><div class="s">날짜 미정 · 카드·캡션 준비 · DM ${p.dm} 꺼짐</div></div><span class="chev">›</span></a>`).join('')}${O.wip.map(w=>`<a class="row" href="#/work/${w.stage}"><img class="thumb" src="${w.thumb}"><div class="m"><div class="t">${esc(w.name)}</div><div class="s">${w.stage} 단계 · ${esc(w.cat)}</div></div><span class="chev">›</span></a>`).join('')}</div>
+ <div class="card"><h3>단계별 진행<a href="#/work">작업 ›</a></h3><div class="pipe">${WS.map(s=>`<a href="#/work/${s}"><b>${sc[s]}</b><span>${s}</span></a>`).join('')}</div><div class="muted" style="margin-top:8px">소재 = 후보 ${C.candidates.length}개 중 이름 안 겹치는 것 [추정] · 업로드 = 올릴 차례인 것</div></div></div>
+ <div><div class="card"><h3>알림<a href="#/alerts">전체 ›</a></h3>${O.alerts.slice(0,4).map(aRow).join('')}</div></div></div>`}
+const lvC={red:'var(--red)',yellow:'var(--org)',gray:'var(--t4)'};
+const aRow=a=>`<div class="row"><span class="dot" style="background:${lvC[a.lv]}"></span><div class="m"><div class="t" style="font-weight:500">${esc(a.t)}</div></div><span class="muted">${a.d}</span></div>`;
+
+function vConfirm(){
+ const f=route()[1]||'전체',all=confirms(),cnt=s=>all.filter(c=>c.stage===s&&c.status==='대기').length;
+ const list=all.filter(c=>f==='전체'||c.stage===f).sort((a,b)=>(a.status==='대기'?0:1)-(b.status==='대기'?0:1));
+ return `<div class="seg"><a href="#/confirm" class="${f==='전체'?'on':''}">전체<span class="n">${pending().length}</span></a>${CS.map(s=>`<a href="#/confirm/${s}" class="${f===s?'on':''}">${s}<span class="n">${cnt(s)}</span></a>`).join('')}</div>
+ <div class="card">${list.length?list.map(cRow).join(''):'<div class="muted">이 단계에 컨펌할 게 없어</div>'}</div>
+ <div class="muted" style="margin-top:10px;padding-left:6px">결정은 지금 이 브라우저에만 저장돼. 결정 화면의 [우땅이한테 보낼 내용 복사]로 채팅에 붙여줘.</div>`}
+
+function vC(id){
+ const c=confirms().find(x=>x.id===id);if(!c)return '없는 항목';
+ const im=imgsOf(c),d=c.d||{},ans=d.ans||{};window._cur={c,ans:{...ans}};
+ return `<a class="back" href="#/confirm/${c.stage}">‹ 컨펌함 · ${c.stage}</a>
+ <div class="card"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag blue">${c.stage}</span><span class="tag">${esc(c.post)}</span><span class="tag ${stTag(c.status)}">${c.status}</span><span class="tag">요청 ${c.since}</span></div>
+ <div class="big">${esc(c.title)}</div><div class="note">${esc(c.context)}</div>
+ ${c.draft?`<div class="q">보낼 문구</div><div class="note">${esc(c.draft)}</div>`:''}</div>
+ ${im.length?`<div class="card"><h3>사진 <span class="muted">눌러서 크게 보기 · ${im.length}장</span></h3><div class="gallery">${im.map((x,i)=>`<figure onclick="lbOpen(${i})"><img src="${x.src}"><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div></div>`:''}
+ ${c.table?`<div class="card scroll"><table class="tbl"><tr>${c.table.head.map(h=>`<th>${h}</th>`).join('')}</tr>${c.table.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+ <div class="card"><h3>결정</h3>${c.questions.map((q,qi)=>`<div class="q">${esc(q.q)}</div><div class="opt">${q.options.map(o=>`<button class="${ans[qi]===o?'on':''}" onclick="pick(${qi},this)" data-o="${esc(o)}">${esc(o)}${q.rec===o?'<em>우땅이 추천</em>':''}</button>`).join('')}</div>`).join('')}
+ <div class="q">메모 (고칠 점)</div><textarea id="memo" rows="3" placeholder="예: 3장은 접시 말고 도마로">${esc(d.memo||'')}</textarea>
+ <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" style="flex:2;min-width:160px" onclick="saveDec('결정됨')">결정 저장</button><button class="btn" style="flex:1" onclick="saveDec('보류')">보류</button><a class="btn" style="flex:1;text-align:center" href="${c.go||'#/work'}">작업 단계로 ›</a></div>
+ <button class="btn sm" style="margin-top:10px" onclick="copyDec()">우땅이한테 보낼 내용 복사</button> <span class="muted" id="cpMsg"></span></div>`}
+function pick(qi,el){window._cur.ans[qi]=el.dataset.o;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el))}
+function saveDec(st){const {c,ans}=window._cur,m=dec();m[c.id]={status:st,ans,memo:document.getElementById('memo').value,at:new Date().toLocaleString('ko-KR')};SS('dec',m);render()}
+function copyDec(){const {c,ans}=window._cur;const t=`[컨펌 ${c.id}] ${c.post} · ${c.title}\n`+c.questions.map((q,i)=>`- ${q.q}: ${ans[i]||'(선택 안 함)'}`).join('\n')+(document.getElementById('memo').value?`\n- 메모: ${document.getElementById('memo').value}`:'');navigator.clipboard.writeText(t).then(()=>document.getElementById('cpMsg').textContent='복사됨')}
+let LBL=[],LBI=0;function lbOpen(i){LBL=imgsOf(window._cur.c);LBI=i;lbShow()}function lbShow(){document.getElementById('lbI').src=LBL[LBI].src;document.getElementById('lbC').textContent=`${LBI+1}/${LBL.length} · ${LBL[LBI].cap}`;document.getElementById('lb').classList.add('on')}
+function lbGo(d){LBI=(LBI+d+LBL.length)%LBL.length;lbShow()}function lbClose(){document.getElementById('lb').classList.remove('on')}
+addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)});
+
 function vCal(){
-  const ds=[];for(let i=0;i<28;i++){const x=new Date(Date.UTC(2026,11,15+i));ds.push(x.toISOString().slice(0,10))}
-  setTimeout(()=>{const t=document.querySelector('.hs th.today');const w=document.querySelector('.hs');if(t&&w)w.scrollLeft=Math.max(0,t.offsetLeft-92-160)},0);
-  const today=kst();
-  const un=D.posts.filter(p=>!sched(p).date);
-  const chip=p=>{const s=sched(p);const st=status(p);return `<a class="slot ${p.cat==='반찬'&&slotOf(s.time)!=='18'&&s.time?'mis':''}" href="#/post/${p.id}"><img src="${p.cards[0].src}"><span><b>${p.no}. ${esc(p.name)}</b><span class="chip ${stCls[st]||'s-pre'}">${st}</span>${s.time?`<span class="muted">${s.time}</span>`:''}</span></a>`};
-  let h=`<h2>일정</h2><p class="lead">게시물마다 날짜·시간은 <b>게시물</b> 탭에서 정해. 정한 건 여기 날짜별 칸에 바로 보여. 하루 5개(12/16~): 08시 아침, 12시·21시 디저트, 15시 간식, 18시 반찬. 12·18·21시는 레퍼런스 패턴, 08·15시는 우땅이 추정. 반찬이 18시 밖에 있으면 주황 테두리.</p>`;
-  h+=`<div class="box" style="margin-bottom:14px"><b>날짜 미정 ${un.length}개</b><div class="row" style="margin-top:8px">${un.map(chip).join('')||'<span class="empty">없음</span>'}</div></div>`;
-  const rows=[['08','08시 · 아침'],['12','12시 · 디저트'],['15','15시 · 간식'],['18','18시 · 반찬'],['21','21시 · 디저트'],['oth','시간 미정']];
-  h+=`<p class="muted">← 옆으로 넘기면 지난 업로드(12/15부터)도 보여. 오늘 칸이 주황색. 실제 올린 시각 기준이라 차돌·귤은 13:14로 12시 줄에 있어(10~13시 = 12시 줄).</p><div class="hs"><table><tr><th class="rh">시간대</th>${ds.map(d=>`<th class="${d===today?'today':''}">${dname(d)}${d===today?' · 오늘':''}</th>`).join('')}</tr>`;
-  rows.forEach(([k,l])=>{h+=`<tr><td class="rh">${l}</td>`+ds.map(d=>{const ps=D.posts.filter(p=>sched(p).date===d&&slotOf(sched(p).time)===k);return `<td class="${d===today?'today':(d<today?'past':'')}">${ps.map(chip).join('')||'<span class="empty">·</span>'}</td>`}).join('')+'</tr>'});
-  return h+'</table></div>'}
-function vPosts(){const order=['업로드 준비 끝','업로드 전','사진 컨펌','레시피 선정','예약 완료','업로드 완료'];
-  const ps=[...D.posts].sort((a,b)=>order.indexOf(status(a))-order.indexOf(status(b))||a.no-b.no);
-  return `<h2>게시물</h2><p class="lead">단계: ① 레시피 선정 → ② 사진 1·2·3·4 컨펌 → ③ 업로드 전(문구·레시피 컨펌) → ④ 업로드. 눌러서 컨펌하고 날짜·시간 정해줘.</p><div class="grid g4">`+
-  ps.map(p=>{const s=sched(p),st=status(p);return `<a class="box pcard" href="#/post/${p.id}"><img src="${p.cards[0].src}"><div><b>${p.no}. ${esc(p.name)}</b><span class="chip ${stCls[st]||'s-pre'}">${st}</span><span class="chip">${p.cat}</span><div class="muted">${s.date?dname(s.date)+' '+(s.time||'시간 미정'):'날짜 미정'}</div><div class="muted">${esc(p.title.join(' / '))}</div></div></a>`}).join('')+'</div>'}
-function vPost(id){const p=P(id);if(!p)return '없는 게시물';const c=S.checks[p.id]||{};const s=sched(p);const st=status(p);
-  const locked=p.status==='업로드 완료';
-  const ph=[1,2,3,4].every(n=>c['photo'+n]||locked||p.steps.photo);
-  const stepHtml=[['① 레시피 선정',true,'8개 메뉴 중 하나로 확정'],['② 사진 1~4 컨펌',p.steps.photo||[1,2,3,4].every(n=>c['photo'+n]),'12/15 최종 컨펌 기준'],['③ 업로드 전 컨펌',p.steps.pre||PRE.every((_,i)=>c['pre'+i]),'문구·레시피·DM'],['④ 업로드',p.steps.up,p.ig?'올라감':(p.status==='예약 완료'?'예약됨':'대기')]]
-    .map(([t,on,m])=>`<div class="step ${on?'on':''}"><b>${on?'✓ ':''}${t}</b><span class="muted">${m}</span></div>`).join('');
-  const times=['12:00','18:00','21:00'];
-  let h=`<p><a href="#/posts">← 게시물</a></p><h2>${p.no}. ${esc(p.name)} <span class="chip ${stCls[st]||'s-pre'}">${st}</span><span class="chip">${p.cat}</span></h2>
-  <p class="lead">썸네일 제목: <b>${esc(p.title[0])}</b> / <b style="color:#c98a00">${esc(p.title[1])}</b>${p.note?' · '+esc(p.note):''}</p><div class="steps">${stepHtml}</div>
-  <div class="box"><b>업로드 일정</b> ${locked?'<span class="muted">(이미 올라감)</span>':''}<div class="row" style="margin-top:8px">
-   <input type="date" style="width:170px" value="${s.date||''}" ${locked?'disabled':''} onchange="setSched('${p.id}','date',this.value)">
-   ${times.map(t=>`<button ${locked?'disabled':''} class="${s.time===t?'pri':''}" onclick="setSched('${p.id}','time','${t}')">${t}</button>`).join('')}
-   <input type="text" style="width:110px" placeholder="직접 (예 19:30)" value="${times.includes(s.time)?'':(s.time||'')}" ${locked?'disabled':''} onchange="setSched('${p.id}','time',this.value)">
-   ${S.sched[p.id]?`<span class="chip s-pre">이 브라우저에서 바꿈</span><button onclick="resetSched('${p.id}')">원래대로</button>`:''}</div>
-   ${p.cat==='반찬'&&s.time&&slotOf(s.time)!=='18'?'<p class="muted" style="color:#c0453a">반찬인데 18시 슬롯이 아니야 (레퍼런스는 18시 반찬)</p>':''}</div>
-  <h3>② 사진 1·2·3·4 컨펌</h3><div class="cards4">${p.cards.map((cd,i)=>`<figure><img src="${cd.src}" onclick="zoom('${cd.src}')"><div class="muted">${i+1}번 · ${esc(cd.file)}</div>
-   <label><input type="checkbox" ${c['photo'+(i+1)]||p.steps.photo?'checked':''} onchange="setChk('${p.id}','photo${i+1}',this.checked)"> 컨펌</label>
-   <textarea placeholder="${i+1}번 장 의견" onchange="setNote('${p.id}_c${i+1}',this.value)">${esc(S.notes[p.id+'_c'+(i+1)]||'')}</textarea></figure>`).join('')}</div>
-  <h3>③ 업로드 전 컨펌 (문구·레시피)</h3><div class="two"><div class="box"><div class="row"><b>캡션</b><span class="sp"></span>${p.caption?`<button onclick="copyText(P('${p.id}').caption)">복사</button>`:''}</div>
-   ${p.caption?`<pre class="cap">${esc(p.caption)}</pre>`:'<p class="muted">캡션 초안 아직 없음. 날짜 정하면 우땅이가 써서 올릴게.</p>'}
-   <p style="margin:10px 0 4px"><b>첫 댓글</b></p><pre class="cap">${esc(p.firstComment)}</pre>
-   <textarea style="margin-top:8px" placeholder="캡션 고칠 점" onchange="setNote('${p.id}_cap',this.value)">${esc(S.notes[p.id+'_cap']||'')}</textarea></div>
-   <div class="box"><dl class="kv"><dt>레시피 페이지</dt><dd><a href="${p.recipe}" target="_blank">${p.recipe.replace('https://','')}</a></dd>
-   <dt>핵심 재료</dt><dd>${esc(p.kick||'-')}</dd><dt>자동 DM</dt><dd>${p.dm?`<a target="_blank" href="https://moneying.biz/my/multilink/6185/dm/${p.dm}/edit">자동화 ${p.dm}</a>`:'게시물 올릴 때 연결'}</dd>
-   <dt>DM 1차</dt><dd class="muted">팔로우 안 한 사람: "레시피 보내드릴게요" + 팔로우 했어요 ✓ / 프로필 열기</dd><dt>DM 2차</dt><dd class="muted">"📌 ${esc(p.title.join(' '))} 레시피예요!" + 레시피 보기 버튼</dd></dl>
-   <div class="chk" style="margin-top:10px">${PRE.map((t,i)=>`<label><input type="checkbox" ${c['pre'+i]||p.steps.pre?'checked':''} onchange="setChk('${p.id}','pre${i}',this.checked)"> ${t}</label>`).join('')}</div></div></div>
-  <h3>④ 업로드</h3><div class="box">${p.ig?`<a href="${p.ig}" target="_blank">${p.ig}</a> · ${s.date?dname(s.date):''} ${s.time||''}`:(p.status==='예약 완료'?`${dname(s.date)} ${s.time} 예약됨 (우땅이 루틴)`:'아직 안 올림. 위 ②③ 컨펌 + 날짜 정하면 "바꾼 내용 복사"로 우땅이한테 보내줘.')}
-   <textarea style="margin-top:8px" placeholder="이 게시물 전체 의견" onchange="setNote('${p.id}',this.value)">${esc(S.notes[p.id]||'')}</textarea></div>`;
-  return h}
-function setSched(id,k,v){const p=P(id);S.sched[id]=S.sched[id]||{date:p.date,time:p.time};S.sched[id][k]=v;save();route();toast('일정 저장 (이 브라우저)')}
-function resetSched(id){delete S.sched[id];save();route()}
-function setChk(id,k,v){S.checks[id]=S.checks[id]||{};S.checks[id][k]=v;save();toast('저장됨')}
-function setNote(k,v){S.notes[k]=v;save();toast('저장됨')}
-function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('복사됨'))}
-/* candidates */
-let fAngle='전체';
-const HST=['대기','실험 중','성공','실패','보류'];
-function hl(s){return esc(s).replace(/\[(.+?)\]/g,'<span class="hl">$1</span>')}
-function vSelect(){const C=window.CANDIDATES;
-  if(C&&C.hypotheses)return vSelect2(C);
-  let h=`<h2>레시피 선정</h2><p class="lead">레퍼런스랑 비슷한 계정 + 호빵 저장함에서 최근에 터진 레시피. 우땅이가 <b>왜 터졌는지</b> 분석하고 <b>우리 버전(후킹·이미지 포인트·레시피)</b>을 붙였어. 선정/보류/패스 누르고 의견 남기면 인사이트로 쌓을게.</p>`;
-  if(!C)return h+`<div class="box">우땅이가 지금 모으는 중이야. 끝나면 여기 채워질 거야.</div>`;
-  const cs=C.candidates||[];const angles=['전체',...new Set(cs.flatMap(c=>c.angles||[]))];
-  h+=`<div class="box" style="margin-bottom:12px"><b>참고 계정 ${(C.accounts||[]).length}개</b><div style="margin-top:6px">${(C.accounts||[]).map(a=>`<span class="chip"><a href="https://www.instagram.com/${a.handle}/" target="_blank">@${esc(a.handle)}</a> ${a.followers?(' · '+a.followers):''}</span>`).join('')}</div></div>`;
-  h+=`<div class="row" style="margin-bottom:12px">${angles.map(a=>`<button class="${fAngle===a?'pri':''}" onclick="fAngle='${a}';route()">${esc(a)}</button>`).join('')}</div>`;
-  const list=cs.filter(c=>fAngle==='전체'||(c.angles||[]).includes(fAngle));
-  h+=`<div class="grid">`+list.map(c=>{const pk=S.picks[c.id]||'';const o=c.our_version||{};return `<div class="box cand">
-   <div>${c.thumb?`<img src="${c.thumb}" onclick="zoom('${c.thumb}')">`:''}</div><div>
-   <div class="row"><b style="font-size:15px">${esc(c.dish||c.card1_title||'')}</b>${c.source!=='ref'?'<span class="chip s-photo">호빵 저장</span>':''}${c.overlap?`<span class="chip s-pre">${esc(c.overlap)}</span>`:''}<span class="sp"></span>
-   <span class="pick">${['선정','보류','패스'].map(x=>`<button class="${pk===x?'on':''}" onclick="pick('${c.id}','${x}')">${x}</button>`).join(' ')}</span></div>
-   <div class="muted"><a href="${c.url}" target="_blank">@${esc(c.account)}</a> · ${esc(c.posted_at||'')} · 좋아요 <span class="num">${c.likes??'?'}</span> · 댓글 <span class="num">${c.comments??'?'}</span>${c.ratio?` · 계정 평균의 <span class="num">${c.ratio}배</span>`:''} · ${esc(c.confidence||'')}</div>
-   <div>${c.card1_title?`<span class="chip">제목: ${esc(c.card1_title)}</span>`:''}${(c.angles||[]).map(a=>`<span class="chip s-sched">${esc(a)}</span>`).join('')}${(c.search_keywords_checked||[]).map(a=>`<span class="chip">검색: ${esc(a)}</span>`).join('')}</div>
-   <div class="why"><b>왜 터졌나</b><br>${esc(c.why_hit||'')}</div>
-   <div class="ours"><b>우리 버전</b><br>후킹 제목: <b>${esc(o.hook_title_2lines||'')}</b><br>이미지 포인트: ${esc(o.image_points||'')}<br>레시피: ${esc(o.recipe_twist||'')}</div>
-   <textarea style="margin-top:8px" placeholder="도땅이 의견 (동의/반박/다른 각도)" onchange="setCand('${c.id}',this.value)">${esc(S.candNotes[c.id]||'')}</textarea></div></div>`}).join('')+'</div>';
-  return h}
-function vSelect2(C){const cs=C.candidates;const H=C.hypotheses;
-  let h=`<h2>레시피 선정 = 가설 실험</h2><p class="lead">터진 글에서 "왜 터졌나"를 뽑아 <b>가설</b>로 만들고, 우리 게시물로 하나씩 시험해. 가설마다 성공·실패 기준을 먼저 정해두고 48시간 숫자로 판정할게. 상태랑 의견 바꾸면 "바꾼 내용 복사"로 보내줘.</p>`;
-  h+=`<div class="box" style="margin-bottom:14px"><b>참고 계정 ${C.accounts.length}개</b><div style="margin-top:6px">${C.accounts.map(a=>`<span class="chip" title="${esc(a.why_similar||'')}"><a href="https://www.instagram.com/${a.handle}/" target="_blank">@${esc(a.handle)}</a>${a.followers?' · '+a.followers:''}</span>`).join('')}</div><ul class="muted" style="margin:8px 0 0;padding-left:18px">${(C.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;
-  h+=`<h3>가설 ${H.length}개</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(360px,1fr))">`+H.map(x=>{const st=S.picks['hyp_'+x.id]||'대기';const n=cs.filter(c=>(c.hyp||[]).includes(x.id)).length;return `<div class="box hyp"><div class="row"><h4>${x.id}. ${esc(x.name)}</h4><span class="sp"></span><span class="chip">근거 ${esc(x.strength)}</span></div>
-   <p style="margin:4px 0 8px">${esc(x.claim)}</p>
-   <dl class="kv"><dt>근거</dt><dd>${x.evidence.map(e=>`<a href="https://www.instagram.com/p/${e[0]}/" target="_blank">${esc(e[1])}</a> <span class="num">${esc(e[2])}</span>`).join('<br>')}</dd>
-   <dt>실험</dt><dd>${esc(x.test)}</dd><dt>지표</dt><dd>${esc(x.metric)}</dd><dt>성공 기준</dt><dd><b>${esc(x.success)}</b></dd>
-   <dt>결과</dt><dd class="muted">아직 안 함</dd></dl>
-   <div class="row pick" style="margin-top:8px">${HST.map(s=>`<button class="${st===s?'on':''}" onclick="setHyp('${x.id}','${s}')">${s}</button>`).join('')}<span class="sp"></span><button onclick="showCands('${x.id}')">후보 ${n}개 보기 ↓</button></div>
-   <textarea style="margin-top:8px" placeholder="이 가설 의견 (동의/반박/다른 각도)" onchange="setNote('hyp_${x.id}',this.value)">${esc(S.notes['hyp_'+x.id]||'')}</textarea></div>`}).join('')+'</div>';
-  const fl=['전체','우리 버전 있는 것',...H.map(x=>x.id)];
-  h+=`<h3 id="cands" style="scroll-margin-top:70px">후보 ${fAngle==='전체'?cs.length+'개':list0(cs,fAngle).length+'개 / 전체 '+cs.length+'개'}</h3><div class="row" style="margin-bottom:12px">${fl.map(a=>`<button class="${fAngle===a?'pri':''}" onclick="showCands('${a}')">${a.startsWith('H')?a+' '+esc(H.find(x=>x.id===a).name):a}</button>`).join('')}</div>`;
-  const list=cs.filter(c=>fAngle==='전체'||(fAngle==='우리 버전 있는 것'?c.ours:(c.hyp||[]).includes(fAngle)));
-  h+=`<div class="grid">`+list.map(c=>{const pk=S.picks[c.id]||'';const o=c.ours;return `<div class="box cand"><div>${c.thumb?`<img src="${c.thumb}" onclick="zoom('${c.thumb}')">`:''}${c.format?`<div class="muted">${esc(c.format)}</div>`:''}</div><div>
-   <div class="row"><b style="font-size:15px">${esc(c.dish||'')}</b><span class="chip ${c.source==='ref'?'':'s-photo'}">${esc(c.source_label||'')}</span>${(c.hyp||[]).map(x=>`<span class="chip s-sched">${x} ${esc(H.find(y=>y.id===x).name)}</span>`).join('')}${c.overlap?`<span class="chip s-pre">${esc(c.overlap)}</span>`:''}${c.note?`<span class="chip s-pre">${esc(c.note)}</span>`:''}<span class="sp"></span>
-   <span class="pick">${['선정','보류','패스'].map(x=>`<button class="${pk===x?'on':''}" onclick="pick('${c.id}','${x}')">${x}</button>`).join(' ')}</span></div>
-   <div class="muted"><a href="${c.url}" target="_blank">@${esc(c.account)}</a> · ${esc(c.posted_at||'')} · 좋아요 <span class="num">${(c.likes??'?').toLocaleString()}</span> · 댓글 <span class="num">${(c.comments??'?').toLocaleString()}</span>${c.ratio?` · 계정 평소의 <span class="num">${c.ratio}배</span>`:''}${c.likes?` · 댓글÷좋아요 <span class="num">${(c.comments/c.likes).toFixed(1)}</span>`:''}</div>
-   <div class="why"><b>왜 터졌나</b> <span class="muted">[추정]</span><br>${esc(c.why_hit||'')}</div>
-   ${o?`<div class="ours"><b>터진 이유 → 우리 양식 어디에 쓰나</b><table class="map">${o.map.map(m=>`<tr><td>${esc(m[0])}</td><td>→ <b>${esc(m[1])}</b></td></tr>`).join('')}</table>
-   <div class="mock"><div><b>1번 썸네일 제목</b><span class="t1">${esc(o.title[0])}</span><br><span class="t2">${esc(o.title[1])}</span><div class="muted" style="margin-top:4px">${esc(o.image)}</div></div>
-   <div><b>2번 카드 글씨</b>${o.card2.map(hl).join('<br>')}</div><div><b>4번 카드 글씨</b>${esc(o.card4)}<br><span class="hl">${esc(S.picks['kw_'+c.id]?"'"+o.keyword+"' 남겨주시면 레시피 보내드릴게요":CTA4)}</span><div style="margin-top:4px"><label class="muted"><input type="checkbox" ${S.picks['kw_'+c.id]?'checked':''} onchange="S.picks['kw_${c.id}']=this.checked;save();route._keep=true;route()"> H5 키워드형으로 ('${esc(o.keyword)}')</label></div></div>
-   <div><b>캡션 앞부분</b><span style="white-space:pre-wrap">${esc(o.caption)}</span></div></div><div class="muted" style="margin-top:6px">레시피: ${esc(o.recipe)}</div></div>`:`<div class="muted">우리 버전 아직 안 씀${c.our_version&&c.our_version.hook_title_2lines?' · 제목 아이디어: '+esc(c.our_version.hook_title_2lines):''}</div>`}
-   <textarea style="margin-top:8px" placeholder="도땅이 의견 (동의/반박/다른 각도)" onchange="setCand('${c.id}',this.value)">${esc(S.candNotes[c.id]||'')}</textarea></div></div>`}).join('')+'</div>';
-  return h}
-const CTA4='레시피는 ♥ 남겨주시면 보내드릴게요';
-function list0(cs,f){return cs.filter(c=>f==='전체'||(f==='우리 버전 있는 것'?c.ours:(c.hyp||[]).includes(f)))}
-function showCands(f){fAngle=f;route._keep=true;route();const e=document.getElementById('cands');if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-12)}
-function setHyp(id,v){S.picks['hyp_'+id]=v;save();route._keep=true;route();toast('저장됨')}
-function pick(id,v){S.picks[id]=S.picks[id]===v?'':v;save();route._keep=true;route()}
-function setCand(id,v){S.candNotes[id]=v;save();toast('저장됨')}
-/* insights */
-function vIns(){const all=[...D.insights.map(x=>({...x,src:'d'})),...S.myIns.map(x=>({...x,src:'m'}))].sort((a,b)=>b.d.localeCompare(a.d));
-  return `<h2>인사이트</h2><p class="lead">우땅이 분석(주황)이랑 도땅이 판단(파랑)을 쌓는 곳. 여기 적은 건 "바꾼 내용 복사"로 보내주면 우땅이가 다음 분석·사진 생성에 반영할게.</p>
-  <div class="box" style="margin-bottom:12px"><b>새 인사이트 적기</b><div class="row" style="margin-top:8px"><input id="insTag" type="text" style="width:120px" placeholder="태그 (사진/리서치…)"><input id="insT" type="text" style="flex:1" placeholder="예: 연예인 이름 들어간 레시피는 저장이 많다"><button class="pri" onclick="addIns()">추가</button></div></div>`+
-  all.map((x,i)=>`<div class="ins ${x.who==='우땅이'?'me':'you'}"><span class="chip">${x.d}</span><span class="chip">${esc(x.who)}</span>${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}${x.c?`<span class="muted">${esc(x.c)}</span>`:''}<div>${esc(x.t)}</div>${x.src==='m'?`<button style="margin-top:4px" onclick="delIns('${x.id}')">지우기</button>`:''}</div>`).join('')}
-function addIns(){const t=$('#insT').value.trim();if(!t)return;S.myIns.push({id:Date.now()+'',d:kst(),who:'도땅이',tag:$('#insTag').value.trim(),t,c:'이 브라우저에서 추가'});save();route()}
-function delIns(id){S.myIns=S.myIns.filter(x=>x.id!==id);save();route()}
-function vLog(){const ps=D.posts.filter(p=>p.ig||p.status==='예약 완료');const n=v=>v==null?'<span class="muted">연결 전</span>':`<span class="num">${v.toLocaleString()}</span>`;
-  return `<h2>업로드 기록</h2><p class="lead">${esc(D.statsNote||'')}</p><div class="box rb" style="overflow-x:auto"><table><tr><th>#</th><th>메뉴</th><th>올린 시각</th><th>가설</th><th>조회수</th><th>좋아요</th><th>댓글</th><th>댓글÷좋아요</th><th>게시물</th><th>레시피</th><th>자동 DM</th><th>메모</th></tr>`+
-  ps.map(p=>{const s=sched(p),st=p.stats||{};return `<tr><td>${p.no}</td><td><a href="#/post/${p.id}">${esc(p.name)}</a></td><td>${s.date?dname(s.date):''} ${s.time||''}</td><td>${esc(p.hyp||'')}</td><td>${n(st.views)}</td><td>${n(st.likes)}</td><td>${n(st.comments)}</td><td>${st.likes?(st.comments/st.likes).toFixed(1):'-'}</td><td>${p.ig?`<a href="${p.ig}" target="_blank">열기</a>`:'예약됨'}</td><td><a href="${p.recipe}" target="_blank">${p.recipe.split('/').pop()}</a></td><td>${p.dm||''}</td><td class="muted">${esc(p.note||'')}</td></tr>`}).join('')+`</table><p class="muted">숫자 기준 시각: ${esc((ps.find(p=>p.stats)||{}).stats?.at||'')}</p></div>`}
-function copyChanges(){const L=[];L.push('[야미노트 대시보드 변경 내용]');
-  for(const [id,s] of Object.entries(S.sched)){const p=P(id);if(p)L.push(`일정: ${p.no}. ${p.name} → ${s.date||'날짜 미정'} ${s.time||''}`)}
-  for(const [id,c] of Object.entries(S.checks)){const p=P(id);if(!p)continue;const ph=[1,2,3,4].filter(n=>c['photo'+n]);const pr=PRE.filter((_,i)=>c['pre'+i]);if(ph.length)L.push(`사진 컨펌: ${p.name} ${ph.join('·')}번`);if(pr.length)L.push(`업로드 전 체크: ${p.name} ${pr.length}/${PRE.length}`)}
-  for(const [k,v] of Object.entries(S.notes)){if(!v)continue;if(k.startsWith('hyp_')){L.push(`가설 ${k.slice(4)} 의견: ${v}`);continue}const [id,part]=k.split('_');const p=P(id);L.push(`의견 (${p?p.name:id}${part?' '+part.replace('c','')+(part==='cap'?'':'번 장'):''}): ${v}`)}
-  const C=window.CANDIDATES;for(const [id,v] of Object.entries(S.picks)){if(!v)continue;if(id.startsWith('hyp_')){L.push(`가설 ${id.slice(4)} 상태: ${v}`);continue}if(id.startsWith('kw_')){L.push(`키워드형 CTA 선택: ${id.slice(3)}`);continue}const c=C&&C.candidates.find(x=>x.id===id);L.push(`레시피 ${v}: ${c?(c.dish||c.card1_title)+' ('+c.url+')':id}`)}
-  for(const [id,v] of Object.entries(S.candNotes)){if(!v)continue;const c=C&&C.candidates.find(x=>x.id===id);L.push(`후보 의견 (${c?c.dish||c.card1_title:id}): ${v}`)}
-  S.myIns.forEach(x=>L.push(`인사이트 (${x.tag||'기타'}): ${x.t}`));
-  if(L.length===1)L.push('(바꾼 거 없음)');copyText(L.join('\n'))}
-function vRules(){return document.getElementById('tpl-rules').innerHTML}
-function vOps(){return document.getElementById('tpl-ops').innerHTML}
-route();
-</script>
-<template id="tpl-rules"><div class="rb"><h2>사진 생성 룰북</h2><p class="lead">레퍼런스 @sweet._.record 캐러셀 36개(4장 전부) 분석 + 도땅이 지적 모음. 우땅이가 사진 만들기 전에 매번 이 순서로 확인해.</p>
-<div class="box"><h4>카드 4장 역할</h4><table><tr><th>장</th><th>역할</th><th>디저트</th><th>반찬</th></tr>
-<tr><td>1번</td><td>완성 + 제목 2줄 (썸네일)</td><td>둥근 스텐 볼 + 구겨진 종이호일, 음식 85~90%, 단면·한입 자국은 위·가운데 (아래 30%는 제목 자리)</td><td>스텐 볼만, 소복하게</td></tr>
-<tr><td>2번</td><td>들어 올린 클로즈업 (글씨 상자 아래)</td><td>한 조각을 화면 60%로 들어 올림. 손으로 먹는 메뉴만 손(엄지+손가락 1~2개), 케이크는 포크</td><td>젓가락이 오른쪽 위에서 대각선으로, 손 안 보임</td></tr>
-<tr><td>3번</td><td>과정 6컷 2×3 (글씨 상자는 3·4칸과 5·6칸 경계)</td><td colspan="2">위에서 바로, 그릇 하나가 칸을 꽉. 한 줄 = 같은 그릇 전/후. 마지막 칸은 완성품</td></tr>
-<tr><td>4번</td><td>단면·먹는 컷 + "레시피는 ♥ 남겨주시면 보내드릴게요"</td><td>한입 베어 문 조각 (손 또는 포크)</td><td>젓가락, 2번과 다른 한 입·다른 방향</td></tr></table>
-<h4>썸네일 제목</h4><ul><li>공식: [도구·시간·식감 한 줄] + [요리 이름]. 윗줄 7~10자, 아랫줄 5~8자, 문장부호 없음</li><li>예: 전자레인지 2분 / 저칼로리 초코샌드, 튀긴것 같이 바삭한 / 배추전 레시피</li><li>글씨: 프리텐다드 Bold 124px(1080폭), 가운데 정렬, 윗줄 흰색, 아랫줄 노랑(253,204,74), 테두리 없이 옅은 그림자. [광고]는 왼쪽 위(22,18), @yammy._.note 위 가운데</li><li>윗줄·아랫줄 같은 크기 유지 (12/16 85% 축소 시험 → 도땅이 "글씨체 다 유지"로 원래대로)</li><li>"밥도둑"은 밥이랑 먹는 반찬에만 (두부강정 X, 12/15)</li></ul>
-<h4>2~4번 장 글씨 상자</h4><ul><li>온글잎 콘콘체 51px, 줄간격 72, 둥근 흰 상자(모서리 14), 가운데 강조 줄에 핑크 형광펜, 2~3줄 가벼운 반말</li></ul>
-<h4>색·질감 (도땅이 지적 모음)</h4><ul>
-<li><b>맛있어 보이는 게 1순위.</b> 채도 낮추고 그늘 넣으면 "맛없어 보인다" (12/14). 디저트 썸네일을 무광·차분하게 새로 뽑은 것도 맛없어 보여서 v6 유지 (12/16)</li>
-<li>반찬(양배추 계란전)은 새로 생성 + 가벼운 후처리가 통했음: 밝기 120~130, 흰 부분 크림색, 채도 S90 ≤ 96~98, 선명도 15~20, 노이즈 추가 금지 (12/15)</li>
-<li>고쳐 쓰기를 여러 번 누적하면 플라스틱 질감이 됨 → 고칠 게 많으면 새로 생성</li>
-<li>기름 윤기 과하면 모형처럼 보임. 조청 반사광은 시도했다가 포기 (12/15)</li>
-<li>아몬드 슬라이스는 너무 얇은 조각(종잇장)도, 통으로 두꺼운 반쪽도 이상함 → 시판 슬라이스 그대로 (12/16)</li>
-<li>깨는 1·2·4번에 흩뿌리고 3번(과정)엔 안 뿌림 (양배추)</li></ul>
-<h4>손·소품·크기</h4><ul><li>손은 진짜 손으로 먹는 메뉴만(호떡, 찹쌀떡, 쿠키, 브라우니, 빵). 케이크·치즈케이크는 포크, 반찬은 젓가락 (12/14)</li>
-<li>도구는 꼭 필요한 칸에만. 칼·여분 그릇·행주 금지. 공중에 뜬 젓가락·포크 금지(그릇에 걸치거나 손에)</li>
-<li>도구 크기는 실제 cm로: 실리콘 주걱 27, 디저트 포크 15, 밥숟가락 19, 젓가락 22, 볼 22, 접시 20, 밥그릇 11. 손잡이는 화면 밖으로</li>
-<li>같은 도구는 칸이 바뀌어도 같은 크기. 같은 위치·각도로 복붙 금지</li>
-<li>재료는 그릇 대비 실제 크기. 손으로 썬 재료는 크기·모양 제각각</li></ul>
-<h4>과정 6컷</h4><ul><li>맞출 것: 그릇·카메라·도구 크기·재료 개수·모양 / 바뀔 것: 재료 배치(볶으면 움직임)</li><li>색은 조리 흐름대로 이어짐. 앞 단계 칸에 아직 안 만든 완성품 금지</li><li>재료 모양 유지(감자채가 국수처럼 변하면 안 됨)</li><li>4번 장 만들 때 2번 장을 참고로 넣으면 같은 한 입이 복사됨 → 1번 장만 참고로</li></ul>
-<h4>보여주기 전 체크리스트</h4><ul><li>손이 가이드대로인가 · 손가락 어색하지 않나</li><li>도구 크기 일정 · 색 흐름 · 떠 있는 도구 없음</li><li>재료 도장 찍은 듯 똑같지 않나 · 칸마다 개수·순서 맞나</li><li>칼·여분 소품 없음 · 1번 음식과 2·3·4번 음식이 같은 음식으로 보이나</li></ul>
-<h4>일하는 방식</h4><ul><li>뚜렷한 어색함(색 튐, 크기 불일치, 떠 있는 도구)은 묻지 말고 고쳐서 보여준다. 취향 갈리는 것만 묻기</li><li>여러 개 만들 땐 1개 먼저 보여주고 컨펌 후 나머지. 수정본은 새 파일명(v번호)</li></ul></div></div></template>
-<template id="tpl-ops"><div class="rb"><h2>운영 규칙</h2><div class="box">
-<h4>업로드</h4><ul><li>하루 3개: 12:00 디저트 / 18:00 반찬·다이어트 한 끼 / 21:00 디저트. 급상승 아이템은 저녁 슬롯을 미뤄서라도 먼저</li><li>인스타 웹엔 예약 기능이 없어서 우땅이가 시간 맞춰 직접 올림 (ig-yammy 서브프로필, 개인 계정 hopppangg는 절대 안 씀)</li><li>4장 4:5, AI 레이블 OFF, 위치·공동작업자·해시태그 없음</li><li>첫 댓글: "레시피 필요하신분은 ❤️ 남겨주세용"</li></ul>
-<h4>캡션</h4><ul><li>첫 줄 "레시피 필요하신분은 ❤️ 남겨주세용" → 빈 줄 → 2줄 소개 → ⠀ → 2줄 맛 설명 → ⠀ → 2줄 추천</li><li>체험 문장("만들어 먹는 중", "엄마가 알려준") 금지, 해시태그 금지, 파트너스 문구는 캡션에 안 넣음(카드 [광고] + 레시피 페이지)</li></ul>
-<h4>레시피 페이지 (머닝)</h4><ul><li>moneying.biz/link/yammy_note, 레시피 번호 = 게시물 번호. 재료마다 쿠팡 파트너스 링크, 핵심 재료(비밀 재료) 1개 맨 위</li><li>선택 재료는 "(선택 토핑)" 표시. 단계·꿀팁 꾸미기 ON</li><li>레시피 원문 문장은 그대로 쓰지 않고 양·순서만 참고해서 새로 씀</li></ul>
-<h4>자동 DM (머닝)</h4><ul><li>모든 댓글 → 1차·2차 구분(팔로우 확인). 댓글 자동 답글 ON</li><li>1차: "레시피 보내드릴게요" + 팔로우 했어요 ✓ / 프로필 열기. 미확인 안내: "아직 팔로우가 확인되지 않았어요 🥲 야미노트를 팔로우하신 뒤, 위 메시지의 '팔로우 했어요 ✓'를 다시 눌러주세요!"</li><li>2차: "📌 [제목] 레시피예요!" + "재료랑 만드는 법은 아래 버튼에 정리해뒀어요 :)" + 레시피 보기 버튼 + 썸네일</li><li>게시물 올리기 직전에 "다음 게시물"로 켜두거나, 올린 뒤 "특정 게시물"로 연결</li><li>머닝 PRO 무료체험 12/20 10:00 종료 → 구독 여부 결정 필요</li></ul>
-<h4>도땅이 할 일</h4><ul><li>폰 앱에서 프로필 링크 칸에 moneying.biz/link/yammy_note 넣기 (웹에선 불가)</li><li>다른 계정으로 하트 댓글 달아서 DM 테스트</li></ul></div></div></template>
-</body></html>
+ const base=new Date('2026-12-14T00:00:00');const days=[...Array(28)].map((_,i)=>{const d=new Date(base);d.setDate(base.getDate()+i);return d});
+ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const by={};done.forEach(p=>(by[p.date]=by[p.date]||[]).push(p));Object.values(by).forEach(a=>a.sort((x,y)=>x.time.localeCompare(y.time)));
+ return `<div class="card"><h3>날짜 미정</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${ready.map(p=>`<span class="chip plan">${esc(p.name)}</span>`).join('')}${O.wip.map(w=>`<span class="chip wip">${esc(w.name)} · ${w.stage}</span>`).join('')}</div><div class="muted" style="margin-top:6px">슬롯 12·18·21시 · 하루 게시 수는 컨펌 c6 결정 대기</div></div>
+ ${[0,7,14,21].map(o=>`<div class="card scroll"><div class="week">${days.slice(o,o+7).map(d=>`<div class="day ${key(d)==='2026-12-27'?'today':''}"><div class="d">${d.getMonth()+1}/${d.getDate()} ${'일월화수목금토'[d.getDay()]}</div>${(by[key(d)]||[]).map(p=>`<a class="chip done" href="${p.ig||'#'}" target="_blank"><b>${p.time}</b> ${esc(p.name)}</a>`).join('')}</div>`).join('')}</div></div>`).join('')}`}
+
+function vWork(){
+ const cur=route()[1]||'사진',sc=stageCount(),rs=rules(cur),cnt={};rs.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);
+ const cf=confirms().filter(c=>c.stage===cur&&c.status==='대기');let items='';
+ if(cur==='소재')items=ideaList('new',8)+`<a class="btn pri sm" style="display:inline-block;margin-top:10px" href="#/idea">글감 전체 보고 고르기 ›</a>`;
+ else if(false)items=freshCands().slice(0,30).map(c=>`<div class="row"><div class="m"><div class="t">${esc(c.dish)}</div><div class="s">${esc(c.account||'')} · ${esc((c.hyp||[]).join(', '))}</div></div>${c.url?`<a class="tag" href="${c.url}" target="_blank">출처</a>`:''}</div>`).join('');
+ else if(cur==='업로드')items=done.slice(0,8).map(p=>`<a class="row" href="${p.ig||'#'}" target="_blank"><img class="thumb" src="${p.cards?.[0]?.src||''}"><div class="m"><div class="t">${esc(p.name)}</div><div class="s">${p.date} ${p.time} · DM ${p.dm||'-'}</div></div><span class="chev">›</span></a>`).join('');
+ else if(cur==='컨펌')items=ready.map(p=>`<div class="row" style="align-items:flex-start"><div class="m"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.hyp||'')} · DM ${p.dm} 꺼짐</div><div class="gallery" style="margin-top:8px">${(p.cards||[]).map((k,i)=>`<figure onclick="window._cur={c:{images:${esc(JSON.stringify(cardImgs(p.id)))}}};lbOpen(${i})"><img src="${k.src}"></figure>`).join('')}</div></div></div>`).join('');
+ else items=O.wip.filter(w=>w.stage===cur).map(w=>`<div class="row"><img class="thumb" src="${w.thumb}"><div class="m"><div class="t">${esc(w.name)} <span class="tag blue">${w.cat}</span></div><div class="s">${esc(w.note)}</div></div></div>`).join('');
+ return `<div class="seg">${WS.map((s,i)=>`<a href="#/work/${s}" class="${s===cur?'on':''}">${i+1} ${s==='소재'?'글감 찾기':s}<span class="n">${sc[s]}</span></a>`).join('')}</div>
+ <div class="grid"><div>${cf.length?`<div class="card"><h3>이 단계 컨펌 <span class="cnt org">${cf.length}</span></h3>${cf.map(cRow).join('')}</div>`:''}
+ <div class="card"><h3>${cur} 단계에 걸린 것</h3>${items||'<div class="muted">지금 걸린 게 없어</div>'}</div></div>
+ <div><div class="card"><h3>${cur} 지침 <span class="muted">${rs.length}개</span></h3><div class="sum">${['적용','검토'].map(s=>cnt[s]?`<span class="tag ${rTag(s)}">${s==='검토'?'결정 대기':s} ${cnt[s]}</span>`:'').join('')}</div>
+ ${['적용','검토'].map(s=>rs.filter(r=>r.st===s).map(r=>`<div class="rule"><span class="tag ${rTag(s)}" style="height:fit-content">${s==='검토'?'결정 대기':s}</span><div class="m"><div class="t">${esc(r.t)}</div><div class="s">${esc(r.at)}${r.src?' · '+esc(r.src):''}${r.note?' · '+esc(r.note):''}</div></div></div>`).join('')).join('')}
+ <a class="btn pri sm" style="display:inline-block;margin-top:10px" href="#/guides">지침 전체 편집 (한 파일)</a></div></div></div>`}
+function vGuides(){const n=Object.values(G.stages).reduce((a,b)=>a+b.length,0);
+ return `<div class="card"><h3>지침 전체 편집 <span class="muted">GUIDES.md · 규칙 ${n}개 · 결정 대기 ${G.pending.length}개</span></h3>
+ <div class="muted" style="margin-bottom:10px">이 파일 하나가 원본이야. '## 단계' 아래 '- 규칙' 한 줄씩. 다 고치고 저장 한 번 누르면 돼. 저장할 때마다 이전 버전이 자동 백업돼.</div>
+ <textarea id="gEdit" rows="34" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">${esc(G.raw)}</textarea>
+ <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button class="btn pri" onclick="saveAllGuides()">저장</button><button class="btn" onclick="render()">되돌리기(저장 전)</button><span class="muted" id="gMsg"></span></div></div>
+ <div class="card"><h3>저장 기록 <span class="muted">${GH.length}개</span></h3>${GH.length?GH.map(h=>`<a class="row" href="${h.file}" target="_blank"><div class="m"><div class="t" style="font-weight:500">${h.at.slice(0,4)}-${h.at.slice(4,6)}-${h.at.slice(6,8)} ${h.at.slice(9,11)}:${h.at.slice(11,13)} 이전 버전</div></div><span class="chev">›</span></a>`).join(''):'<div class="muted">아직 저장한 적 없어</div>'}</div>`}
+
+function vPerf(){const v=LS('views')||{};
+ return `<div class="card" style="background:var(--orgL);color:var(--org);font-weight:600;font-size:14px">조회수·도달은 인사이트 권한이 막혀서 API로 못 읽어. 폰 인사이트 화면 숫자를 칸에 넣어줘.</div>
+ <div class="grid"><div><div class="card"><h3>성과 지침</h3>${rules('성과').map(r=>`<div class="rule"><span class="tag grn" style="height:fit-content">적용</span><div class="m"><div class="t">${esc(r.t)}</div></div></div>`).join('')}</div></div></div>
+ <div class="card scroll"><table class="tbl"><tr><th>#</th><th>메뉴</th><th>올린 시각</th><th>가설</th><th>좋아요</th><th>댓글</th><th>조회수</th><th>읽은 날</th></tr>${done.map(p=>`<tr><td>${p.no}</td><td><a href="${p.ig||'#'}" target="_blank" style="font-weight:600">${esc(p.name)}</a></td><td class="muted">${p.date.slice(5)} ${p.time}</td><td class="muted">${esc(p.hyp||'')}</td><td>${p.stats?p.stats.likes:'-'}</td><td>${p.stats?p.stats.comments:'-'}</td><td><input class="in" placeholder="입력" value="${esc(v[p.id]||'')}" onchange="const m=LS('views')||{};m['${p.id}']=this.value;SS('views',m)"></td><td class="muted">${p.stats?.at||''}</td></tr>`).join('')}</table></div>`}
+
+function vTest(){return `<div class="grid">${C.hypotheses.map(h=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:16px">${h.id} ${esc(h.name)}</b><span class="tag ${+h.id.slice(1)>=8?'org':''}">${+h.id.slice(1)>=8?'판정 대기':'계획'}</span></div><div style="font-size:14px;margin-top:8px;line-height:1.55">${esc(h.claim)}</div><div class="muted" style="margin-top:8px">지표 · ${esc(h.metric)}</div><div class="muted">성공 · ${esc(h.success)}</div></div>`).join('')}</div>`}
+
+function vHist(){const gh=LS('ghist')||[],fb=[...(LS('fb')||[]),...O.feedback];
+ return `<div class="grid"><div><div class="card"><h3>레퍼런스 저장고</h3><div class="row" style="align-items:flex-start"><div class="m"><div class="t">코픽 @ko.kkiri.pick · 핑크 블루베리</div><div class="s">5장 · 좋아요 319 · 댓글 453 (12/24 기준) · <a href="https://www.instagram.com/p/DhRZfovklmq/" target="_blank" style="color:var(--blue)">원본</a></div><div class="gallery" style="margin-top:8px">${[1,2,3,4,5].map(i=>`<figure onclick="window._cur={c:{images:[1,2,3,4,5].map(n=>({src:'refs/kokkiri_DhRZfovklmq/slide'+n+'.jpg',cap:'레퍼런스 '+n}))}};lbOpen(${i-1})"><img src="refs/kokkiri_DhRZfovklmq/slide${i}.jpg"></figure>`).join('')}</div></div></div>${C.accounts.map(a=>`<div class="row"><div class="m"><div class="t">@${esc(a.handle)}</div><div class="s">${esc(a.followers)} · ${esc(a.why_similar)}</div></div></div>`).join('')}</div></div>
+ <div><div class="card"><h3>피드백 기록</h3>${fb.map(f=>`<div class="row"><span class="tag ${f.st==='반영됨'?'grn':f.st==='새로'?'red':'org'}">${f.st}</span><div class="m"><div class="t" style="font-weight:500">${esc(f.t)}</div><div class="s">${esc(f.where)} · ${f.at}</div></div></div>`).join('')}</div>
+ <div class="card"><h3>지침 변경 기록</h3>${GH.length?GH.slice(0,10).map(h=>`<a class="row" href="${h.file}" target="_blank"><span class="tag">백업</span><div class="m"><div class="t" style="font-weight:500">${h.at} 저장 전 버전</div></div></a>`).join(''):'<div class="muted">아직 저장 기록 없음. 원본: GUIDES.md</div>'}<a class="btn sm" style="display:inline-block;margin-top:8px" href="#/guides">지침 편집으로</a></div>
+ <div class="card"><h3>인사이트 메모</h3>${D.insights.slice().reverse().map(i=>`<div class="row"><span class="tag">${esc(i.tag)}</span><div class="m"><div class="t" style="font-weight:500;font-size:14px">${esc(i.t)}</div><div class="s">${i.d} · ${esc(i.c)}</div></div></div>`).join('')}</div></div></div>`}
+
+function vSet(){return `<div class="grid"><div>${(G.stages['전역']||[]).length?'':'<!--'}<div class="card"><h3>전역 지침 <a class="tag blue" href="#/guides">편집</a></h3>${(G.stages['전역']||[]).map(r=>`<div class="row"><div class="m"><div class="t" style="font-weight:500">${esc(r.t)}</div><div class="s">${esc(r.at)}</div></div></div>`).join('')}</div>${(G.stages['전역']||[]).length?'':'-->'}
+ <div class="card"><h3>단계별 지침 수</h3>${WS.concat(['성과']).map(st=>{const r=rules(st),c={};r.forEach(x=>c[x.st]=(c[x.st]||0)+1);return `<a class="row" href="#/${st==='성과'?'perf':'work/'+st}"><div class="m"><div class="t">${st}</div><div class="s">${r.length}개</div></div>${c['적용']?`<span class="tag grn">적용 ${c['적용']}</span>`:''} ${c['검토']?`<span class="tag org">결정 대기 ${c['검토']}</span>`:''}<span class="chev">›</span></a>`}).join('')}</div></div></div>
+ <div><div class="card"><h3>연결 상태 <a class="tag" href="old.html" target="_blank">옛 대시보드(12/27 이전판)</a></h3>${[['인스타 토큰',O.account.token],['비즈니스 포트폴리오',O.account.portfolio],['인사이트',O.account.insights],['머닝',O.account.moneying],['슬랙 PM 봇','없음 (기획 예정)']].map(r=>`<div class="row"><div class="m"><div class="s">${r[0]}</div><div class="t" style="font-weight:500">${esc(r[1])}</div></div></div>`).join('')}</div>
+ <div class="card"><h3>최근 업로드 실행</h3>${O.runs.map(r=>`<div class="row"><span class="dot" style="background:${r.st==='ok'?'var(--grn)':'var(--org)'}"></span><div class="m"><div class="t" style="font-weight:500">${esc(r.post)}</div><div class="s">${esc(r.s)}</div></div><span class="muted">${r.at}</span></div>`).join('')}</div></div></div>`}
+
+function vAlerts(){return `<div class="card"><h3>알림</h3>${O.alerts.map(aRow).join('')}</div><div class="card"><h3>업로드 실행 기록</h3>${O.runs.map(r=>aRow({lv:r.st==='ok'?'gray':'yellow',t:`${r.post}: ${r.s}`,d:r.at})).join('')}</div>`}
+
+
+// ===== 글감 찾기: 우땅이가 찾아온 후보를 도땅이가 고름 =====
+const PK=()=>LS('pick')||{};
+function setPick(id,st){const m=PK();if(m[id]?.st===st)delete m[id];else m[id]={st,at:new Date().toLocaleString('ko-KR')};SS('pick',m);render()}
+const dnorm=d=>{d=String(d||'');const m=d.match(/^(\d{1,2})\/(\d{1,2})$/);return m?`2026-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`:d};
+const candSort=(a,b)=>(dnorm(b.added||b.posted_at)).localeCompare(dnorm(a.added||a.posted_at));
+function ideaBuckets(){const m=PK(),all=freshCands().slice().sort(candSort);return {new:all.filter(c=>!m[c.id]),pick:all.filter(c=>m[c.id]?.st==='고름'),hold:all.filter(c=>m[c.id]?.st==='보류'),pass:all.filter(c=>m[c.id]?.st==='패스')}}
+function nfmt(n){return n==null?'-':Number(n).toLocaleString('ko-KR')}
+function ideaCard(c){const m=PK()[c.id],o=c.ours||c.our_version||null,title=(o&&o.title)?o.title.join(' / '):(c.card1_title||'');
+ const nums=(c.likes!=null||c.comments!=null)?`좋아요 ${nfmt(c.likes)} · 댓글 ${nfmt(c.comments)}${c.ratio?` · 평소의 <b>${c.ratio}배</b>`:''} <span class="tag grn">확인</span>`:'';
+ return `<div class="card" style="display:flex;gap:12px;align-items:flex-start;margin:0">
+ ${c.thumb?`<img src="${c.thumb}" style="width:88px;height:110px;border-radius:12px;object-fit:cover;flex:none;background:var(--g100)">`:`<div style="width:88px;height:110px;border-radius:12px;background:var(--g100);flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--t3);text-align:center;padding:6px">${esc(c.source_label||'')}</div>`}
+ <div class="m" style="min-width:0;flex:1">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(c.dish)}</b><span class="tag blue">${esc(c.source_label||c.source||'')}</span>${(c.angles||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}${m?`<span class="tag ${m.st==='고름'?'grn':m.st==='보류'?'org':''}">${m.st}</span>`:''}</div>
+  <div class="s" style="margin-top:4px">${esc(c.account||'')}${c.posted_at?' · '+esc(c.posted_at):''}${c.url?` · <a href="${c.url}" target="_blank" style="color:var(--blue)">원본 보기</a>`:''}</div>
+  ${nums?`<div style="font-size:13px;margin-top:4px">${nums}</div>`:''}
+  ${c.why_hit?`<div style="font-size:13px;margin-top:6px;line-height:1.5"><span class="tag org">추정</span> ${esc(c.why_hit)}</div>`:''}
+  ${title?`<div style="font-size:13px;margin-top:6px"><span class="muted">우리 제목안</span> <b>${esc(title)}</b></div>`:''}
+  ${c.note?`<div class="s" style="margin-top:4px">${esc(c.note)}</div>`:''}
+  <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">${[['고름','pri'],['보류',''],['패스','']].map(([st,cl])=>`<button class="btn sm ${m?.st===st?'pri':''}" onclick="setPick('${c.id}','${st}')">${st==='고름'?'이거 하자':st}</button>`).join('')}</div>
+ </div></div>`}
+function ideaList(k,n){const b=ideaBuckets()[k];return b.length?`<div style="display:grid;gap:10px">${b.slice(0,n||999).map(ideaCard).join('')}</div>`:'<div class="muted">여기엔 아직 없어</div>'}
+function copyPicks(){const b=ideaBuckets();const t='[글감 고름]\n'+(b.pick.map(c=>'- 하자: '+c.dish+(c.url?' ('+c.url+')':'')).join('\n')||'- 하자: 없음')+(b.hold.length?'\n'+b.hold.map(c=>'- 보류: '+c.dish).join('\n'):'')+(b.pass.length?'\n- 패스: '+b.pass.map(c=>c.dish).join(', '):'');navigator.clipboard.writeText(t).then(()=>{document.getElementById('pkMsg').textContent='복사됨. 채팅에 붙여줘'})}
+function vIdea(){const f=route()[1]||'new',b=ideaBuckets(),L={new:'새로 찾은 것',pick:'하자',hold:'보류',pass:'패스'};
+ return `<div class="card"><h3>글감 찾기 <span class="muted">우땅이가 찾아오고 · 도땅이가 고르기</span></h3>
+ <div style="font-size:14px;line-height:1.6">1) 우땅이가 레퍼런스 계정·'요즘 난리' 글·제철에서 후보를 찾아 여기 올려 <span class="muted">(마지막 수집 ${esc(C.collected_at||'')})</span><br>2) 도땅이는 카드마다 <b>이거 하자 / 보류 / 패스</b>만 누르기<br>3) 다 고르면 아래 버튼으로 복사해서 채팅에 붙이기 → 우땅이가 원고·사진 단계로 넘김</div>
+ <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn pri sm" onclick="copyPicks()">고른 것 복사 (하자 ${b.pick.length} · 보류 ${b.hold.length} · 패스 ${b.pass.length})</button><a class="btn sm" href="#/work/소재">글감 지침 보기</a><span class="muted" id="pkMsg"></span></div>
+ <div class="muted" style="margin-top:8px">누른 건 이 브라우저에만 저장돼. 숫자는 원본 공개 값 [확인], '왜 됐나'는 우땅이 해석 [추정]. 이미 만든 메뉴와 이름이 겹치는 후보는 뺐어.</div></div>
+ <div class="seg">${Object.keys(L).map(k=>`<a href="#/idea/${k}" class="${f===k?'on':''}">${L[k]}<span class="n">${b[k].length}</span></a>`).join('')}</div>
+ ${ideaList(f)}
+ <div class="card" style="margin-top:12px"><details><summary style="cursor:pointer;font-weight:600">레퍼런스 분석 메모 (${(C.notes||[]).length}개)</summary>${(C.notes||[]).map(n=>`<div class="note" style="margin-top:8px">${esc(n)}</div>`).join('')}</details></div>`}
+// ===== 게시물 전체 (기존 공개판 '업로드 기록'·'업로드 전' 이전) =====
+function vPosts(){const f=route()[1]||'전체',all=posts.slice().sort((a,b)=>(b.no||0)-(a.no||0)),st=[...new Set(all.map(p=>p.status))];
+ const list=all.filter(p=>f==='전체'||p.status===f);
+ return `<div class="seg"><a href="#/posts" class="${f==='전체'?'on':''}">전체<span class="n">${all.length}</span></a>${st.map(s=>`<a href="#/posts/${s}" class="${f===s?'on':''}">${s}<span class="n">${all.filter(p=>p.status===s).length}</span></a>`).join('')}</div>
+ <div class="grid">${list.map(p=>`<div class="card" style="margin:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${p.no}. ${esc(p.name)}</b><span class="tag ${p.status==='업로드 완료'?'grn':'org'}">${esc(p.status)}</span>${p.cat?`<span class="tag">${esc(p.cat)}</span>`:''}</div>
+  <div class="s" style="margin:4px 0 8px">${p.date?esc(p.date+' '+(p.time||'')):'날짜 미정'}${p.hyp?' · '+esc(p.hyp):''}</div>
+  <div class="gallery">${(p.cards||[]).map((k,i)=>`<figure onclick="window._cur={c:{images:${esc(JSON.stringify(cardImgs(p.id)))}}};lbOpen(${i})"><img src="${k.src}" loading="lazy"></figure>`).join('')}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${p.ig?`<a class="tag blue" href="${p.ig}" target="_blank">인스타 게시물</a>`:''}${p.recipe?`<a class="tag" href="${p.recipe}" target="_blank">머닝 레시피</a>`:''}${p.dm?`<span class="tag">DM ${esc(p.dm)}</span>`:''}${p.stats?`<span class="tag">좋아요 ${nfmt(p.stats.likes)} · 댓글 ${nfmt(p.stats.comments)}</span>`:''}</div>
+  ${p.caption?`<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">캡션 보기</summary><div class="note" style="white-space:pre-wrap;margin-top:6px">${esc(p.caption)}</div></details>`:''}
+  ${p.note?`<div class="s" style="margin-top:6px">${esc(p.note)}</div>`:''}</div>`).join('')}</div>`}
+
+function render(){const r=route(),k=r[0]||'home';
+ document.getElementById('nav').innerHTML=NAV.map(([a,n])=>`<a href="#/${a}" class="${a===k||(k==='c'&&a==='confirm')?'on':''}">${n}</a>`).join('');
+ const V={idea:vIdea,posts:vPosts,home:vHome,guides:vGuides,confirm:vConfirm,cal:vCal,work:vWork,perf:vPerf,test:vTest,hist:vHist,set:vSet,alerts:vAlerts,c:()=>vC(r[1])};
+ document.getElementById('app').innerHTML=(V[k]||vHome)();
+ if(PUBLIC)document.querySelectorAll('img[src*="refs/"]').forEach(i=>(i.closest('figure')||i).remove());
+ document.getElementById('nA').textContent=O.alerts.length;document.getElementById('nC').textContent=pending().length;window.scrollTo(0,0)}
+function openFb(){const r=route();document.getElementById('fbW').textContent=((NAV.find(n=>n[0]===(r[0]||'home'))||['','컨펌'])[1])+(r[1]?' › '+r[1]:'');document.getElementById('fb').classList.add('on')}
+function closeFb(){document.getElementById('fb').classList.remove('on')}
+function saveFb(){const t=document.getElementById('fbT').value.trim();if(!t)return;const f=LS('fb')||[];f.unshift({at:new Date().toLocaleDateString('ko-KR'),where:document.getElementById('fbW').textContent,t,st:'새로'});SS('fb',f);document.getElementById('fbT').value='';closeFb();render()}
+loadGuides().then(()=>{addEventListener('hashchange',render);render()});
+</script></body></html>
