@@ -219,7 +219,7 @@ function itemCard(it){const busy=['생성 대기','만드는 중'].includes(it.s
  ${it.st==='원본 자료 없음'?'<div class="s" style="margin-top:4px;color:var(--red)">원본 자료(자막·캡션·사진)를 맥 우땅이가 아직 안 옮겼어. 채팅에 말해줘</div>':''}
  ${it._local?'':`<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
   ${it.stage==='원고'&&canGen(it)?`<button class="btn sm ${it.draft?'':'pri'}" onclick="genOne('${it.id}')">${it.draft?'다시 만들기':'원고 만들기'}</button>`:''}
-  ${it.draft&&!busy?`<button class="btn pri sm" onclick="approve('${it.id}')">확정 → 다음 단계</button>`:''}
+  ${it.stage==='원고'&&it.draft&&!busy?`<button class="btn pri sm" onclick="approve('${it.id}')">확정 → 다음 단계</button>`:''}
   ${it.stage!=='원고'&&!busy?`<button class="btn pri sm" onclick="approve('${it.id}')">이 단계 끝 → 다음</button>`:''}</div>`}
  </div></div>
  ${(it.coupang||[]).length||it.stage==='쿠팡 링크'?`<div style="margin-top:10px"><div class="s" style="font-weight:600;margin-bottom:4px">쿠팡 링크 ${(it.coupang||[]).filter(x=>x.partner).length}/${(it.coupang||[]).length} 변환</div>${(it.coupang||[]).map(x=>`<div class="row"><span class="tag ${x.partner?'grn':x.url?'org':'red'}" style="height:fit-content">${x.partner?'파트너스':x.url?'원본 링크':'못 찾음'}</span><div class="m"><div class="t" style="font-weight:500;font-size:14px">${x.url||x.partner?`<a href="${esc(x.partner||x.url)}" target="_blank" style="color:var(--blue)">${esc(x.name)}</a>`:esc(x.name)}</div><div class="s">${esc(x.note||'')}</div></div></div>`).join('')||'<div class="muted">아직 안 찾음 · 원본 프로필 링크 → 원본 댓글 순서로 받아서 파트너스로 바꿔</div>'}</div>`:''}
