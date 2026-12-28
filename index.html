@@ -233,7 +233,7 @@ const PIMG={},PW={};
 async function pimg(path){if(PIMG[path])return PIMG[path];try{const r=await fetch(`https://api.github.com/repos/${SV.cfg.repo}/contents/${path}`,{headers:{...svH(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)return'';PIMG[path]=URL.createObjectURL(await r.blob());return PIMG[path]}catch(e){return''}}
 function fillImgs(){document.querySelectorAll('img[data-p]').forEach(async el=>{if(el.src.startsWith('blob:'))return;const u=await pimg(el.dataset.p);if(u)el.src=u})}
 new MutationObserver(()=>{clearTimeout(window._fi);window._fi=setTimeout(fillImgs,60)}).observe(document.documentElement,{childList:true,subtree:true});
-const pMaking=(it,n)=>it.pbusy===n||(it.pq||[]).some(j=>j.n===n)||(PW[it.id]&&Date.now()-PW[it.id].t<120000&&PW[it.id].ns.includes(n));
+const pMaking=(it,n)=>it.pbusy===n||(it.pq||[]).some(j=>j.n===n)||(PW[it.id]&&Date.now()-PW[it.id].t<120000&&PW[it.id].ns.includes(n)&&((it.photos||{})[n]?.v||0)===(PW[it.id].v[n]||0));
 const pBusy=it=>[1,2,3,4].some(n=>pMaking(it,n));
 function photoSlots(it){const ph=Array.isArray(it.photos)?{}:(it.photos||{});const fb=n=>(it.pfb||[]).filter(f=>f.n===n).slice(-2).reverse();
  const top=ph[1]&&!ph[2]&&!pMaking(it,2)?`<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><button class="btn pri sm" onclick="photoGo('${it.id}',[2,3,4])">1장 OK → 2~4장 만들기</button><span class="s">2~4장은 1장 색에 맞춰 만들어 (장당 1~2분)</span></div>`:'';
@@ -246,7 +246,7 @@ function photoSlots(it){const ph=Array.isArray(it.photos)?{}:(it.photos||{});con
  <button class="btn sm" style="width:100%;margin-top:4px" onclick="photoGo('${it.id}',[${n}])" ${mk?'disabled':''}>${mk?'만드는 중…':p?'다시 만들기':'만들기'}</button>`:''}
  ${fb(n).map(f=>`<div class="s" style="margin-top:4px;font-size:12px"><span class="tag ${f.st==='반영됨'?'grn':'blue'}" style="font-size:10px">${f.st==='반영됨'?'반영됨 v'+(f.v||''):'반영 중'}</span> ${esc(f.text)}</div>`).join('')}</div>`}).join('')}</div>`}
 async function photoGo(id,ns){const it=SV.state.items[id];const el=ns.length===1?document.getElementById(`pf_${id}_${ns[0]}`):null;const memo=el?el.value.trim():'';
- if(!await svSend({action:'photo',id,n:ns,memo}))return;PW[id]={ns,t:Date.now()};if(memo)it.pfb=[...(it.pfb||[]),...ns.map(n=>({n,text:memo,st:'반영 중'}))];
+ if(!await svSend({action:'photo',id,n:ns,memo}))return;PW[id]={ns,t:Date.now(),v:Object.fromEntries(ns.map(n=>[n,(it.photos||{})[n]?.v||0]))};if(memo)it.pfb=[...(it.pfb||[]),...ns.map(n=>({n,text:memo,st:'반영 중'}))];
  redrawCard(id);toast('보냄 · 장당 1~2분 뒤 이 자리에서 바로 바뀜');photoWatch()}
 function photoWatch(){if(window._pw)return;const sig=it=>JSON.stringify([it.photos,it.pq,it.pbusy,it.st,it.perr,it.pfb]);let last={};Object.values(SV.state.items).forEach(it=>last[it.id]=sig(it));
  window._pw=setInterval(async()=>{if(document.hidden)return;await svLoad();let any=false;
