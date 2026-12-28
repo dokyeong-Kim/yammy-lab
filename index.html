@@ -203,7 +203,7 @@ async function genAll(st){const L=itemsAt(st).filter(canGen);if(!L.length){toast
  if(await svSend({action:'gen',stage:st,ids:L.map(x=>x.id)})){L.forEach(it=>{it.st='생성 대기';it._pending=Date.now()});toast(L.length+'개 요청함');render()}}
 async function sendLocal(){const L=localPicks();if(!L.length)return;for(const it of L)await svSend({action:'pick',id:it.id,st:'고름'});L.forEach(it=>{SV.state.items[it.id]={...it,st:'대기',_pending:Date.now()};delete SV.state.items[it.id]._local});toast(L.length+'개 서버로 보냄');render()}
 async function approve(id){const it=SV.state.items[id];if(!confirm(it.dish+' '+it.stage+' 확정하고 다음 단계로 넘길까?'))return;
- if(await svSend({action:'approve',id,stage:it.stage})){const k=WK.indexOf(it.stage);it.stage=WK[Math.min(k+1,WK.length-1)];it.st='대기';it._pending=Date.now();toast('넘김 → '+it.stage);render()}}
+ if(await svSend({action:'approve',id,stage:it.stage})){const k=WK.indexOf(it.stage);it.stage=WK[Math.min(k+1,WK.length-1)];if(it.stage==='쿠팡 링크'&&(it.coupang||[]).length)it.stage='사진';it.st='대기';it._pending=Date.now();toast('넘김 → '+it.stage);render()}}
 async function revise(id){const it=SV.state.items[id],el=document.getElementById('rv_'+id),t=el.value.trim();if(!t){toast('고칠 점을 적어줘');return}
  if(!await svSend({action:'revise',id,stage:'원고',memo:t}))return;const g0=it.gen_at;const fb=it.feedback=(it.feedback||[]).slice();fb.push({id:'f'+(fb.length+1),stage:'원고',text:t,st:'반영 중'});it._fbn=fb.length;it._busy=true;it._pending=Date.now();el.value='';redrawCard(id);toast('보냄 · 1~3분 뒤 이 자리에서 고친 원고로 바뀜');
  for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,10000));await svLoad();const n=SV.state.items[id];if(n&&n.gen_at!==g0){delete n._busy;redrawCard(id);toast(n.dish+' 고친 원고 나왔어');return}if(n&&n.st==='생성 실패'){redrawCard(id);toast('고치기 실패, 다시 눌러줘');return}}}
@@ -216,7 +216,22 @@ function draftView(d,pv){if(!d)return'';const Y='background:#fff4cc;border-radiu
  <details><summary style="cursor:pointer">캡션</summary><div class="note" style="margin-top:6px">${esc(d.caption)}</div></details>
  <details><summary style="cursor:pointer">DM 레시피</summary><div class="note" style="margin-top:6px">${esc(d.recipe)}</div></details>
  ${memo.length?`<details><summary style="cursor:pointer">메모 ${memo.length}</summary><div class="note" style="margin-top:6px">${memo.map(esc).join('\n')}</div></details>`:''}</div>`}
-function itemCard(it){const busy=it._busy||['생성 대기','만드는 중','원고 고치는 중'].includes(it.st);const pv=(it.history||[]).length&&(it.feedback||[]).length?it.history[it.history.length-1].draft:null;
+function itemCard(it){if(it._local||it.stage==='원고')return itemCardDraft(it);
+ const d=it.draft||{},ph=it.photos||[],cp=it.coupang||[];
+ const out={'쿠팡 링크':cp.length?cp.map(x=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0"><span class="tag ${x.partner?'grn':'red'}">${x.partner?'링크 완료':'못 찾음'}</span>${x.partner||x.url?`<a href="${esc(x.partner||x.url)}" target="_blank" style="color:var(--blue);font-size:15px">${esc(x.name)}</a>`:`<span style="font-size:15px">${esc(x.name)}</span>`}</div>`).join(''):'<div class="muted">아직 링크 안 찾음</div>',
+  '사진':ph.length?`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${ph.map((u,i)=>`<a href="${esc(u)}" target="_blank"><img src="${esc(u)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--g100)"></a>`).join('')}</div>${ph.length<4?`<div class="s" style="margin-top:6px">${ph.length}/4장 · 나머지는 이 장 컨펌 후 만들어</div>`:''}`:'<div class="muted" style="padding:18px;text-align:center;background:var(--g50);border-radius:12px">사진 아직 없음 · 우땅이가 만들어서 여기 올려</div>',
+  '캡션·DM':`<div class="note">${esc(d.caption||'')}</div><div class="s" style="margin:8px 0 4px;font-weight:600">DM 레시피</div><div class="note">${esc(d.recipe||'')}</div>`,
+  '업로드':ph.length?`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${ph.map(u=>`<img src="${esc(u)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px">`).join('')}</div>`:'<div class="muted">사진 없음</div>'}[it.stage]||'';
+ const canNext=it.stage==='사진'?ph.length>=4:it.stage==='쿠팡 링크'?cp.length>0:true;
+ return `<div class="card" id="card_${it.id}" style="margin:0"><div style="display:flex;gap:10px;align-items:center">${it.thumb?`<img src="${esc(it.thumb)}" style="width:44px;height:55px;border-radius:10px;object-fit:cover;flex:none;background:var(--g100)">`:''}
+ <div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b>${it.url?`<a href="${esc(it.url)}" target="_blank" class="s" style="color:var(--blue)">원본</a>`:''}</div>
+ <div class="s">1장 · ${esc((d.card1||{}).top||'')} / ${esc((d.card1||{}).bottom||'')}</div></div>
+ <div style="display:flex;gap:6px;flex:none"><button class="btn sm" onclick="backDraft('${it.id}')">← 원고 고치기</button>${canNext?`<button class="btn pri sm" onclick="approve('${it.id}')">이 단계 끝 →</button>`:''}</div></div>
+ <div style="margin-top:10px">${out}</div>
+ <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">원고 보기</summary>${draftView(d)}</details></div>`}
+async function backDraft(id){const it=SV.state.items[id];if(!confirm(it.dish+' 원고 단계로 돌려보낼까? 원고 고쳐서 다시 확정하면 돼'))return;
+ if(await svSend({action:'move',id,to:'원고'})){it.stage='원고';it.st='컨펌 대기';it._pending=Date.now();toast('원고 단계로 보냄 → 원고 탭에서 고쳐줘');render()}}
+function itemCardDraft(it){const busy=it._busy||['생성 대기','만드는 중','원고 고치는 중'].includes(it.st);const pv=(it.history||[]).length&&(it.feedback||[]).length?it.history[it.history.length-1].draft:null;
  const cp=(it.coupang||[]).filter(x=>x.partner||x.url);const fb=(it.feedback||[]).filter(f=>f.stage==='원고').slice(-3).reverse();
  const head=`<div style="display:flex;gap:10px;align-items:center">${it.thumb?`<img src="${esc(it.thumb)}" style="width:44px;height:55px;border-radius:10px;object-fit:cover;flex:none;background:var(--g100)">`:''}
  <div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b><span class="tag ${stCls(it.st)}">${busy?'고치는 중 …':esc(it.st)}</span>${it.url?`<a href="${esc(it.url)}" target="_blank" class="s" style="color:var(--blue)">원본</a>`:''}${cp.map(x=>`<a href="${esc(x.partner||x.url)}" target="_blank" class="s" style="color:var(--grn,#16a34a)">쿠팡</a>`).join('')}</div></div>
