@@ -42,6 +42,7 @@ main{max-width:1080px;margin:0 auto;padding:16px 20px 120px}
 .lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:0;font-size:26px;cursor:pointer}.lb .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:0;font-size:22px;cursor:pointer}
 .fab{position:fixed;right:20px;bottom:20px;z-index:20;border-radius:999px;padding:15px 22px;box-shadow:0 8px 24px rgba(49,130,246,.32)}
 textarea{width:100%;border:0;background:var(--g50);border-radius:16px;padding:14px;font:inherit;font-size:15px;resize:vertical;color:var(--t1);line-height:1.5}textarea:focus,input:focus{outline:2px solid var(--blue)}
+@media(max-width:760px){.fbgrid{grid-template-columns:1fr!important}}
 select.in{border:0;background:var(--g50);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
 input.in{border:0;background:var(--g50);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;width:90px}
 .tbl{width:100%;border-collapse:collapse}.tbl th{font-size:13px;color:var(--t3);font-weight:600;text-align:left;padding:8px 10px}.tbl td{padding:12px 10px;border-top:1px solid var(--line);font-size:14px;vertical-align:top;line-height:1.45}
@@ -185,8 +186,8 @@ async function svSend(cmd){if(!SV.on){toast('먼저 서버 연결 비밀번호�
  if(!r.ok){toast('보내기 실패 ('+r.status+')');return false}SV.sent++;return true}
 async function svTry(pw){try{SV.cfg=await svUnlock(pw);SV.on=true;localStorage.setItem('yn3_key',pw);await svLoad();render();toast('서버 연결됨')}catch(e){const er=document.getElementById('svErr');if(er)er.textContent='비밀번호가 달라'}}
 async function svInit(){const pw=localStorage.getItem('yn3_key')||localStorage.getItem('ytpm');if(pw){try{SV.cfg=await svUnlock(pw);SV.on=true;localStorage.setItem('yn3_key',pw);await svLoad();render()}catch(e){}}
- setInterval(async()=>{if(SV.on&&route()[0]==='work'&&!document.hidden){await svLoad();const a=document.activeElement;if(!a||!/TEXTAREA|INPUT/.test(a.tagName))render()}},20000)}
-function svBox(){return SV.on?`<div class="muted" style="margin-bottom:10px">서버 연결됨 · 버튼 누르면 1분 안에 서버가 처리해 · 20초마다 새로고침${SV.state.published?' · 서버 기록 '+esc(SV.state.published.slice(5,16).replace('T',' ')):''}${SV.err?' · <b style="color:var(--red)">'+esc(SV.err)+'</b>':''}</div>`
+}
+function svBox(){return SV.on?`<div class="muted" style="margin-bottom:10px">서버 연결됨${SV.err?' · <b style="color:var(--red)">'+esc(SV.err)+'</b>':''}</div>`
  :`<div class="card" style="background:var(--g100)"><h3>서버 연결</h3><div class="muted" style="margin-bottom:8px">두뇌퀴즈 대시보드 비밀번호랑 같아. 한 번 넣으면 이 브라우저에 기억돼.</div><div style="display:flex;gap:8px"><input id="svPw" type="password" class="in" style="flex:1" placeholder="비밀번호" onkeydown="if(event.key==='Enter')svTry(this.value)"><button class="btn pri sm" onclick="svTry(document.getElementById('svPw').value)">연결</button></div><div class="muted" id="svErr" style="margin-top:6px;color:var(--red)"></div></div>`}
 
 // ===== 작업 탭: 글감 → 원고 → 쿠팡 링크 → 사진 → 캡션·DM → 업로드 =====
@@ -203,39 +204,31 @@ async function genAll(st){const L=itemsAt(st).filter(canGen);if(!L.length){toast
 async function sendLocal(){const L=localPicks();if(!L.length)return;for(const it of L)await svSend({action:'pick',id:it.id,st:'고름'});L.forEach(it=>{SV.state.items[it.id]={...it,st:'대기',_pending:Date.now()};delete SV.state.items[it.id]._local});toast(L.length+'개 서버로 보냄');render()}
 async function approve(id){const it=SV.state.items[id];if(!confirm(it.dish+' '+it.stage+' 확정하고 다음 단계로 넘길까?'))return;
  if(await svSend({action:'approve',id,stage:it.stage})){const k=WK.indexOf(it.stage);it.stage=WK[Math.min(k+1,WK.length-1)];it.st='대기';it._pending=Date.now();toast('넘김 → '+it.stage);render()}}
-async function revise(id){const it=SV.state.items[id],t=document.getElementById('rv_'+id).value.trim(),st=document.getElementById('rs_'+id).value;if(!t){toast('피드백을 적어줘');return}
- if(await svSend({action:'revise',id,stage:st,memo:t})){const fb=it.feedback=(it.feedback||[]).slice();fb.push({id:'f'+(fb.length+1),at:new Date(Date.now()+324e5).toISOString().replace('Z','+09:00'),stage:st,text:t,st:st==='원고'?'반영 중':'대기'});it._fbn=fb.length;
-  it.st=st==='원고'?'원고 고치는 중':'피드백 대기';it._pending=Date.now();toast(st==='원고'?'피드백 보냄 · 서버가 원고 다시 써서 1~3분 뒤 바뀜':'피드백 보냄 · 맥 우땅이가 반영하면 바뀜');render()}}
-const FBPH={'원고':'예: 2장 둘째 줄 더 짧게, 1장 윗줄 숫자 넣어줘','쿠팡 링크':'예: 다른 상품으로, 더 싼 걸로','사진':'예: 1장 더 밝게, 그릇 바꿔줘','캡션·DM':'예: 캡션 첫 줄 바꿔줘','업로드':'예: 시간 21시로'};
-const FBST={'반영됨':'grn','반영 중':'blue','대기':'org'};
-function fbBox(it){const k=WK.indexOf(it.stage),opts=WK.slice(1,k+1);const hist=(it.feedback||[]).slice().reverse();
- return `<div style="margin-top:12px;padding:12px;background:var(--g50);border-radius:14px"><div class="s" style="font-weight:600;margin-bottom:6px">피드백 ${hist.length?hist.length+'개':''}</div>
- ${hist.map(f=>`<div class="row" style="padding:6px 0"><span class="tag ${FBST[f.st]||''}" style="height:fit-content">${esc(f.st)}</span><div class="m"><div class="t" style="font-weight:500;font-size:14px"><span class="muted">[${esc(f.stage)}]</span> ${esc(f.text)}</div><div class="s">${esc((f.at||'').slice(5,16).replace('T',' '))}${f.reply?' → '+esc(f.reply)+(f.done_at?' ('+esc(f.done_at.slice(5,16).replace('T',' '))+')':''):''}</div></div></div>`).join('')}
- <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><select id="rs_${it.id}" class="in" style="width:auto" onchange="document.getElementById('rv_${it.id}').placeholder=FBPH[this.value]||''">${opts.map(s=>`<option ${s===it.stage?'selected':''}>${s}</option>`).join('')}</select>
- <input id="rv_${it.id}" class="in" style="flex:1;min-width:180px;background:#fff" placeholder="${esc(FBPH[it.stage]||'고칠 점')}" onkeydown="if(event.key==='Enter'&&!event.isComposing)revise('${it.id}')"><button class="btn sm" onclick="revise('${it.id}')">피드백 보내기</button></div>
- <div class="s" style="margin-top:4px">원고 피드백은 서버가 바로 다시 써서 바뀐 줄을 표시해. 다른 단계는 맥 우땅이한테 슬랙으로 가고, 반영하면 '반영됨'으로 바뀜</div></div>`}
-function draftView(d,pv){if(!d)return'';const CH=(n,v)=>pv&&JSON.stringify((pv['card'+n]||{})[v])!==JSON.stringify((d['card'+n]||{})[v])?'background:#fff4cc;border-radius:6px;':'';const L=(c,n)=>`<div class="row" style="align-items:flex-start"><span class="tag blue" style="height:fit-content">${n}장</span><div class="m">${n===1?`${c.badge?`<span class="tag" style="background:#191f28;color:#fff">${esc(c.badge)}</span>`:''}<div class="t"><span style="${CH(1,'top')}">${esc(c.top)}</span><br><span style="${CH(1,'bottom')}">${esc(c.bottom)}</span></div>`:(c.lines||[]).map((l,i)=>`<div class="t" style="${i===c.hl?'color:var(--blue)':'font-weight:500'};${pv&&((pv['card'+n]||{}).lines||[])[i]!==l?'background:#fff4cc;border-radius:6px;':''}">${esc(l)}</div>`).join('')}${c.photo?`<div class="s" style="margin-top:4px">사진: ${esc(c.photo)}</div>`:''}</div></div>`;
- return `<div style="margin-top:10px">${L(d.card1,1)}${L(d.card2,2)}${L(d.card3,3)}${L(d.card4,4)}</div>
- <div class="s" style="margin:6px 0">댓글 키워드 <b>'${esc(d.keyword)}'</b>${(d.links||[]).length?' · 쿠팡 찾을 것: '+d.links.map(esc).join(', '):''}</div>
- <details><summary class="muted" style="cursor:pointer">캡션 보기</summary><div class="note" style="white-space:pre-wrap;margin-top:6px">${esc(d.caption)}</div></details>
- <details><summary class="muted" style="cursor:pointer">DM 레시피 보기</summary><div class="note" style="white-space:pre-wrap;margin-top:6px">${esc(d.recipe)}</div></details>
- ${(d.issues||[]).length?`<details open><summary style="cursor:pointer;font-weight:600;font-size:14px;color:var(--org)">걸리는 것 ${d.issues.length}개</summary>${d.issues.map(x=>`<div class="s" style="margin-top:4px">· ${esc(x)}</div>`).join('')}</details>`:''}`}
-function itemCard(it){const busy=['생성 대기','만드는 중','원고 고치는 중'].includes(it.st);const pv=(it.history||[]).length&&(it.feedback||[]).some(f=>f.stage==='원고')?it.history[it.history.length-1].draft:null;
- return `<div class="card" style="margin:0"><div style="display:flex;gap:12px;align-items:flex-start">
- ${it.thumb?`<img src="${esc(it.thumb)}" style="width:72px;height:90px;border-radius:12px;object-fit:cover;flex:none;background:var(--g100)">`:''}
- <div class="m" style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b><span class="tag ${stCls(it.st)}">${esc(it.st)}${busy?' …':''}</span></div>
- <div class="s" style="margin-top:4px">${esc(it.account||'')}${it.url?` · <a href="${esc(it.url)}" target="_blank" style="color:var(--blue)">원본 보기</a>`:''}${it.gen_at?' · 만든 시각 '+esc(it.gen_at.slice(5,16).replace('T',' ')):''}</div>
- ${it.memo?`<div class="s" style="margin-top:4px">수정 메모: ${esc(it.memo)}</div>`:''}
- ${it.st==='원본 자료 없음'?'<div class="s" style="margin-top:4px;color:var(--red)">원본 자료(자막·캡션·사진)를 맥 우땅이가 아직 안 옮겼어. 채팅에 말해줘</div>':''}
- ${it._local?'':`<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
-  ${it.stage==='원고'&&canGen(it)?`<button class="btn sm ${it.draft?'':'pri'}" onclick="genOne('${it.id}')">${it.draft?'다시 만들기':'원고 만들기'}</button>`:''}
-  ${it.stage==='원고'&&it.draft&&!busy?`<button class="btn pri sm" onclick="approve('${it.id}')">확정 → 다음 단계</button>`:''}
-  ${it.stage!=='원고'&&!busy?`<button class="btn pri sm" onclick="approve('${it.id}')">이 단계 끝 → 다음</button>`:''}</div>`}
- </div></div>
- ${(it.coupang||[]).length||it.stage==='쿠팡 링크'?`<div style="margin-top:10px"><div class="s" style="font-weight:600;margin-bottom:4px">쿠팡 링크 ${(it.coupang||[]).filter(x=>x.partner).length}/${(it.coupang||[]).length} 변환</div>${(it.coupang||[]).map(x=>`<div class="row"><span class="tag ${x.partner?'grn':x.url?'org':'red'}" style="height:fit-content">${x.partner?'파트너스':x.url?'원본 링크':'못 찾음'}</span><div class="m"><div class="t" style="font-weight:500;font-size:14px">${x.url||x.partner?`<a href="${esc(x.partner||x.url)}" target="_blank" style="color:var(--blue)">${esc(x.name)}</a>`:esc(x.name)}</div><div class="s">${esc(x.note||'')}</div></div></div>`).join('')||'<div class="muted">아직 안 찾음 · 원본 프로필 링크 → 원본 댓글 순서로 받아서 파트너스로 바꿔</div>'}</div>`:''}
- ${pv&&it.draft?'<div class="s" style="margin-top:8px"><span style="background:#fff4cc;border-radius:6px;padding:0 4px">노란 줄</span> = 피드백으로 바뀐 줄</div>':''}
- ${it.stage==='원고'?draftView(it.draft,pv):it.draft?`<details style="margin-top:8px" ${pv?'open':''}><summary class="muted" style="cursor:pointer">확정 원고 보기</summary>${draftView(it.draft,pv)}</details>`:''}
- ${!it._local&&it.stage!=='글감'?fbBox(it):''}</div>`}
+async function revise(id){const it=SV.state.items[id],el=document.getElementById('rv_'+id),t=el.value.trim();if(!t){toast('고칠 점을 적어줘');return}
+ if(!await svSend({action:'revise',id,stage:'원고',memo:t}))return;const g0=it.gen_at;const fb=it.feedback=(it.feedback||[]).slice();fb.push({id:'f'+(fb.length+1),stage:'원고',text:t,st:'반영 중'});it._fbn=fb.length;it._busy=true;it._pending=Date.now();el.value='';redrawCard(id);toast('보냄 · 1~3분 뒤 이 자리에서 고친 원고로 바뀜');
+ for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,10000));await svLoad();const n=SV.state.items[id];if(n&&n.gen_at!==g0){delete n._busy;redrawCard(id);toast(n.dish+' 고친 원고 나왔어');return}if(n&&n.st==='생성 실패'){redrawCard(id);toast('고치기 실패, 다시 눌러줘');return}}}
+function redrawCard(id){const c=document.getElementById('card_'+id),it=SV.state.items[id];if(!c||!it){render();return}const keep=document.getElementById('rv_'+id)?.value||'';c.outerHTML=itemCard(it);const n=document.getElementById('rv_'+id);if(n&&keep)n.value=keep}
+function draftView(d,pv){if(!d)return'';const Y='background:#fff4cc;border-radius:6px;';const ch=(n,k,v)=>pv&&JSON.stringify(((pv['card'+n]||{})[k]))!==JSON.stringify(v);
+ const L=(c,n)=>{c=c||{};return `<div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--g100)"><span class="tag blue" style="height:fit-content;flex:none">${n}장</span><div style="flex:1;min-width:0">${n===1?`${c.badge?`<span class="tag" style="background:#191f28;color:#fff;margin-bottom:4px">${esc(c.badge)}</span>`:''}<div class="t" style="${ch(1,'top',c.top)?Y:''}">${esc(c.top)}</div><div class="t" style="color:var(--org);${ch(1,'bottom',c.bottom)?Y:''}">${esc(c.bottom)}</div>`:(c.lines||[]).map((l,i)=>`<div style="font-size:15px;line-height:1.5;${i===c.hl?'color:var(--blue);font-weight:600':''};${pv&&((pv['card'+n]||{}).lines||[])[i]!==l?Y:''}">${esc(l)}</div>`).join('')}</div></div>`};
+ const memo=[...[2,3,4].filter(n=>d['card'+n]?.photo).map(n=>`[${n}장 사진] `+d['card'+n].photo),...(d.issues||[]).map(x=>'[걸리는 것] '+x)];
+ return `${L(d.card1,1)}${L(d.card2,2)}${L(d.card3,3)}${L(d.card4,4)}
+ <div style="border-top:1px solid var(--g100);padding-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--t3)"><span>키워드 <b style="color:var(--t1)">'${esc(d.keyword)}'</b></span>
+ <details><summary style="cursor:pointer">캡션</summary><div class="note" style="margin-top:6px">${esc(d.caption)}</div></details>
+ <details><summary style="cursor:pointer">DM 레시피</summary><div class="note" style="margin-top:6px">${esc(d.recipe)}</div></details>
+ ${memo.length?`<details><summary style="cursor:pointer">메모 ${memo.length}</summary><div class="note" style="margin-top:6px">${memo.map(esc).join('\n')}</div></details>`:''}</div>`}
+function itemCard(it){const busy=it._busy||['생성 대기','만드는 중','원고 고치는 중'].includes(it.st);const pv=(it.history||[]).length&&(it.feedback||[]).length?it.history[it.history.length-1].draft:null;
+ const cp=(it.coupang||[]).filter(x=>x.partner||x.url);const fb=(it.feedback||[]).filter(f=>f.stage==='원고').slice(-3).reverse();
+ const head=`<div style="display:flex;gap:10px;align-items:center">${it.thumb?`<img src="${esc(it.thumb)}" style="width:44px;height:55px;border-radius:10px;object-fit:cover;flex:none;background:var(--g100)">`:''}
+ <div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b><span class="tag ${stCls(it.st)}">${busy?'고치는 중 …':esc(it.st)}</span>${it.url?`<a href="${esc(it.url)}" target="_blank" class="s" style="color:var(--blue)">원본</a>`:''}${cp.map(x=>`<a href="${esc(x.partner||x.url)}" target="_blank" class="s" style="color:var(--grn,#16a34a)">쿠팡</a>`).join('')}</div></div>
+ ${it._local?'':`<div style="display:flex;gap:6px;flex:none">${it.stage==='원고'&&canGen(it)&&!it.draft?`<button class="btn pri sm" onclick="genOne('${it.id}')">원고 만들기</button>`:''}${it.draft&&!busy?`<button class="btn pri sm" onclick="approve('${it.id}')">${it.stage==='원고'?'확정':'이 단계 끝'} →</button>`:''}</div>`}</div>
+ ${it.st==='원본 자료 없음'?'<div class="s" style="margin-top:6px;color:var(--red)">원본 자료 없음 · 채팅으로 말해줘</div>':''}`;
+ if(!it.draft)return `<div class="card" id="card_${it.id}" style="margin:0">${head}</div>`;
+ return `<div class="card" id="card_${it.id}" style="margin:0">${head}
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start" class="fbgrid">
+ <div style="${busy?'opacity:.45':''}">${pv?'<div class="s" style="margin-bottom:4px"><span style="background:#fff4cc;border-radius:4px;padding:0 4px">노란 줄</span> = 방금 고친 곳</div>':''}${draftView(it.draft,pv)}</div>
+ <div style="position:sticky;top:12px">${it._local?'':`<textarea id="rv_${it.id}" rows="9" placeholder="원고 보면서 고칠 점 적어줘&#10;예: 1장 아랫줄 '모링가 라떼'로&#10;예: 3장 둘째 줄 더 짧게" ${busy?'disabled':''} onkeydown="if((event.metaKey||event.ctrlKey)&&event.key==='Enter')revise('${it.id}')"></textarea>
+ <button class="btn pri" style="width:100%;margin-top:8px" onclick="revise('${it.id}')" ${busy?'disabled':''}>${busy?'고치는 중 … (1~3분)':'이대로 고쳐줘'}</button>`}
+ ${fb.length?`<div style="margin-top:10px">${fb.map(f=>`<div class="s" style="padding:4px 0"><span class="tag ${f.st==='반영됨'?'grn':'blue'}" style="font-size:11px">${f.st==='반영됨'?'반영됨':'고치는 중'}</span> ${esc(f.text)}</div>`).join('')}</div>`:''}</div></div></div>`}
 function vWork(){const cur=WK.includes(route()[1])?route()[1]:'원고',sc=wkCount(),key=WK2[cur],rs=rules(key),cnt={};rs.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);
  const cf=confirms().filter(c=>c.stage===key&&c.status==='대기');let items='';
  const seg=`<div class="seg">${WK.map((s,i)=>`<a href="#/work/${s}" class="${s===cur?'on':''}">${i+1} ${s}<span class="n">${sc[s]}</span></a>`).join('')}</div>`;
@@ -243,18 +236,18 @@ function vWork(){const cur=WK.includes(route()[1])?route()[1]:'원고',sc=wkCoun
  const sv=itemsAt(cur),lp=cur==='원고'?localPicks():[];
  const genN=sv.filter(canGen).length;
  items=`${cur==='원고'?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn pri sm" onclick="genAll('원고')" ${SV.on&&genN?'':'disabled'}>원고 한꺼번에 만들기 (${genN}개)</button>${lp.length&&SV.on?`<button class="btn sm" onclick="sendLocal()">이 브라우저에서 고른 ${lp.length}개 서버로 보내기</button>`:''}</div>`:''}
- ${cur==='쿠팡 링크'&&sv.length?'<div class="muted" style="margin-bottom:8px">순서: ① 원본 계정 프로필 링크 목록에서 상품 번호 찾기 ② 없으면 원본 글에 키워드 댓글 → DM으로 받기 ③ 받은 쿠팡 링크를 우리 파트너스 링크로 바꾸기 (맥 우땅이 담당)</div>':''}${cur==='사진'&&sv.length?'<div class="muted" style="margin-bottom:8px">사진은 맥 우땅이가 만들어. 넘어온 건 채팅으로 "사진 시작"이라고 해줘</div>':''}
+
  <div style="display:grid;gap:10px">${[...sv.sort((a,b)=>(b.gen_at||b.at||'').localeCompare(a.gen_at||a.at||'')),...lp].map(itemCard).join('')}</div>`;
  const old=cur==='업로드'?ready.map(p=>`<div class="row" style="align-items:flex-start"><div class="m"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.hyp||'')} · DM ${p.dm} 꺼짐</div><div class="gallery" style="margin-top:8px">${(p.cards||[]).map((k,i)=>`<figure onclick="window._cur={c:{images:${esc(JSON.stringify(cardImgs(p.id)))}}};lbOpen(${i})"><img src="${k.src}"></figure>`).join('')}</div></div></div>`).join('')
   :O.wip.filter(w=>w.stage===key).map(w=>`<div class="row"><img class="thumb" src="${w.thumb}"><div class="m"><div class="t">${esc(w.name)} <span class="tag blue">${w.cat}</span></div><div class="s">${esc(w.note)}</div></div></div>`).join('');
  const lg=(SV.state.log||[]).slice(0,6);
- return seg+svBox()+`<div class="grid"><div>${cf.length?`<div class="card"><h3>이 단계 컨펌 <span class="cnt org">${cf.length}</span></h3>${cf.map(cRow).join('')}</div>`:''}
+ return seg+svBox()+`<div>${cf.length?`<div class="card"><h3>이 단계 컨펌 <span class="cnt org">${cf.length}</span></h3>${cf.map(cRow).join('')}</div>`:''}
  <div class="card"><h3>${cur} 단계 <span class="muted">${sv.length+lp.length}개</span></h3>${sv.length||lp.length?items:'<div class="muted">지금 걸린 게 없어</div>'}</div>
- ${old?`<div class="card"><h3>${cur==='업로드'?'올릴 준비 된 것':'예전부터 걸린 것'}</h3>${old}</div>`:''}</div>
- <div>${lg.length?`<div class="card"><h3>서버 기록</h3>${lg.map(l=>`<div class="row"><div class="m"><div class="t" style="font-weight:500;font-size:14px">${esc(l.t)}</div><div class="s">${esc((l.at||'').slice(5,16).replace('T',' '))}</div></div></div>`).join('')}</div>`:''}
+ ${old?`<div class="card"><h3>${cur==='업로드'?'올릴 준비 된 것':'예전부터 걸린 것'}</h3>${old}</div>`:''}
+ <details class="card"><summary style="cursor:pointer;font-weight:600">서버 기록 · ${cur} 지침</summary>${lg.length?`<div><h3>서버 기록</h3>${lg.map(l=>`<div class="row"><div class="m"><div class="t" style="font-weight:500;font-size:14px">${esc(l.t)}</div><div class="s">${esc((l.at||'').slice(5,16).replace('T',' '))}</div></div></div>`).join('')}</div>`:''}
  <div class="card"><h3>${cur} 지침 <span class="muted">${rs.length}개</span></h3><div class="sum">${['적용','검토'].map(s=>cnt[s]?`<span class="tag ${rTag(s)}">${s==='검토'?'결정 대기':s} ${cnt[s]}</span>`:'').join('')}</div>
  ${['적용','검토'].map(s=>rs.filter(r=>r.st===s).map(r=>`<div class="rule"><span class="tag ${rTag(s)}" style="height:fit-content">${s==='검토'?'결정 대기':s}</span><div class="m"><div class="t">${esc(r.t)}</div><div class="s">${esc(r.at)}${r.src?' · '+esc(r.src):''}${r.note?' · '+esc(r.note):''}</div></div></div>`).join('')).join('')}
- <a class="btn pri sm" style="display:inline-block;margin-top:10px" href="#/guides">지침 전체 편집 (한 파일)</a></div></div></div>`}
+ <a class="btn pri sm" style="display:inline-block;margin-top:10px" href="#/guides">지침 전체 편집 (한 파일)</a></div></details></div>`}
 
 function vGuides(){const n=Object.values(G.stages).reduce((a,b)=>a+b.length,0);
  return `<div class="card"><h3>지침 전체 편집 <span class="muted">GUIDES.md · 규칙 ${n}개 · 결정 대기 ${G.pending.length}개</span></h3>
