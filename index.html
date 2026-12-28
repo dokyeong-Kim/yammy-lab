@@ -204,7 +204,7 @@ async function sendLocal(){const L=localPicks();if(!L.length)return;for(const it
 async function approve(id){const it=SV.state.items[id];if(!confirm(it.dish+' '+it.stage+' 확정하고 다음 단계로 넘길까?'))return;
  if(await svSend({action:'approve',id,stage:it.stage})){const k=WK.indexOf(it.stage);it.stage=WK[Math.min(k+1,WK.length-1)];it.st='대기';it._pending=Date.now();toast('넘김 → '+it.stage);render()}}
 async function revise(id){const it=SV.state.items[id],t=document.getElementById('rv_'+id).value.trim(),st=document.getElementById('rs_'+id).value;if(!t){toast('피드백을 적어줘');return}
- if(await svSend({action:'revise',id,stage:st,memo:t})){const fb=it.feedback=(it.feedback||[]).slice();fb.push({id:'f'+(fb.length+1),at:new Date().toISOString(),stage:st,text:t,st:st==='원고'?'반영 중':'대기'});it._fbn=fb.length;
+ if(await svSend({action:'revise',id,stage:st,memo:t})){const fb=it.feedback=(it.feedback||[]).slice();fb.push({id:'f'+(fb.length+1),at:new Date(Date.now()+324e5).toISOString().replace('Z','+09:00'),stage:st,text:t,st:st==='원고'?'반영 중':'대기'});it._fbn=fb.length;
   it.st=st==='원고'?'원고 고치는 중':'피드백 대기';it._pending=Date.now();toast(st==='원고'?'피드백 보냄 · 서버가 원고 다시 써서 1~3분 뒤 바뀜':'피드백 보냄 · 맥 우땅이가 반영하면 바뀜');render()}}
 const FBPH={'원고':'예: 2장 둘째 줄 더 짧게, 1장 윗줄 숫자 넣어줘','쿠팡 링크':'예: 다른 상품으로, 더 싼 걸로','사진':'예: 1장 더 밝게, 그릇 바꿔줘','캡션·DM':'예: 캡션 첫 줄 바꿔줘','업로드':'예: 시간 21시로'};
 const FBST={'반영됨':'grn','반영 중':'blue','대기':'org'};
