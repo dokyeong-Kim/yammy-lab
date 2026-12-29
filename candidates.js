@@ -1,5 +1,5 @@
 window.CANDIDATES={
- "collected_at": "2026-12-28 00:50",
+ "collected_at": "2026-12-30 13:20",
  "accounts": [
   {
    "handle": "hankki_ssok",
@@ -2679,6 +2679,98 @@ window.CANDIDATES={
    "thumb": "thumbs/DgYu0CZGW6E.jpg",
    "why_hit": "돌아가며 먹는 식단 레시피 모음. 저장 필수 훅.",
    "note": "모음형"
+  },
+  {
+   "added": "2026-12-30",
+   "source_label": "도땅이가 보냄",
+   "confidence": "숫자 확인(12/30 13시 공개 값) / 분석 추정",
+   "id": "DhNpG9Tn2EU",
+   "dish": "브로콜리 새싹 음료",
+   "account": "health_minimal",
+   "url": "https://www.instagram.com/health_minimal/p/DhNpG9Tn2EU/",
+   "posted_at": "2026-12-21",
+   "likes": 818,
+   "comments": 8629,
+   "angles": [
+    "건강",
+    "연구·논문",
+    "음료"
+   ],
+   "thumb": "thumbs/DhNpG9Tn2EU.jpg",
+   "why_hit": "'존스홉킨스대 연구진' + '10일 마셨더니 발암물질이 소변으로 배출'. 재료는 숨기고 '이거' 댓글 유도. 좋아요 대비 댓글 10배.",
+   "ours": {
+    "title": [
+     "존스홉킨스대 연구진이 밝힌",
+     "10일 마시면 발암물질 배출되는 음료"
+    ]
+   },
+   "note": "재료는 원문이 숨김. 캡션의 논문(Chen JG 2019, AJCN 110(3) 675-684)을 열어보니 브로콜리 새싹 음료 시험 [확인]. 시험 장소는 중국 치동, 존스홉킨스 공동 연구. 암 예방 효과는 확인 안 됨(원문도 명시). 쿠팡: 브로콜리 새싹 분말 [추정]"
+  },
+  {
+   "added": "2026-12-30",
+   "source_label": "도땅이가 보냄",
+   "confidence": "숫자 확인(12/30 13시 공개 값) / 분석 추정",
+   "id": "DhhAyP-ktdv",
+   "dish": "김신영 할머니 만능 양념장",
+   "account": "living_pluss",
+   "url": "https://www.instagram.com/living_pluss/p/DhhAyP-ktdv/",
+   "posted_at": "2026-12-28",
+   "likes": 692,
+   "comments": 5128,
+   "angles": [
+    "양념장",
+    "연예인",
+    "활용형"
+   ],
+   "thumb": "thumbs/DhhAyP-ktdv.jpg",
+   "why_hit": "연예인 할머니 전수 비법 + 양념게장·비빔국수·봄동 겉절이로 돌려쓰기. 올린 지 하루 만에 댓글 5천.",
+   "note": "원문은 AI 콘텐츠 표시 + 김신영 얼굴(AI 생성으로 보임 [추정]). 우리는 연예인 얼굴·이름 그대로 쓰면 초상권 위험 [추정] → \"할머니 비법 만능 양념장\"으로 바꾸는 쪽 권장. 레시피 양은 원문에 없음"
+  },
+  {
+   "added": "2026-12-30",
+   "source_label": "도땅이가 보냄",
+   "confidence": "숫자 확인(12/30 13시 공개 값) / 분석 추정",
+   "id": "Dgi5PZRhp8s",
+   "dish": "쫀득 무전 (300kcal)",
+   "account": "da.il_home",
+   "url": "https://www.instagram.com/da.il_home/reel/Dgi5PZRhp8s/",
+   "posted_at": "2026-12-04",
+   "likes": 1584,
+   "comments": 6659,
+   "angles": [
+    "다이어트",
+    "야식",
+    "재료 3개"
+   ],
+   "thumb": "thumbs/Dgi5PZRhp8s.jpg",
+   "why_hit": "'한 판 다 먹어도 300kcal' + 재료 3가지·10분 + 겉바속쫀. 다이어트 야식 저장 유도.",
+   "ours": {
+    "title": [
+     "한 판 다 먹어도 300kcal",
+     "뱃살 빠지는 쫀득 무전"
+    ]
+   },
+   "note": "릴스(영상). 재료 3가지가 뭔지는 영상에서 확인 필요(무 + 전분 + ? [추정])"
+  },
+  {
+   "added": "2026-12-30",
+   "source_label": "도땅이가 보냄",
+   "confidence": "숫자 확인(12/30 13시 공개 값) / 분석 추정",
+   "id": "DhHBu_qy7Gt",
+   "dish": "귤말랭이 (왕실 겨울 간식)",
+   "account": "salimdad_items",
+   "url": "https://www.instagram.com/salimdad_items/reel/DhHBu_qy7Gt/",
+   "posted_at": "2026-12-18",
+   "likes": 447,
+   "comments": 1738,
+   "angles": [
+    "겨울",
+    "면역·기관지",
+    "간식"
+   ],
+   "thumb": "thumbs/DhHBu_qy7Gt.jpg",
+   "why_hit": "'감기 달고 사는 와이프가 챙겨 먹는 과일' + '곶감인 줄 알았는데 왕실 간식'. 정체 숨기기.",
+   "note": "레시피 글이 아니라 상품 소개(쿠팡 2075번). 사진상 말린 귤 조각으로 보임 [추정]. 우리 식으로 하려면 에어프라이어 귤말랭이 만들기 + 쿠팡 귤말랭이 링크"
   }
  ],
  "notes": [
