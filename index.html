@@ -94,7 +94,7 @@ const posts=D.posts.map(p=>({...p,stats:p.stats||O.statsExtra[p.id]||null}));
 const done=posts.filter(p=>p.status==='업로드 완료').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
 const ready=posts.filter(p=>p.status!=='업로드 완료');
 const WS=['소재','원고','사진','링크·DM','컨펌','업로드'],CS=[...WS,'계정·공통'];
-const WK=['글감','원고','쿠팡 링크','사진','캡션·DM','업로드'],WK2={'글감':'소재','원고':'원고','쿠팡 링크':'링크·DM','사진':'사진','캡션·DM':'링크·DM','업로드':'업로드'};
+const WK=['글감','원고','사진','업로드'],WK2={'글감':'소재','원고':'원고','사진':'사진','업로드':'업로드'};
 const dec=()=>LS('dec')||{};
 const confirms=()=>O.confirms.map(c=>{const d=dec()[c.id]||(c.resolved?{status:'결정됨',ans:{},memo:'채팅에서 결정: '+c.resolved,at:c.resolvedAt||''}:null);return {...c,status:d?.status||'대기',d}});
 const order=['사진','원고','링크·DM','업로드','소재','컨펌','계정·공통'];
@@ -161,11 +161,14 @@ function lbGo(d){LBI=(LBI+d+LBL.length)%LBL.length;lbShow()}function lbClose(){d
 addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)});
 
 function vCal(){
- const base=new Date('2026-12-14T00:00:00');const days=[...Array(28)].map((_,i)=>{const d=new Date(base);d.setDate(base.getDate()+i);return d});
+ const today=new Date(new Date().toDateString()),base=new Date(today);base.setDate(today.getDate()-((today.getDay()+6)%7)-7);const days=[...Array(28)].map((_,i)=>{const d=new Date(base);d.setDate(base.getDate()+i);return d});
  const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
- const by={};done.forEach(p=>(by[p.date]=by[p.date]||[]).push(p));Object.values(by).forEach(a=>a.sort((x,y)=>x.time.localeCompare(y.time)));
- return `<div class="card"><h3>날짜 미정</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${ready.map(p=>`<span class="chip plan">${esc(p.name)}</span>`).join('')}${O.wip.map(w=>`<span class="chip wip">${esc(w.name)} · ${w.stage}</span>`).join('')}</div><div class="muted" style="margin-top:6px">슬롯 12·18·21시 · 하루 게시 수는 컨펌 c6 결정 대기</div></div>
- ${[0,7,14,21].map(o=>`<div class="card scroll"><div class="week">${days.slice(o,o+7).map(d=>`<div class="day ${key(d)==='2026-12-27'?'today':''}"><div class="d">${d.getMonth()+1}/${d.getDate()} ${'일월화수목금토'[d.getDay()]}</div>${(by[key(d)]||[]).map(p=>`<a class="chip done" href="${p.ig||'#'}" target="_blank"><b>${p.time}</b> ${esc(p.name)}</a>`).join('')}</div>`).join('')}</div></div>`).join('')}`}
+ const by={};done.forEach(p=>(by[p.date]=by[p.date]||[]).push({time:p.time,name:p.name,href:p.ig,cls:'done'}));
+ Object.values(SV.state.items).forEach(x=>{const s=x.sched;if(!s||!s.at||['취소됨'].includes(s.st))return;const k=s.at.slice(0,10),[c,l]=SCST[s.st]||['',s.st];(by[k]=by[k]||[]).push({time:s.at.slice(11,16),name:x.dish,href:s.permalink||'#/work/업로드',cls:s.st==='게시됨'?'done':/실패|지남/.test(s.st)?'wip':'plan',st:l})});
+ Object.values(by).forEach(a=>a.sort((x,y)=>x.time.localeCompare(y.time)));
+ const upl=itemsAt('업로드').filter(x=>!x.sched||['취소됨','시간 지남','게시 실패','DM 준비 실패','DM 켜기 실패'].includes(x.sched.st));
+ return `<div class="card"><h3>날짜 미정 (업로드 단계)</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${upl.map(x=>`<a class="chip plan" href="#/work/업로드">${esc(x.dish)}</a>`).join('')}${ready.map(p=>`<span class="chip plan">${esc(p.name)}</span>`).join('')}${upl.length+ready.length?'':'<span class="muted">없음</span>'}</div><div class="muted" style="margin-top:6px">슬롯 12·18·21시 · 예약은 작업 → 업로드에서</div></div>
+ ${[0,7,14,21].map(o=>`<div class="card scroll"><div class="week">${days.slice(o,o+7).map(d=>`<div class="day ${key(d)===key(today)?'today':''}"><div class="d">${d.getMonth()+1}/${d.getDate()} ${'일월화수목금토'[d.getDay()]}</div>${(by[key(d)]||[]).map(p=>`<a class="chip ${p.cls}" href="${esc(p.href||'#')}" ${String(p.href).startsWith('http')?'target="_blank"':''} title="${esc(p.st||'')}"><b>${p.time}</b> ${esc(p.name)}${p.st&&p.cls!=='done'?`<br><span style="font-size:11px;opacity:.75">${esc(p.st)}</span>`:''}</a>`).join('')}</div>`).join('')}</div></div>`).join('')}`}
 
 // ===== 서버 연결 (비공개 수신함 저장소, 비밀번호 = 두뇌퀴즈 대시보드와 같음) =====
 const SV={on:false,cfg:null,state:{items:{},picks:{},log:[]},sent:0,err:''};
@@ -203,11 +206,11 @@ async function genAll(st){const L=itemsAt(st).filter(canGen);if(!L.length){toast
  if(await svSend({action:'gen',stage:st,ids:L.map(x=>x.id)})){L.forEach(it=>{it.st='생성 대기';it._pending=Date.now()});toast(L.length+'개 요청함');render()}}
 async function sendLocal(){const L=localPicks();if(!L.length)return;for(const it of L)await svSend({action:'pick',id:it.id,st:'고름'});L.forEach(it=>{SV.state.items[it.id]={...it,st:'대기',_pending:Date.now()};delete SV.state.items[it.id]._local});toast(L.length+'개 서버로 보냄');render()}
 async function approve(id){const it=SV.state.items[id];if(!confirm(it.dish+' '+it.stage+' 확정하고 다음 단계로 넘길까?'))return;
- if(await svSend({action:'approve',id,stage:it.stage})){const k=WK.indexOf(it.stage);it.stage=WK[Math.min(k+1,WK.length-1)];if(it.stage==='쿠팡 링크'&&(it.coupang||[]).length)it.stage='사진';it.st='대기';it._pending=Date.now();toast('넘김 → '+it.stage);render()}}
+ if(await svSend({action:'approve',id,stage:it.stage})){const k=WK.indexOf(it.stage);it.stage=WK[Math.min(k+1,WK.length-1)];it.st='대기';it._pending=Date.now();toast('넘김 → '+it.stage);render()}}
 async function revise(id){const it=SV.state.items[id],el=document.getElementById('rv_'+id),t=el.value.trim();if(!t){toast('고칠 점을 적어줘');return}
  if(!await svSend({action:'revise',id,stage:'원고',memo:t}))return;const g0=it.gen_at;const fb=it.feedback=(it.feedback||[]).slice();fb.push({id:'f'+(fb.length+1),stage:'원고',text:t,st:'반영 중'});it._fbn=fb.length;it._busy=true;it._pending=Date.now();el.value='';redrawCard(id);toast('보냄 · 1~3분 뒤 이 자리에서 고친 원고로 바뀜');
  for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,10000));await svLoad();const n=SV.state.items[id];if(n&&n.gen_at!==g0){delete n._busy;redrawCard(id);toast(n.dish+' 고친 원고 나왔어');return}if(n&&n.st==='생성 실패'){redrawCard(id);toast('고치기 실패, 다시 눌러줘');return}}}
-function redrawCard(id){const c=document.getElementById('card_'+id),it=SV.state.items[id];if(!c||!it){render();return}const keep={};c.querySelectorAll('textarea').forEach(t=>keep[t.id]=t.value);c.outerHTML=itemCard(it);Object.entries(keep).forEach(([k,v])=>{const n=document.getElementById(k);if(n&&v&&!n.disabled)n.value=v})}
+function redrawCard(id){const c=document.getElementById('card_'+id),it=SV.state.items[id];if(!c||!it){render();return}const keep={};c.querySelectorAll('textarea,input').forEach(t=>{if(t.id)keep[t.id]=t.value});c.outerHTML=itemCard(it);Object.entries(keep).forEach(([k,v])=>{const n=document.getElementById(k);if(n&&v&&!n.disabled)n.value=v})}
 function draftView(d,pv){if(!d)return'';const Y='background:#fff4cc;border-radius:6px;';const ch=(n,k,v)=>pv&&JSON.stringify(((pv['card'+n]||{})[k]))!==JSON.stringify(v);
  const L=(c,n)=>{c=c||{};return `<div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--g100)"><span class="tag blue" style="height:fit-content;flex:none">${n}장</span><div style="flex:1;min-width:0">${n===1?`${c.badge?`<span class="tag" style="background:#191f28;color:#fff;margin-bottom:4px">${esc(c.badge)}</span>`:''}<div class="t" style="${ch(1,'top',c.top)?Y:''}">${esc(c.top)}</div><div class="t" style="color:var(--org);${ch(1,'bottom',c.bottom)?Y:''}">${esc(c.bottom)}</div>`:(c.lines||[]).map((l,i)=>`<div style="font-size:15px;line-height:1.5;${i===c.hl?'color:var(--blue);font-weight:600':''};${pv&&((pv['card'+n]||{}).lines||[])[i]!==l?Y:''}">${esc(l)}</div>`).join('')}</div></div>`};
  const memo=[...[2,3,4].filter(n=>d['card'+n]?.photo).map(n=>`[${n}장 사진] `+d['card'+n].photo),...(d.issues||[]).map(x=>'[걸리는 것] '+x)];
@@ -216,7 +219,7 @@ function draftView(d,pv){if(!d)return'';const Y='background:#fff4cc;border-radiu
  <details><summary style="cursor:pointer">캡션</summary><div class="note" style="margin-top:6px">${esc(d.caption)}</div></details>
  <details><summary style="cursor:pointer">DM 레시피</summary><div class="note" style="margin-top:6px">${esc(d.recipe)}</div></details>
  ${memo.length?`<details><summary style="cursor:pointer">메모 ${memo.length}</summary><div class="note" style="margin-top:6px">${memo.map(esc).join('\n')}</div></details>`:''}</div>`}
-function itemCard(it){if(it._local||it.stage==='원고')return itemCardDraft(it);
+function itemCard(it){if(it._local||it.stage==='원고')return itemCardDraft(it);if(it.stage==='업로드')return uploadCard(it);
  const d=it.draft||{},ph=Array.isArray(it.photos)?{}:(it.photos||{}),cp=it.coupang||[];
  const out={'쿠팡 링크':cp.length?cp.map(x=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0"><span class="tag ${x.partner?'grn':'red'}">${x.partner?'링크 완료':'못 찾음'}</span>${x.partner||x.url?`<a href="${esc(x.partner||x.url)}" target="_blank" style="color:var(--blue);font-size:15px">${esc(x.name)}</a>`:`<span style="font-size:15px">${esc(x.name)}</span>`}</div>`).join(''):'<div class="muted">아직 링크 안 찾음</div>',
   '사진':photoSlots(it),
@@ -224,7 +227,7 @@ function itemCard(it){if(it._local||it.stage==='원고')return itemCardDraft(it)
   '업로드':Object.keys(ph).length?`<div class="phgrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${[1,2,3,4].filter(n=>ph[n]).map(n=>`<img data-p="${esc(ph[n].path)}" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--g100)">`).join('')}</div>`:'<div class="muted">사진 없음</div>'}[it.stage]||'';
  const canNext=it.stage==='사진'?Object.keys(ph).length>=4&&!pBusy(it):it.stage==='쿠팡 링크'?cp.length>0:true;
  return `<div class="card" id="card_${it.id}" style="margin:0"><div style="display:flex;gap:10px;align-items:center">${it.thumb?`<img src="${esc(it.thumb)}" style="width:44px;height:55px;border-radius:10px;object-fit:cover;flex:none;background:var(--g100)">`:''}
- <div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b>${it.url?`<a href="${esc(it.url)}" target="_blank" class="s" style="color:var(--blue)">원본</a>`:''}</div>
+ <div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b>${it.url?`<a href="${esc(it.url)}" target="_blank" class="s" style="color:var(--blue)">원본</a>`:''}${cp.filter(k=>k.partner||k.url).map(k=>`<a href="${esc(k.partner||k.url)}" target="_blank" class="s" style="color:#16a34a">쿠팡</a>`).join('')}</div>
  <div class="s">1장 · ${esc((d.card1||{}).top||'')} / ${esc((d.card1||{}).bottom||'')}</div></div>
  <div style="display:flex;gap:6px;flex:none"><button class="btn sm" onclick="backDraft('${it.id}')">← 원고 고치기</button>${canNext?`<button class="btn pri sm" onclick="approve('${it.id}')">이 단계 끝 →</button>`:''}</div></div>
  <div style="margin-top:10px">${out}</div>
@@ -252,6 +255,50 @@ function photoWatch(){if(window._pw)return;const sig=it=>JSON.stringify([it.phot
  window._pw=setInterval(async()=>{if(document.hidden)return;await svLoad();let any=false;
   for(const it of Object.values(SV.state.items)){if(pBusy(it))any=true;const s=sig(it);if(s!==last[it.id]){last[it.id]=s;const c=document.getElementById('card_'+it.id);if(c&&!c.contains(document.activeElement))redrawCard(it.id)}}
   if(!any&&!Object.values(PW).some(w=>Date.now()-w.t<120000)){clearInterval(window._pw);window._pw=null}},12000)}
+const SLOTS=['12:00','18:00','21:00'],SCH_END=['취소됨','시간 지남','게시 실패'];
+const kday=d=>new Date(d.getTime()+324e5).toISOString().slice(0,10);
+function takenSlots(ex){const t=new Set();done.forEach(p=>p.date&&t.add(p.date+' '+p.time));Object.values(SV.state.items).forEach(x=>{const s=x.sched;if(x.id!==ex&&s&&!SCH_END.includes(s.st))t.add(s.at.slice(0,10)+' '+s.at.slice(11,16))});return t}
+function freeSlots(ex,n=6){const t=takenSlots(ex),out=[],lim=Date.now()+30*60e3;for(let i=0;i<21&&out.length<n;i++){const d=kday(new Date(Date.now()+i*864e5));for(const s of SLOTS){const at=new Date(`${d}T${s}:00+09:00`).getTime();if(at>lim&&!t.has(d+' '+s))out.push([d,s])}}return out.slice(0,n)}
+const SCST={'예약됨':['blue','예약됨 · DM 준비 대기'],'DM 준비 중':['blue','머닝 레시피·DM 만드는 중'],'DM 준비됨':['blue','DM 준비됨 · 10분 전에 켬'],'DM 켜짐':['blue','DM 켜짐 · 곧 게시'],'게시 중':['blue','게시 중…'],'게시됨':['grn','게시됨'],'취소 요청':['','취소 중'],'취소됨':['','예약 취소됨'],'시간 지남':['red','시간 지남 · 안 올림'],'DM 준비 실패':['red','DM 준비 실패 · 안 올림'],'DM 켜기 실패':['red','DM 켜기 실패 · 안 올림'],'게시 실패':['red','게시 실패']};
+function uploadCard(it){const d=it.draft||{},sc=it.sched||{},ph=Array.isArray(it.photos)?{}:(it.photos||{}),cp=(it.coupang||[]).filter(k=>k.partner||k.url);
+ const live=sc.at&&!SCH_END.includes(sc.st),lock=['게시 중','게시됨'].includes(sc.st),[c0,l0]=SCST[sc.st]||['',''];
+ const fs=freeSlots(it.id),def=live?[sc.at.slice(0,10),sc.at.slice(11,16)]:(fs[0]||[kday(new Date()),'21:00']);const kw=sc.keyword||d.keyword||'';
+ const ta=(id,v,r)=>`<textarea id="${id}_${it.id}" rows="${r}" style="font-size:14px" ${lock?'disabled':''}>${esc(v||'')}</textarea>`;
+ return `<div class="card" id="card_${it.id}" style="margin:0"><div style="display:flex;gap:10px;align-items:center">${it.thumb?`<img src="${esc(it.thumb)}" style="width:44px;height:55px;border-radius:10px;object-fit:cover;flex:none">`:''}
+ <div style="flex:1;min-width:0"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:16px">${esc(it.dish)}</b>${sc.at?`<span class="tag ${c0}">${esc(l0)} · ${esc(sc.at.slice(5,16).replace('-','/').replace('T',' '))}</span>`:''}${it.url?`<a href="${esc(it.url)}" target="_blank" class="s" style="color:var(--blue)">원본</a>`:''}${sc.permalink?`<a href="${esc(sc.permalink)}" target="_blank" class="s" style="color:var(--blue)">올린 게시물</a>`:''}</div>
+ ${sc.err?`<div class="s" style="color:var(--red)">${esc(sc.err)}</div>`:''}${sc.st==='게시됨'?`<div class="s">자동 DM: ${esc(sc.dm_check||'확인 중')}${sc.recipe_title?' · 머닝 '+esc(sc.recipe_title):''}${sc.note?' · '+esc(sc.note):''}</div>`:sc.recipe_title?`<div class="s">머닝 레시피 ${esc(sc.recipe_title)}</div>`:''}</div>
+ ${lock?'':`<div style="display:flex;gap:6px;flex:none"><button class="btn sm" onclick="backTo('${it.id}','사진')">← 사진</button><button class="btn sm" onclick="backDraft('${it.id}')">← 원고</button></div>`}</div>
+ <div class="phgrid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px">${[1,2,3,4].map(n=>ph[n]?`<img data-p="${esc(ph[n].path)}" onclick="if(this.src.startsWith('blob:'))window.open(this.src)" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--g100);cursor:zoom-in">`:`<div style="aspect-ratio:4/5;border-radius:10px;background:var(--g100);display:flex;align-items:center;justify-content:center" class="muted">${n}장 없음</div>`).join('')}</div>
+ <div class="fbgrid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px">
+ <div><div class="s" style="font-weight:600;margin-bottom:4px">캡션</div>${ta('ucap',sc.caption||d.caption,14)}</div>
+ <div><div class="s" style="font-weight:600;margin-bottom:4px">DM 확인</div>
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span class="s" style="flex:none">댓글 키워드</span><input id="ukw_${it.id}" class="in" style="width:auto;flex:1" value="${esc(kw)}" ${lock?'disabled':''}></div>
+  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span class="s" style="flex:none">첫 댓글</span><input id="ucm_${it.id}" class="in" style="width:auto;flex:1" value="${esc(sc.comment||`레시피는 댓글에 '${kw}' 남겨주세요 👇`)}" ${lock?'disabled':''}></div>
+  <div class="s" style="margin-bottom:4px">DM으로 가는 레시피 (머닝 레시피 페이지에 들어가)</div>${ta('urc',sc.recipe||d.recipe,9)}
+  ${/확인 필요/.test(sc.recipe||d.recipe||'')?'<div class="s" style="color:var(--red);margin-top:4px">레시피에 "확인 필요"가 남아 있어. 양을 채워줘</div>':''}
+  <div class="s" style="margin-top:6px">쿠팡: ${cp.length?cp.map(k=>`<a href="${esc(k.partner||k.url)}" target="_blank" style="color:#16a34a">${esc(k.name)}</a>`).join(' · '):'<span style="color:var(--red)">링크 없음</span>'}</div>
+  <div class="s" style="margin-top:4px">DM: 1차 팔로우 확인 → 2차 "📌 ${esc(((d.card1||{}).top||'')+' '+((d.card1||{}).bottom||''))} 레시피예요!" + 레시피 보기</div></div></div>
+ ${lock?'':`<div style="margin-top:12px;padding:12px;background:var(--g50);border-radius:14px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">게시 일시</b>
+  <input type="date" id="udt_${it.id}" class="in" style="width:auto;background:#fff" value="${def[0]}"><input type="time" id="utm_${it.id}" class="in" style="width:auto;background:#fff" value="${def[1]}" step="600">
+  ${fs.slice(0,5).map(([dd,ss])=>`<button class="btn sm" onclick="document.getElementById('udt_${it.id}').value='${dd}';document.getElementById('utm_${it.id}').value='${ss}'">${+dd.slice(5,7)}/${+dd.slice(8)} ${ss.slice(0,2)}시</button>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" style="flex:1" onclick="schedPost('${it.id}')">${live?'예약 바꾸기':'DM 확인 완료 · 이 일시로 예약'}</button>${live?`<button class="btn" onclick="unsched('${it.id}')">예약 취소</button>`:''}</div>
+  <div class="s" style="margin-top:6px">예약하면: 머닝 레시피·자동 DM 만들어 둠(꺼둔 채) → 게시 10분 전 DM 켜기 → 인스타 게시 → DM 붙었는지 확인 후 야미노트 PM이 슬랙으로 알려줘. 맥이 켜져 있어야 해</div></div>`}</div>`}
+async function schedPost(id){const it=SV.state.items[id],g=k=>document.getElementById(k+'_'+id).value.trim(),ph=it.photos||{};
+ const dt=g('udt'),tm=g('utm'),at=`${dt}T${tm}:00+09:00`,ms=new Date(at).getTime();
+ if([1,2,3,4].some(n=>!ph[n])){toast('사진 4장이 다 있어야 해');return}
+ if(!g('ucap')||!g('ukw')){toast('캡션이랑 키워드를 채워줘');return}
+ if(!(ms>Date.now()+20*60e3)){toast('지금부터 20분 뒤 이후로 골라줘 (머닝 준비 시간)');return}
+ if(takenSlots(id).has(dt+' '+tm)){toast('그 시간엔 이미 예약된 게 있어');return}
+ if(!g('ucap').includes(g('ukw'))&&!confirm('캡션에 키워드 \''+g('ukw')+'\'가 없어. 그래도 예약할까?'))return;
+ if(/확인 필요/.test(g('urc'))&&!confirm('레시피에 "확인 필요"가 남아 있어. 그대로 DM에 나가. 그래도 예약할까?'))return;
+ if(!confirm(`${it.dish}\n${+dt.slice(5,7)}/${+dt.slice(8)} ${tm} 인스타에 올리고 '${g('ukw')}' 댓글에 자동 DM 보낼게. 예약할까?`))return;
+ const cmd={action:'schedule',id,at,caption:g('ucap'),keyword:g('ukw'),comment:g('ucm'),recipe:g('urc')};
+ if(await svSend(cmd)){it.sched={...(it.sched||{}),...cmd,st:'예약됨',err:''};delete it.sched.action;it._pending=Date.now();redrawCard(id);toast('예약했어 · 일정 탭에도 들어가');schedWatch()}}
+async function unsched(id){const it=SV.state.items[id];if(!confirm(it.dish+' 예약 취소할까? 켜진 DM이 있으면 꺼둘게'))return;
+ if(await svSend({action:'unsched',id})){it.sched={...it.sched,st:it.sched.dm_on?'취소 요청':'취소됨'};it._pending=Date.now();redrawCard(id);toast('예약 취소함')}}
+async function backTo(id,to){const it=SV.state.items[id];if(!confirm(it.dish+' '+to+' 단계로 돌려보낼까?'))return;if(await svSend({action:'move',id,to})){it.stage=to;it.st='대기';it._pending=Date.now();render()}}
+function schedWatch(){if(window._sw)return;window._sw=setInterval(async()=>{if(document.hidden)return;const act=Object.values(SV.state.items).filter(x=>x.sched&&!['게시됨',...SCH_END].includes(x.sched.st));if(!act.length&&!(window._swn=(window._swn||0)+1,window._swn<10)){clearInterval(window._sw);window._sw=null;return}
+ const before={};act.forEach(x=>before[x.id]=JSON.stringify(x.sched));await svLoad();for(const x of Object.values(SV.state.items)){if(x.sched&&before[x.id]!==undefined&&JSON.stringify(x.sched)!==before[x.id]){const c=document.getElementById('card_'+x.id);if(c&&!c.contains(document.activeElement))redrawCard(x.id)}}},20000)}
 async function backDraft(id){const it=SV.state.items[id];if(!confirm(it.dish+' 원고 단계로 돌려보낼까? 원고 고쳐서 다시 확정하면 돼'))return;
  if(await svSend({action:'move',id,to:'원고'})){it.stage='원고';it.st='컨펌 대기';it._pending=Date.now();toast('원고 단계로 보냄 → 원고 탭에서 고쳐줘');render()}}
 function itemCardDraft(it){const busy=it._busy||['생성 대기','만드는 중','원고 고치는 중'].includes(it.st);const pv=(it.history||[]).length&&(it.feedback||[]).length?it.history[it.history.length-1].draft:null;
@@ -270,7 +317,7 @@ function itemCardDraft(it){const busy=it._busy||['생성 대기','만드는 중'
 function vWork(){const cur=WK.includes(route()[1])?route()[1]:'원고',sc=wkCount(),key=WK2[cur],rs=rules(key),cnt={};rs.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);
  const cf=confirms().filter(c=>c.stage===key&&c.status==='대기');let items='';
  const seg=`<div class="seg">${WK.map((s,i)=>`<a href="#/work/${s}" class="${s===cur?'on':''}">${i+1} ${s}<span class="n">${sc[s]}</span></a>`).join('')}</div>`;
- if(cur==='글감')return seg+vIdea();if(cur==='사진')setTimeout(()=>{if(Object.values(SV.state.items).some(pBusy)||itemsAt('사진').some(it=>!it.photos))photoWatch()},0);
+ if(cur==='글감')return seg+vIdea();if(cur==='업로드')setTimeout(schedWatch,0);if(cur==='사진')setTimeout(()=>{if(Object.values(SV.state.items).some(pBusy)||itemsAt('사진').some(it=>!it.photos))photoWatch()},0);
  const sv=itemsAt(cur),lp=cur==='원고'?localPicks():[];
  const genN=sv.filter(canGen).length;
  items=`${cur==='원고'?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn pri sm" onclick="genAll('원고')" ${SV.on&&genN?'':'disabled'}>원고 한꺼번에 만들기 (${genN}개)</button>${lp.length&&SV.on?`<button class="btn sm" onclick="sendLocal()">이 브라우저에서 고른 ${lp.length}개 서버로 보내기</button>`:''}</div>`:''}
